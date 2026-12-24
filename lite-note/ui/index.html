@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lite Note · 代码片段与笔记</title>
+<link rel="stylesheet" href="vendor/hljs/github.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ambient">
+  <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="orb d"></div>
+  <div class="grain"></div>
+</div>
+
+<div class="app-shell">
+  <div class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 24 24" fill="none"><rect x=".35" y=".35" width="23.3" height="23.3" rx="6.3" fill="#e8f0f9" stroke="#c5d6e8" stroke-width=".7"/><circle cx="12" cy="12" r="6.2" stroke="#3c5066" stroke-width="1.9"/><circle cx="12" cy="12" r="2.3" fill="#8bb8e0"/></svg>
+      Lite Note
+    </div>
+    <div class="spacer"></div>
+    <button class="tb-btn" id="ioBtn">⇄ 导入 / 导出</button>
+    <button class="tb-btn primary" id="newBtn">＋ 新建片段</button>
+    <div class="win-btns">
+      <button class="win-btn" id="winMin" title="最小化">−</button>
+      <button class="win-btn" id="winMax" title="最大化 / 还原">□</button>
+      <button class="win-btn close" id="winClose" title="收进托盘">×</button>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="sidebar-title">功能导航</div>
+      <div class="nav-section">
+        <div class="nav-item active" id="navSnippets">
+          <span class="nav-ico-box"><svg class="nav-ico" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="4" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="10" width="18" height="4" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="16" width="12" height="4" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          <span>片段搜索</span>
+        </div>
+        <div class="nav-item" id="navTags">
+          <span class="nav-ico-box"><svg class="nav-ico" viewBox="0 0 24 24" fill="none"><path d="M3 11.5V4h7.5L21 14.5 14.5 21 3 11.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7.5" cy="8" r="1.4" fill="currentColor"/></svg></span>
+          <span>标签管理</span><span class="nav-count" id="tagCount">0</span>
+        </div>
+      </div>
+    </aside>
+    <section class="main">
+      <div class="view" id="snippetView">
+        <div class="search-row">
+          <svg class="search-ico" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input class="search-input" id="search" placeholder="搜索代码片段、笔记、标签…" autocomplete="off" spellcheck="false">
+          <span class="kbd" id="kbdHint">⌘ K</span>
+          <button class="quick-add" id="quickAdd" title="快速添加片段（⌘N）">＋</button>
+        </div>
+        <div class="results-head"><span id="countLabel">全部片段</span><span class="head-right"><span class="active-chip" id="activeChip"></span><span>按最近使用排序</span></span></div>
+        <ul class="results" id="results"></ul>
+      </div>
+      <div class="view" id="tagView" style="display:none">
+        <div class="tag-view" id="tagWall"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="statusbar">
+    <div class="settings-wrap" id="settingsWrap">
+      <button class="settings-btn" id="settingsBtn" type="button" title="设置">⚙ 设置</button>
+      <div class="settings-menu" id="settingsMenu" hidden>
+        <button class="settings-item" id="settingsShortcut" type="button">
+          <span>全局快捷键</span><span class="settings-kbd" id="settingsShortcutValue">Ctrl+Alt+K</span>
+        </button>
+      </div>
+    </div>
+    <span><span class="k">↑↓</span>选择</span>
+    <span><span class="k">↵</span>打开</span>
+    <span><span class="k">⌘N</span>新建</span>
+    <span><span class="k">esc</span>关闭</span>
+    <div class="spacer"></div>
+    <span id="encBadge">🔒 本地加密</span>
+  </div>
+</div>
+
+<!-- 详情 / 新建：统一 Markdown 所见即所得编辑区，说明与高亮代码块混排 -->
+<div class="overlay" id="detailOverlay">
+  <div class="detail">
+    <div class="detail-head">
+      <div class="icon" id="dIcon">RS</div>
+      <div style="flex:1;min-width:0">
+        <div id="dTitleView"><h2 id="dTitle">标题</h2><p id="dDesc">描述</p></div>
+        <div id="dTitleEdit" style="display:none">
+          <input class="d-title-input" id="dTitleInput" placeholder="片段标题" autocomplete="off">
+          <input class="d-desc-input" id="dDescInput" placeholder="一句话说明（可选）" autocomplete="off">
+        </div>
+        <div class="detail-tags" id="dTagEditor">
+          <span class="dt-label">标签</span>
+          <div class="dt-chips" id="dTagChips"></div>
+          <button class="dt-add" id="dTagAdd" type="button">＋ 关联标签</button>
+          <div class="dt-picker" id="dTagPicker" hidden></div>
+        </div>
+      </div>
+      <button class="close-x" data-close="detailOverlay">×</button>
+    </div>
+    <div class="editor-bar">
+      <span class="eb-label">Markdown 所见即所得</span>
+      <div class="spacer"></div>
+      <div class="md-tools" id="mdTools">
+        <button data-fmt="h2" title="标题">H</button>
+        <button data-fmt="bold" title="加粗"><b>B</b></button>
+        <button data-fmt="ul" title="列表">• 列表</button>
+        <button data-fmt="quote" title="引用">❝ 引用</button>
+        <button data-fmt="code" title="行内代码">&lt;/&gt;</button>
+        <button data-fmt="codeblock" class="tb-codeblock" title="插入带高亮的代码块">＋ 代码块</button>
+      </div>
+    </div>
+    <div id="dMd" class="md-body" spellcheck="false"></div>
+    <div class="detail-foot">
+      <span id="dFootHint">说明与代码都可直接改，即时生效</span>
+      <button class="detail-delete" id="dDelete" title="删除当前记录，删除后不可恢复">删除记录</button>
+      <div class="spacer"></div>
+      <button class="detail-copy" id="dCopy" title="只复制 Markdown 正文，不含标题描述标签">复制为 Markdown</button>
+      <button class="detail-save" id="dSave">完成</button>
+    </div>
+  </div>
+</div>
+
+<!-- 导入导出 -->
+<div class="overlay" id="ioOverlay">
+  <div class="detail io-card">
+    <button class="close-x" data-close="ioOverlay" style="float:right">×</button>
+    <h2>加密迁移</h2>
+    <p class="sub">把全部片段打包成加密文件，换台设备导入即可继续用。</p>
+    <div class="field"><label>加密口令</label><input type="password" id="pass" placeholder="设置一个口令，导入时需要使用"></div>
+    <div class="io-row">
+      <button class="io-btn solid" id="exportBtn">导出加密包</button>
+      <button class="io-btn" id="importBtn">导入加密包</button>
+    </div>
+    <input type="file" id="importFile" accept=".lite,.prism,.txt" style="display:none">
+    <div class="secure-note">🔐 采用 <b>AES-256-GCM</b> 加密，口令不随文件保存；忘记口令将无法恢复。</div>
+  </div>
+</div>
+
+<!-- 全局快捷键设置 -->
+<div class="overlay" id="shortcutOverlay">
+  <div class="detail io-card">
+    <button class="close-x" data-close="shortcutOverlay" style="float:right">×</button>
+    <h2>全局快捷键</h2>
+    <p class="sub">程序在后台时按此组合键唤起搜索。支持 Ctrl / Alt / Shift + K / J / Space。</p>
+    <div class="field"><label>快捷键组合</label><input type="text" id="shortcutInput" placeholder="Ctrl+Alt+K"></div>
+    <div class="io-row"><button class="io-btn solid" id="shortcutSave">保存快捷键</button></div>
+    <div class="secure-note">托盘图标也可随时唤起搜索，避免快捷键被其他软件占用。</div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/hljs/highlight.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

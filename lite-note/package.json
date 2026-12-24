@@ -1,0 +1,13 @@
+{
+  "name": "lite-note",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Lite Note 桌面打包脚本",
+  "scripts": {
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@highlightjs/cdn-assets": "^11.13.0",
+    "@tauri-apps/cli": "^2.13.1"
+  }
+}

@@ -1,0 +1,126 @@
+use lite_note_lib::window_manager::{
+    parse_shortcut, DeferredReveal, HomeSession, OpenRequest, SpotlightSession, TrayClickGate,
+};
+use tauri_plugin_global_shortcut::{Code, Modifiers};
+
+#[test]
+fn parse_default_shortcut() {
+    let s = parse_shortcut("Ctrl+Alt+K").unwrap();
+    assert_eq!(s.mods, Modifiers::CONTROL | Modifiers::ALT);
+    assert_eq!(s.key, Code::KeyK);
+}
+
+#[test]
+fn parse_custom_shortcut_with_shift() {
+    let s = parse_shortcut("Ctrl + Shift + J").unwrap();
+    assert_eq!(s.mods, Modifiers::CONTROL | Modifiers::SHIFT);
+    assert_eq!(s.key, Code::KeyJ);
+}
+
+#[test]
+fn reject_invalid_shortcuts() {
+    assert!(parse_shortcut("K").is_err(), "缺少修饰键应拒绝");
+    assert!(parse_shortcut("Ctrl+X").is_err(), "不支持的主键应拒绝");
+    assert!(parse_shortcut("").is_err());
+}
+
+#[test]
+fn cancel_search_restores_main_only_when_it_was_visible() {
+    // 主窗口原本可见：搜索窗弹出时藏起它，取消搜索应要求还原
+    let mut s = SpotlightSession::new();
+    s.main_hidden_for_search(true);
+    assert!(s.cancel_search(), "主窗口原本可见时，取消搜索必须还原主窗口");
+    assert!(!s.cancel_search(), "还原只应发生一次");
+}
+
+#[test]
+fn cancel_search_keeps_tray_state_when_main_already_hidden() {
+    // 主窗口原本就在托盘里（不可见）：取消搜索不应把主窗口意外弹出来
+    let mut s = SpotlightSession::new();
+    s.main_hidden_for_search(false);
+    assert!(!s.cancel_search(), "主窗口本来就隐藏时，取消搜索不应还原");
+}
+
+#[test]
+fn opening_main_clears_pending_restore() {
+    // 主窗口可见 → 搜索窗藏起 → 用户点中记录（主动打开主窗口）
+    let mut s = SpotlightSession::new();
+    s.main_hidden_for_search(true);
+    s.opening_main();
+    assert!(!s.cancel_search(), "点中记录后不应再走“取消搜索还原”逻辑");
+
+    // 已经隐藏过一次主窗口后，再次唤起搜索窗（主窗口此时不可见）时标记保持清空
+    let mut s2 = SpotlightSession::new();
+    s2.main_hidden_for_search(true);
+    s2.main_hidden_for_search(false);
+    assert!(s2.cancel_search(), "二次唤起搜索窗不应清掉已记录的“主窗口原本可见”");
+}
+
+#[test]
+fn deferred_reveal_falls_back_when_frontend_never_presents() {
+    let mut r = DeferredReveal::new();
+    let token = r.request();
+    assert!(r.should_fallback(token), "前端没有确认渲染完成时，超时应兜底显示主窗口");
+    r.present();
+    assert!(!r.should_fallback(token), "前端确认后不应再兜底显示");
+}
+
+#[test]
+fn deferred_reveal_ignores_stale_request_after_newer_request() {
+    let mut r = DeferredReveal::new();
+    let first = r.request();
+    let second = r.request();
+    assert!(!r.should_fallback(first), "有更新的请求时，旧请求的兜底应失效");
+    assert!(r.should_fallback(second), "最新请求仍可兜底");
+    r.present();
+    assert!(!r.should_fallback(second));
+}
+
+#[test]
+fn deferred_reveal_new_request_waits_for_its_own_present() {
+    let mut r = DeferredReveal::new();
+    let _ = r.request();
+    r.present();
+    let next = r.request();
+    assert!(r.should_fallback(next), "前一次已确认不能当作新请求的确认");
+}
+
+#[test]
+fn home_session_starts_closed_and_only_opens_when_requested() {
+    // 启动后主页面是关闭的（驻留托盘）：搜索打开内容页不应把主页面打开
+    let mut h = HomeSession::new();
+    assert!(!h.is_open(), "程序启动时主页面不应处于打开状态");
+    let req = OpenRequest { id: 7, return_home: h.is_open() };
+    assert!(!req.return_home, "主页面未打开时，点中记录返回托盘而非回主页面");
+
+    // 只有显式打开主页面（双击托盘图标）后，后续内容页关闭才回主页面
+    h.open_home();
+    assert!(h.is_open());
+    let req2 = OpenRequest { id: 7, return_home: h.is_open() };
+    assert!(req2.return_home, "主页面已打开时，关闭内容页应回主页面");
+
+    // 窗口右上角 X / 关闭内容页后主页面会话结束
+    h.close_home();
+    assert!(!h.is_open());
+}
+
+#[test]
+fn tray_single_click_waits_and_double_click_cancels_it() {
+    let mut g = TrayClickGate::new();
+    let token = g.single_release(1_000).expect("首次左键抬起应安排单击");
+    assert!(g.single_is_current(token), "等待期间没有被取消时应可触发");
+
+    // 300ms 内发生双击：取消待触发的单击，并吞掉双击后的抬起事件
+    g.double_click(1_150);
+    assert!(!g.single_is_current(token), "双击必须取消尚未触发的单击");
+    assert_eq!(g.single_release(1_200), None, "双击后的抬起不应再触发单击");
+}
+
+#[test]
+fn tray_single_click_allowed_again_after_double_click_guard() {
+    let mut g = TrayClickGate::new();
+    g.double_click(2_000);
+    assert_eq!(g.single_release(2_100), None, "双击保护期内忽略抬起");
+    let token = g.single_release(2_450).expect("保护期过后新的单击应生效");
+    assert!(g.single_is_current(token));
+}

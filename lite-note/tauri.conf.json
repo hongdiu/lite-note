@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Lite Note",
+  "version": "0.1.0",
+  "identifier": "com.litenote.app",
+  "build": {
+    "frontendDist": "ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Lite Note",
+        "width": 1000,
+        "height": 640,
+        "minWidth": 720,
+        "minHeight": 460,
+        "transparent": true,
+        "decorations": false,
+        "shadow": false,
+        "center": true,
+        "resizable": true,
+        "visible": false
+      },
+      {
+        "label": "spotlight",
+        "url": "?mode=spotlight",
+        "title": "Lite Note Search",
+        "width": 656,
+        "height": 476,
+        "transparent": true,
+        "decorations": false,
+        "shadow": false,
+        "resizable": false,
+        "visible": false,
+        "center": true,
+        "skipTaskbar": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/icon.png"
+    ]
+  }
+}

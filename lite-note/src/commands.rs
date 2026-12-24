@@ -1,0 +1,234 @@
+use std::path::{Path, PathBuf};
+use std::sync::Mutex;
+use std::time::SystemTime;
+
+use tauri::{Manager, State};
+
+use crate::lite_core::{
+    crypto::{decrypt_library, encrypt_library},
+    markdown::copy_markdown_body,
+    model::{Library, Snippet},
+    store::{load_library, save_library},
+};
+
+/// 按文件修改时间与长度缓存已解析的数据，避免搜索窗每次弹出都重复读盘与解析
+pub struct DataCache {
+    path: PathBuf,
+    modified: Option<SystemTime>,
+    len: u64,
+    library: Library,
+}
+
+pub struct AppState {
+    pub data_path: Mutex<PathBuf>,
+    /// 从全局搜索窗点中某条记录后，等待主窗口取走的打开请求（含是否回主页面）
+    pub pending_open: Mutex<Option<crate::window_manager::OpenRequest>>,
+    /// 从全局搜索窗点「+」后，等待主窗口取走的快速新建请求（是否回主页面）
+    pub pending_quick_add: Mutex<Option<bool>>,
+    pub cache: Mutex<Option<DataCache>>,
+}
+
+fn data_path(state: &State<'_, AppState>) -> Result<PathBuf, String> {
+    state
+        .data_path
+        .lock()
+        .map(|p| p.clone())
+        .map_err(|_| "数据路径锁被占用".to_string())
+}
+
+fn meta_sig(path: &Path) -> Option<(Option<SystemTime>, u64)> {
+    let meta = std::fs::metadata(path).ok()?;
+    Some((meta.modified().ok(), meta.len()))
+}
+
+fn update_cache(path: &Path, lib: Library, state: &State<'_, AppState>) {
+    if let Ok(mut guard) = state.cache.lock() {
+        let sig = meta_sig(path);
+        *guard = Some(DataCache {
+            path: path.to_path_buf(),
+            modified: sig.and_then(|s| s.0),
+            len: sig.map(|s| s.1).unwrap_or(0),
+            library: lib,
+        });
+    }
+}
+
+fn load_cached(path: &Path, state: &State<'_, AppState>) -> Result<Library, String> {
+    let sig = meta_sig(path);
+    if let Ok(guard) = state.cache.lock() {
+        if let Some(c) = guard.as_ref() {
+            if c.path == path && sig == Some((c.modified, c.len)) {
+                return Ok(c.library.clone());
+            }
+        }
+    }
+    let lib = load_library(path).map_err(|e| e.to_string())?;
+    update_cache(path, lib.clone(), state);
+    Ok(lib)
+}
+
+#[tauri::command]
+pub fn load_data(state: State<'_, AppState>) -> Result<Library, String> {
+    let path = data_path(&state)?;
+    load_cached(&path, &state)
+}
+
+#[tauri::command]
+pub fn save_data(lib: Library, state: State<'_, AppState>) -> Result<(), String> {
+    let path = data_path(&state)?;
+    save_library(&path, &lib).map_err(|e| e.to_string())?;
+    update_cache(&path, lib, &state);
+    Ok(())
+}
+
+#[tauri::command]
+pub fn export_encrypted(password: String, state: State<'_, AppState>) -> Result<String, String> {
+    let path = data_path(&state)?;
+    let lib = load_cached(&path, &state)?;
+    encrypt_library(&lib, &password).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+pub fn import_encrypted(
+    payload: String,
+    password: String,
+    state: State<'_, AppState>,
+) -> Result<Library, String> {
+    let lib = decrypt_library(&payload, &password).map_err(|e| e.to_string())?;
+    let path = data_path(&state)?;
+    save_library(&path, &lib).map_err(|e| e.to_string())?;
+    update_cache(&path, lib.clone(), &state);
+    Ok(lib)
+}
+
+/// 一键复制当前记录的 Markdown 正文（不含标题、描述、标签）到系统剪贴板
+#[tauri::command]
+pub fn copy_markdown_text(snippet: Snippet) -> Result<(), String> {
+    let body = copy_markdown_body(&snippet);
+    if body.is_empty() {
+        return Err("正文为空，无需复制".to_string());
+    }
+    let mut clipboard = arboard::Clipboard::new().map_err(|e| e.to_string())?;
+    clipboard.set_text(body).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+pub fn get_shortcut() -> String {
+    crate::config::load_config().shortcut
+}
+
+#[tauri::command]
+pub fn set_shortcut(value: String, app: tauri::AppHandle) -> Result<String, String> {
+    crate::window_manager::rebind(&app, &value)
+}
+
+#[tauri::command]
+pub fn show_spotlight(app: tauri::AppHandle) {
+    crate::window_manager::show_spotlight(&app);
+}
+
+#[tauri::command]
+pub fn hide_spotlight(app: tauri::AppHandle) {
+    crate::window_manager::hide_spotlight(&app);
+}
+
+#[tauri::command]
+pub fn open_in_main(id: u64, app: tauri::AppHandle, state: State<'_, AppState>) {
+    let req = crate::window_manager::OpenRequest {
+        id,
+        return_home: crate::window_manager::home_is_open(),
+    };
+    if let Ok(mut pending) = state.pending_open.lock() {
+        *pending = Some(req);
+    }
+    crate::window_manager::open_in_main(&app, req);
+}
+
+#[tauri::command]
+pub fn quick_add_in_main(app: tauri::AppHandle, state: State<'_, AppState>) {
+    let return_home = crate::window_manager::home_is_open();
+    if let Ok(mut pending) = state.pending_quick_add.lock() {
+        *pending = Some(return_home);
+    }
+    crate::window_manager::quick_add_in_main(&app, return_home);
+}
+
+/// 打开主页面（正常只由双击托盘图标触发；供内部调用与自动化验证）
+#[tauri::command]
+pub fn show_home(app: tauri::AppHandle) {
+    crate::window_manager::show_home(&app);
+}
+
+/// 仅内容页关闭后收进托盘（不显示主页面）
+#[tauri::command]
+pub fn hide_main(app: tauri::AppHandle) {
+    crate::window_manager::hide_main(&app);
+}
+
+/// 仅内容页按 Esc：退回到简洁搜索面板（保留上次搜索内容），不显示主页面
+#[tauri::command]
+pub fn return_to_spotlight(app: tauri::AppHandle) {
+    crate::window_manager::return_to_spotlight(&app);
+}
+
+/// 主窗口前端渲染完要展示的内容后调用，此时才真正显示主窗口并收起搜索窗
+#[tauri::command]
+pub fn present_main(app: tauri::AppHandle) {
+    crate::window_manager::present_main(&app);
+}
+
+/// 主窗口读取并清空“待打开片段”，用于窗口显示后兜底补发
+#[tauri::command]
+pub fn take_pending_open(
+    state: State<'_, AppState>,
+) -> Option<crate::window_manager::OpenRequest> {
+    state
+        .pending_open
+        .lock()
+        .ok()
+        .and_then(|mut pending| pending.take())
+}
+
+/// 主窗口读取并清空“待快速新建”，用于窗口显示后兜底补发；None 表示没有待办
+#[tauri::command]
+pub fn take_pending_quick_add(state: State<'_, AppState>) -> Option<bool> {
+    state
+        .pending_quick_add
+        .lock()
+        .ok()
+        .and_then(|mut pending| pending.take())
+}
+
+/// 自绘标题栏：最小化主窗口
+#[tauri::command]
+pub fn minimize_main(app: tauri::AppHandle) {
+    if let Some(main) = app.get_webview_window("main") {
+        let _ = main.minimize();
+    }
+}
+
+/// 自绘标题栏：最大化 / 还原主窗口
+#[tauri::command]
+pub fn toggle_maximize_main(app: tauri::AppHandle) {
+    if let Some(main) = app.get_webview_window("main") {
+        if main.is_maximized().unwrap_or(false) {
+            let _ = main.unmaximize();
+        } else {
+            let _ = main.maximize();
+        }
+    }
+}
+
+/// 自绘标题栏：关闭主窗口（收进托盘，与原生右上角 X 行为一致）
+#[tauri::command]
+pub fn close_main_request(app: tauri::AppHandle) {
+    crate::window_manager::close_main_window(&app);
+}
+
+/// 自绘标题栏：按住空白处拖动窗口
+#[tauri::command]
+pub fn start_drag_main(app: tauri::AppHandle) {
+    if let Some(main) = app.get_webview_window("main") {
+        let _ = main.start_dragging();
+    }
+}
