@@ -1,7 +1,7 @@
 # 构建产物与依赖
-lite-note/target/
-lite-note/node_modules/
-lite-note/gen/
+/target/
+/node_modules/
+/gen/
 
 # IDE 会话与项目记忆（不随仓库分发）
 .workbuddy/
