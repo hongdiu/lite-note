@@ -1,0 +1,891 @@
+﻿=== 第十三轮测试日志（最终轮，2026-12-25 11:30:58）===
+
+[1] node tests/theme_lint.js
+== 主题静态红线 ==
+色板 token 数：glass(默认 :root)=96  white=96  black=96
+违规合计：0  
+lint exit=0
+
+[2] node tests/theme_contrast.js（3 主题 × 3 档透明度 × 白/黑壁纸）
+node : 没有可用页面（应用未启动？）
+所在位置 行:21 字符: 1
++ node tests/theme_contrast.js 2>&1 | Out-File $log -Append -Encoding u ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (没有可用页面（应用未启动？）:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+[3] python tests/contrast_check.py
+== 主题对比度矩阵 ==
+采样条目 2244 ；PASS 1750 ；FAIL 0 ；INFO(玻璃 80%/60%，仅记录) 494
+
+-- 各主题最低比值（每主题取 3 条最差）--
+glass a60  black main      .item .lang                normal ratio= 2.13 need=None INFO
+glass a60  white main      .item .lang                normal ratio= 2.13 need=None INFO
+glass a80  black main      .item .lang                normal ratio= 2.19 need=None INFO
+white a60  black detail    .code-block-bar            normal ratio= 4.29 need=3.0 PASS
+white a60  white detail    .code-block-bar            normal ratio= 4.29 need=3.0 PASS
+white a80  black detail    .code-block-bar            normal ratio= 4.29 need=3.0 PASS
+black a60  black main      .nav-ico                   normal ratio= 3.43 need=3.0 PASS
+black a60  white main      .nav-ico                   normal ratio= 3.43 need=3.0 PASS
+black a80  black main      .nav-ico                   normal ratio= 3.46 need=3.0 PASS
+
+明细已写入 docs/第十三轮-对比度明细-2026-12-25.csv
+check exit=0
+
+[4] node tests/transition_tests.js
+node : 测试脚本异常: TypeError: fetch failed
+所在位置 行:17 字符: 1
++ node tests/transition_tests.js 2>&1 | Tee-Object -FilePath $log -Appe ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (测试脚本异常: TypeError: fetch failed:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    at node:internal/deps/undici/undici:13510:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async pageList (D:\AIPlay\workspace\code-note\tests\transition_tests.js:19:13)
+    at async D:\AIPlay\workspace\code-note\tests\transition_tests.js:386:19 {
+  [cause]: Error: connect ECONNREFUSED 127.0.0.1:9333
+      at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1636:16) {
+    errno: -4078,
+    code: 'ECONNREFUSED',
+    syscall: 'connect',
+    address: '127.0.0.1',
+    port: 9333
+  }
+}
+transition exit=2
+
+[4] node tests/transition_tests.js
+node : 测试脚本异常: TypeError: fetch failed
+所在位置 行:17 字符: 1
++ node tests/transition_tests.js 2>&1 | Tee-Object -FilePath $log -Appe ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (测试脚本异常: TypeError: fetch failed:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    at node:internal/deps/undici/undici:13510:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async pageList (D:\AIPlay\workspace\code-note\tests\transition_tests.js:19:13)
+    at async D:\AIPlay\workspace\code-note\tests\transition_tests.js:386:19 {
+  [cause]: Error: connect ECONNREFUSED 127.0.0.1:9333
+      at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1636:16) {
+    errno: -4078,
+    code: 'ECONNREFUSED',
+    syscall: 'connect',
+    address: '127.0.0.1',
+    port: 9333
+  }
+}
+transition exit=2
+
+[4] node tests/transition_tests.js
+PASS | 找到主窗口网页视图
+PASS | 找到全局搜索窗网页视图
+PASS | 启动后主页面与搜索窗都不弹出（仅驻留托盘） | [{"title":"Lite Note Search","visible":false,"iconic":false},{"title":"Lite Note","visible":false,"iconic":false}]
+PASS | 主窗口已在后台加载数据且未打开详情 | {"boot":{"items":7,"detail":false},"libCount":7}
+PASS | 唤起搜索窗：搜索窗可见、主窗口隐藏 | [{"title":"Lite Note Search","visible":true,"iconic":false},{"title":"Lite Note","visible":false,"iconic":false}]
+PASS | 点击记录：主窗口显示前详情已渲染完成（不先闪列表页） | {"detailAt":1798170731068,"visibleAt":1798170731078,"deltaMs":-10,"trace":[{"t":1798170730487,"shown":false,"titleEdit":false,"title":"标题"},{"t":1798170731068,"shown":true,"titleEdit":false,"title":"useDebounce 防抖钩子"}],"events":[[1798170731078,true]]}
+PASS | 点击记录：主窗口恢复可见且非最小化、搜索窗收起 | [{"title":"Lite Note","visible":true,"iconic":false},{"title":"Lite Note Search","visible":false,"iconic":false}]
+PASS | 点击记录：详情已打开为对应片段且内容渲染正常 | {"vs1":{"detailShown":true,"detailOpenClass":true,"contentOnlyClass":true,"shellDisplay":"none","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false},"blocks":{"blocks":5,"hlKw":8}}
+PASS | 仅内容页模式：主页面彻底隐藏（不垫在内容页背后） | {"detailShown":true,"detailOpenClass":true,"contentOnlyClass":true,"shellDisplay":"none","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false}
+PASS | 仅内容页模式：内容页保留唯一的关闭 X（无重复关闭按钮） | {"detailShown":true,"detailOpenClass":true,"contentOnlyClass":true,"shellDisplay":"none","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false}
+node : 测试脚本异常: Error: CDP timeout: Runtime.evaluate
+所在位置 行:20 字符: 1
++ node tests/transition_tests.js 2>&1 | Tee-Object -FilePath $log -Appe ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (测试脚本异常: Error: ...untime.evaluate:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    at Timeout._onTimeout (D:\AIPlay\workspace\code-note\tests\transition_tests.js:49:69)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+transition exit=2
+
+[4] node tests/transition_tests.js
+PASS | 找到主窗口网页视图
+PASS | 找到全局搜索窗网页视图
+PASS | 启动后主页面与搜索窗都不弹出（仅驻留托盘） | [{"title":"Lite Note Search","visible":false,"iconic":false},{"title":"Lite Note","visible":false,"iconic":false}]
+PASS | 主窗口已在后台加载数据且未打开详情 | {"boot":{"items":7,"detail":false},"libCount":7}
+PASS | 唤起搜索窗：搜索窗可见、主窗口隐藏 | [{"title":"Lite Note Search","visible":true,"iconic":false},{"title":"Lite Note","visible":false,"iconic":false}]
+PASS | 点击记录：主窗口显示前详情已渲染完成（不先闪列表页） | {"detailAt":1798170761912,"visibleAt":1798170761920,"deltaMs":-8,"trace":[{"t":1798170761574,"shown":false,"titleEdit":false,"title":"标题"},{"t":1798170761912,"shown":true,"titleEdit":false,"title":"useDebounce 防抖钩子"}],"events":[[1798170761920,true]]}
+PASS | 点击记录：主窗口恢复可见且非最小化、搜索窗收起 | [{"title":"Lite Note","visible":true,"iconic":false},{"title":"Lite Note Search","visible":false,"iconic":false}]
+PASS | 点击记录：详情已打开为对应片段且内容渲染正常 | {"vs1":{"detailShown":true,"detailOpenClass":true,"contentOnlyClass":true,"shellDisplay":"none","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false},"blocks":{"blocks":5,"hlKw":8}}
+PASS | 仅内容页模式：主页面彻底隐藏（不垫在内容页背后） | {"detailShown":true,"detailOpenClass":true,"contentOnlyClass":true,"shellDisplay":"none","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false}
+PASS | 仅内容页模式：内容页保留唯一的关闭 X（无重复关闭按钮） | {"detailShown":true,"detailOpenClass":true,"contentOnlyClass":true,"shellDisplay":"none","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false}
+PASS | 内容页按 Esc：退回到简洁面板（主窗口隐藏、搜索窗可见），不出现主页面 | {"ws":[{"title":"Lite Note Search","visible":true,"iconic":false},{"title":"Lite Note","visible":false,"iconic":false}],"vs2":{"detailShown":false,"detailOpenClass":false,"contentOnlyClass":false,"shellDisplay":"flex","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false}}
+PASS | 退回简洁面板保留上次搜索词、结果并聚焦搜索框 | {"vis":"visible","q":"防抖","rows":1,"focused":true}
+PASS | 简洁面板再按 Esc：面板收起、主页面不出现、进程仍驻留 | {"ws":[{"title":"Lite Note Search","visible":false,"iconic":false},{"title":"Lite Note","visible":false,"iconic":false}],"vs2b":{"detailShown":false,"detailOpenClass":false,"contentOnlyClass":false,"shellDisplay":"flex","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false}}
+PASS | 双击托盘图标：主窗口显示主页面（列表在渲染，无详情层） | {"ws":[{"title":"Lite Note","visible":true,"iconic":false},{"title":"Lite Note Search","visible":false,"iconic":false}],"vs3":{"detailShown":false,"detailOpenClass":false,"contentOnlyClass":false,"shellDisplay":"flex","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false}}
+PASS | 主页面点记录：进入详情页（主页面隐藏、非仅内容模式、可返回） | {"firstTitle":"hello","vs4a":{"detailShown":true,"detailOpenClass":true,"contentOnlyClass":false,"shellDisplay":"none","closeXDisplay":"block","title":"hello","titleInputVisible":false}}
+PASS | 主页面进入的详情关闭后回到主页面（窗口仍可见、列表恢复） | {"vs4b":{"detailShown":false,"detailOpenClass":false,"contentOnlyClass":false,"shellDisplay":"flex","closeXDisplay":"block","title":"hello","titleInputVisible":false},"ws":[{"title":"Lite Note","visible":true,"iconic":false},{"title":"Lite Note Search","visible":false,"iconic":false}]}
+PASS | 主页面收起后主窗口隐藏（主页面会话结束） | [{"title":"Lite Note","visible":false,"iconic":false},{"title":"Lite Note Search","visible":false,"iconic":false}]
+PASS | 主页面收起后唤起搜索窗：主窗口仍隐藏、搜索窗可见 | [{"title":"Lite Note Search","visible":true,"iconic":false},{"title":"Lite Note","visible":false,"iconic":false}]
+PASS | 快速新建：主窗口显示前新建编辑器已渲染完成（不先闪列表页） | {"newAt":1798170769682,"visibleAt":1798170769689,"deltaMs":-7,"trace":[{"t":1798170769366,"shown":false,"titleEdit":false,"title":"hello"},{"t":1798170769682,"shown":true,"titleEdit":true,"title":""}],"events":[[1798170769689,true]]}
+PASS | 快速新建：显示的是新建编辑器且主页面隐藏 | {"vs5":{"detailShown":true,"detailOpenClass":true,"contentOnlyClass":true,"shellDisplay":"none","closeXDisplay":"block","title":"","titleInputVisible":true},"ws":[{"title":"Lite Note","visible":true,"iconic":false},{"title":"Lite Note Search","visible":false,"iconic":false}]}
+PASS | 新建内容页按 Esc：退回简洁面板、不露出主页面 | [{"title":"Lite Note Search","visible":true,"iconic":false},{"title":"Lite Note","visible":false,"iconic":false}]
+PASS | 再次从搜索打开记录：仅内容页模式正常 | {"detailShown":true,"detailOpenClass":true,"contentOnlyClass":true,"shellDisplay":"none","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false}
+PASS | 仅内容页点「完成」：退回简洁面板、不显示主页面 | {"ws":[{"title":"Lite Note Search","visible":true,"iconic":false},{"title":"Lite Note","visible":false,"iconic":false}],"vs6b":{"detailShown":false,"detailOpenClass":false,"contentOnlyClass":false,"shellDisplay":"flex","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false}}
+PASS | 测试全程未产生多余 Lite Note 进程（单实例保持） | alive
+PASS | 主页面已打开时从搜索点记录：详情正常打开且不属于仅内容模式 | {"vs7a":{"detailShown":true,"detailOpenClass":true,"contentOnlyClass":false,"shellDisplay":"none","closeXDisplay":"block","title":"幂等写库：唯一键去重","titleInputVisible":false},"ws":[{"title":"Lite Note","visible":true,"iconic":false},{"title":"Lite Note Search","visible":false,"iconic":false}]}
+PASS | 关闭该详情后回到主页面（窗口保持可见、列表恢复） | {"vs7b":{"detailShown":false,"detailOpenClass":false,"contentOnlyClass":false,"shellDisplay":"flex","closeXDisplay":"block","title":"幂等写库：唯一键去重","titleInputVisible":false},"ws":[{"title":"Lite Note","visible":true,"iconic":false},{"title":"Lite Note Search","visible":false,"iconic":false}]}
+PASS | 点窗口 X 后主页面收起、主窗口隐藏 | [{"title":"Lite Note","visible":false,"iconic":false},{"title":"Lite Note Search","visible":false,"iconic":false}]
+PASS | 点窗口 X 后进程仍驻留（收进托盘） | alive
+PASS | 主页面收起后再从搜索打开记录：仍是仅内容页（不把主页面带出来） | {"detailShown":true,"detailOpenClass":true,"contentOnlyClass":true,"shellDisplay":"none","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false}
+PASS | 主页面打开时唤起搜索：主窗口暂隐、搜索窗可见 | [{"title":"Lite Note Search","visible":true,"iconic":false},{"title":"Lite Note","visible":false,"iconic":false}]
+PASS | 搜索窗按 Esc 取消：还原主页面（窗口可见、主页面在渲染） | {"ws":[{"title":"Lite Note","visible":true,"iconic":false},{"title":"Lite Note Search","visible":false,"iconic":false}],"vs9":{"detailShown":false,"detailOpenClass":false,"contentOnlyClass":false,"shellDisplay":"flex","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false}}
+PASS | 编辑栏仅保留「Markdown 所见即所得」，不再显示提示文案 | {"label":"Markdown 所见即所得","text":"Markdown 所见即所得 H B • 列表 ❝ 引用 </> ＋ 代码块","hintExists":false}
+PASS | 新建记录提供标签关联入口，未保存时不显示删除记录 | {"shown":true,"titleInputVisible":true,"tagEditor":true,"chips":0,"emptyText":"未关联标签","pickerHidden":true,"deleteDisplay":"none"}
+PASS | 标签选择面板按分组列出可选标签 | {"hidden":false,"groups":3,"opts":10}
+PASS | 点击标签后即时关联到新记录 | {"picked":["Rust","Python"],"chipsAfterPick":["Rust","Python"]}
+PASS | 新记录保存后带上所选标签并出现在列表 | {"count":8,"found":true,"tags":["Rust","Python"],"inList":true}
+PASS | 打开已有记录时显示「删除记录」按钮 | {"shown":true,"deleteVisible":true}
+PASS | 删除记录后详情关闭，列表与本地数据都不再有该记录 | {"shown":false,"count":7,"found":false,"inList":false}
+PASS | 标签管理渲染出带关联记录的标签 | Rust
+PASS | 标签有关联记录时禁止删除并提示关联数量 | {"toast":"标签「Rust」已关联 1 条记录，无法删除","toastShown":true,"toastError":true,"stillThere":true}
+PASS | 可在标签管理新建未关联的临时标签 | 测试临时标签-1798170788494
+PASS | 未关联记录的标签可删除，并从界面与本地数据中移除 | {"stillDom":false,"stillData":false,"toast":"已删除标签「测试临时标签-1798170788494」"}
+PASS | 测试数据中存在多块 + 代码块的记录（用于全选验证） | 带重试的异步请求
+PASS | 打开含多块与代码块的记录 | {"title":"带重试的异步请求","blocks":7,"codes":1}
+PASS | 文本块内按 Ctrl+A：跨全部块全选（不再只选当前一块） | {"allClass":true,"startInFirst":true,"endInLast":true,"collapsed":false,"textLen":712,"rangeTextLen":712,"sumLen":160,"firstLen":8,"hasFirst":true,"hasLast":true,"codeBg":"rgba(120, 158, 200, 0.26)"}
+PASS | 全选时代码块同步呈现选中底色（文档选区覆盖不到的 textarea 也有视觉反馈） | rgba(120, 158, 200, 0.26)
+PASS | 全选后 Ctrl+C：剪贴板写入完整内容（含首块、末块与代码块正文） | {"head":"带重试的异步请求\n对网络抖动场景，用**指数退避**重试，避免雪崩。\n• 每次重试间隔翻倍：200ms → 400ms → 800ms\n• 单次请求设置超时，防","tail":" retries failed\"))\n}\n调用方式：`fetch_with_retry(url, 3).await?;`","len":663,"hasLast":true,"hasCode":true}
+PASS | 选区被收起后退出全选态（再次 Ctrl+C 不会当成全选） | {"allClass":false,"collapsed":true}
+PASS | 全选后按退格：整个内容区清空为单个空段落（不残留其它块） | {"blocks":1,"codes":0,"edCount":1,"text":"","allClass":false,"focused":true}
+PASS | 全选后直接键入字符：整篇被新字符替换为单段落 | {"blocks":1,"codes":0,"text":"X","allClass":false}
+PASS | 全选后粘贴多行 Markdown：整篇替换并按行拆回标题/列表块 | {"blocks":["md-block md-h2","md-block md-ul md-li","md-block md-ul md-li"],"texts":["粘贴标题","列表项一","列表项二"],"codes":0,"allClass":false}
+PASS | 代码块内第一次 Ctrl+A：仍全选当前代码块全部代码 | {"allClass":false,"start":0,"end":482,"len":482,"focused":true}
+PASS | 代码块内再按一次 Ctrl+A：升级为全选整个内容区 | {"allClass":true,"startInFirst":true,"endInLast":true}
+PASS | 全选编辑验证结束后关闭详情且未污染本地数据（未保存即丢弃） | {"shown":false,"count":7,"contentSame":true,"allClass":false}
+PASS | 主窗口圆角、离线字体与统一圆润图标样式就位 | {"radius":"20px","bodyPadding":"8px","hasGoogleFont":false,"fontFamily":"\"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", sans-serif","logoFill":"#e8f0f9","settingsBtn":true,"topShortcutBtn":false,"winBtns":true,"hint":"Ctrl+Alt+K"}
+PASS | 左下角设置入口与自绘窗口按钮就位，顶栏重复快捷键按钮已收敛 | {"radius":"20px","bodyPadding":"8px","hasGoogleFont":false,"fontFamily":"\"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", sans-serif","logoFill":"#e8f0f9","settingsBtn":true,"topShortcutBtn":false,"winBtns":true,"hint":"Ctrl+Alt+K"}
+PASS | 点设置一次直接打开统一面板：默认「通用」页，且透明度/置顶/自启/主题齐全、旧二级菜单已移除 | {"shown":true,"tabs":["general","shortcut"],"active":"general","generalVisible":true,"shortcutHidden":true,"hasAlpha":true,"hasTopmost":true,"hasAutostart":true,"hasTheme":true,"noOldMenu":true}
+PASS | 切到「快捷键」页：分页切换且输入框带当前生效的组合键 | {"visible":true,"input":"Ctrl+Alt+K"}
+PASS | 快捷键修改后保存并同步状态栏提示（Ctrl+Alt+J） | {"sc":"Ctrl+Alt+J","hint":"Ctrl+Alt+J","closed":true}
+PASS | 快捷键恢复默认 Ctrl+Alt+K，不污染环境 | Ctrl+Alt+K
+PASS | 非法快捷键（缺少修饰键）被拒绝且原快捷键仍生效 | {"sc":"Ctrl+Alt+K","msg":"快捷键设置失败：请至少带一个修饰键（Ctrl / Alt / Shift），避免误触","open":true}
+FAIL | 拖动透明度滑杆实时生效：--panel-a=0.7、读数 70%、玻璃 alpha 变小、窗口级无外投影 | {"panelA":"0.7","label":"70%","bg":"linear-gradient(160deg, rgba(10, 11, 14, 0.894), rgba(0, 0, 0, 0.894))","shadow":"rgba(255, 255, 255, 0.12) 0px 1px 0px 0px inset, rgba(255, 255, 255, 0.06) 1px 0px 0px 0px inset, rgba(255, 255, 255, 0.06) 0px -1px 0px 0px inset"}
+PASS | 松手后透明度写入 config.json | {"s":0.7}
+FAIL | 透明度同步到独立搜索窗：--panel-a=0.7 且玻璃白 alpha 降到 0.43 档 | {"panelA":"0.7","bg":"linear-gradient(160deg, rgba(10, 11, 14, 0.894), rgba(0, 0, 0, 0.894))"}
+PASS | 设置面板提供四档主题：glass / white / black / system | {"count":4,"values":"glass,white,black,system"}
+PASS | 切深色即时生效并持久化：body[data-theme=black] 且写入 config | {"themeDark":{"theme":"black","legacyDark":false},"themeSaved":{"theme":"black"}}
+PASS | 深色主题下 MD 工具条按钮为深底浅字（不再白字压白底） | {"bg":"rgba(255, 255, 255, 0.067)","alpha":0.067,"fg":"rgb(179, 185, 197)","minChannel":179}
+PASS | 主题与透明度恢复默认（glass / 100%），不污染环境 | {"theme":"glass","alpha":1,"panelA":"1","dataset":"glass","legacyDark":false}
+PASS | 详情视图同步圆角留白并保留唯一关闭 X | {"radius":"20px","overlayPadding":"8px","closeX":"block"}
+PASS | 主界面外壳/工作区/视图无垂直溢出，列表具备滚动能力 | {"items":7,"overflowY":"auto","results":{"clientH":438,"scrollH":660},"shell":{"clientH":623,"scrollH":623},"ws":{"clientH":527,"scrollH":527},"view":{"clientH":527,"scrollH":527}}
+PASS | 当前 7 条记录时滚轮可滚到底部区域（scrollTop > 0） | scrollTop=222.6666717529297
+PASS | 37 条记录时列表仍被限制在工作区内且滚轮可滚 | {"items":37,"clientH":438,"scrollH":3250,"wsClientH":527,"wsScrollH":527,"scrollTop":600}
+PASS | 键盘下键把原本在视口外的选中项自动滚入视野 | {"selected":10,"scrollTop":560,"activeTitle":"滚动测试记录 3","activeInView":true}
+PASS | 设置面板完整落在圆角窗口内（分页栏与内容都不被裁切） | {"shown":true,"insideShell":true,"navInside":true,"w":722,"h":552}
+PASS | 标签管理页溢出时仍可正常滚动 | {"clientH":527,"scrollH":2716,"overflowY":"auto","x":603.0000152587891,"y":324.0000114440918,"scrollTop":400}
+PASS | 简洁搜索窗滚动不受影响（仍限高 440px 且溢出可滚） | {"clientH":440,"scrollH":2431,"maxHeight":"440px","overflowY":"auto","x":328.0000104904175,"y":315.33333587646484,"scrollTop":500}
+PASS | 能读取可用工作区与主窗口外框 | {"work":{"x":0,"y":0,"w":1920,"h":1020},"windows":{"main":{"hwnd":919530,"x":210,"y":30,"w":1500,"h":960,"scale":1.5,"visible":true,"max":false},"spotlight":{"hwnd":2819956,"x":468,"y":153,"w":984,"h":714,"scale":1.5,"visible":false,"max":false}}}
+PASS | 主窗口打开后完整落在可用工作区内（不压任务栏） | {"win":{"hwnd":919530,"x":210,"y":30,"w":1500,"h":960,"scale":1.5,"visible":true,"max":false},"work":{"x":0,"y":0,"w":1920,"h":1020}}
+PASS | 默认尺寸为 1000×640 逻辑像素 | 逻辑 1000.0×640.0（scale=1.5）
+PASS | 默认不铺满工作区且在工作区内居中 | {"defW":1000,"defH":640,"workLW":1280,"workLH":680,"winCenter":[960,510],"workCenter":[960,510]}
+PASS | 窗口完全跑到屏幕外后再次打开会回到工作区内并保持默认尺寸 | {"win":{"hwnd":919530,"x":210,"y":30,"w":1500,"h":960,"scale":1.5,"visible":true,"max":false},"work":{"x":0,"y":0,"w":1920,"h":1020}}
+PASS | 窗口大于工作区时再次打开会等比缩回工作区内 | {"big":{"w":2496,"h":1326},"fit":{"w":1851,"h":984},"fitLogical":[1234,656],"ratioBig":1.8823529411764706,"ratioFit":1.8810975609756098,"work":{"x":0,"y":0,"w":1920,"h":1020}}
+PASS | 接近工作区大小且部分出界时再次打开仍完整落在工作区内 | {"win":{"hwnd":919530,"x":8,"y":8,"w":1905,"h":1005,"scale":1.5,"visible":true,"max":false},"work":{"x":0,"y":0,"w":1920,"h":1020}}
+PASS | 用户手动摆放的合法位置和尺寸再次打开时保持不变 | {"before":{"hwnd":919530,"x":180,"y":135,"w":1350,"h":855,"scale":1.5,"visible":true,"max":false},"after":{"hwnd":919530,"x":180,"y":135,"w":1350,"h":855,"scale":1.5,"visible":true,"max":false}}
+PASS | 用户手动最大化后再次打开仍保持最大化（不被适配逻辑还原） | {"before":{"hwnd":919530,"x":-11,"y":-11,"w":1942,"h":1042,"scale":1.5,"visible":true,"max":true},"after":{"hwnd":919530,"x":-11,"y":-11,"w":1942,"h":1042,"scale":1.5,"visible":true,"max":true}}
+PASS | 缩到 720×460 时顶栏、状态栏、搜索框、列表不被横向截断 | {"innerW":720,"innerH":460,"docScrollW":720,"bodyScrollW":720,"topbarScrollW":703,"topbarClientW":703,"statusScrollW":703,"statusClientW":703,"winBtnsRight":699.3333587646484,"winBtnsTop":20.33333396911621,"searchW":338.875,"searchLeft":224.6666717529297,"resultsClientH":268,"resultsScrollH":660,"sidebarW":168,"tagView":{"clientH":347,"scrollH":630,"overflowY":"auto","pileH":464}}
+PASS | 缩到 720×460 时内容页与编辑区完整可见且不被裁切 | {"detailW":704,"detailH":444,"left":8,"top":8,"right":712,"bottom":452,"innerW":720,"innerH":460,"mdClientH":258,"overlayOverflowX":false,"docOverflowX":false}
+PASS | 缩到 800×500 时界面同样完整无横向溢出 | {"innerW":800,"docScrollW":800,"bodyScrollW":800,"topbarScrollW":783,"topbarClientW":783,"statusScrollW":783,"statusClientW":783,"sidebarW":168,"resultsClientH":308}
+PASS | 搜索窗弹出后完整落在可用工作区内且保持 656×476 | {"spot":{"hwnd":2819956,"x":468,"y":153,"w":984,"h":714,"scale":1.5,"visible":true,"max":false},"work":{"x":0,"y":0,"w":1920,"h":1020}}
+
+===== 汇总 =====
+[通过] 找到主窗口网页视图
+[通过] 找到全局搜索窗网页视图
+[通过] 启动后主页面与搜索窗都不弹出（仅驻留托盘）
+[通过] 主窗口已在后台加载数据且未打开详情
+[通过] 唤起搜索窗：搜索窗可见、主窗口隐藏
+[通过] 点击记录：主窗口显示前详情已渲染完成（不先闪列表页）
+[通过] 点击记录：主窗口恢复可见且非最小化、搜索窗收起
+[通过] 点击记录：详情已打开为对应片段且内容渲染正常
+[通过] 仅内容页模式：主页面彻底隐藏（不垫在内容页背后）
+[通过] 仅内容页模式：内容页保留唯一的关闭 X（无重复关闭按钮）
+[通过] 内容页按 Esc：退回到简洁面板（主窗口隐藏、搜索窗可见），不出现主页面
+[通过] 退回简洁面板保留上次搜索词、结果并聚焦搜索框
+[通过] 简洁面板再按 Esc：面板收起、主页面不出现、进程仍驻留
+[通过] 双击托盘图标：主窗口显示主页面（列表在渲染，无详情层）
+[通过] 主页面点记录：进入详情页（主页面隐藏、非仅内容模式、可返回）
+[通过] 主页面进入的详情关闭后回到主页面（窗口仍可见、列表恢复）
+[通过] 主页面收起后主窗口隐藏（主页面会话结束）
+[通过] 主页面收起后唤起搜索窗：主窗口仍隐藏、搜索窗可见
+[通过] 快速新建：主窗口显示前新建编辑器已渲染完成（不先闪列表页）
+[通过] 快速新建：显示的是新建编辑器且主页面隐藏
+[通过] 新建内容页按 Esc：退回简洁面板、不露出主页面
+[通过] 再次从搜索打开记录：仅内容页模式正常
+[通过] 仅内容页点「完成」：退回简洁面板、不显示主页面
+[通过] 测试全程未产生多余 Lite Note 进程（单实例保持）
+[通过] 主页面已打开时从搜索点记录：详情正常打开且不属于仅内容模式
+[通过] 关闭该详情后回到主页面（窗口保持可见、列表恢复）
+[通过] 点窗口 X 后主页面收起、主窗口隐藏
+[通过] 点窗口 X 后进程仍驻留（收进托盘）
+[通过] 主页面收起后再从搜索打开记录：仍是仅内容页（不把主页面带出来）
+[通过] 主页面打开时唤起搜索：主窗口暂隐、搜索窗可见
+[通过] 搜索窗按 Esc 取消：还原主页面（窗口可见、主页面在渲染）
+[通过] 编辑栏仅保留「Markdown 所见即所得」，不再显示提示文案
+[通过] 新建记录提供标签关联入口，未保存时不显示删除记录
+[通过] 标签选择面板按分组列出可选标签
+[通过] 点击标签后即时关联到新记录
+[通过] 新记录保存后带上所选标签并出现在列表
+[通过] 打开已有记录时显示「删除记录」按钮
+[通过] 删除记录后详情关闭，列表与本地数据都不再有该记录
+[通过] 标签管理渲染出带关联记录的标签
+[通过] 标签有关联记录时禁止删除并提示关联数量
+[通过] 可在标签管理新建未关联的临时标签
+[通过] 未关联记录的标签可删除，并从界面与本地数据中移除
+[通过] 测试数据中存在多块 + 代码块的记录（用于全选验证）
+[通过] 打开含多块与代码块的记录
+[通过] 文本块内按 Ctrl+A：跨全部块全选（不再只选当前一块）
+[通过] 全选时代码块同步呈现选中底色（文档选区覆盖不到的 textarea 也有视觉反馈）
+[通过] 全选后 Ctrl+C：剪贴板写入完整内容（含首块、末块与代码块正文）
+[通过] 选区被收起后退出全选态（再次 Ctrl+C 不会当成全选）
+[通过] 全选后按退格：整个内容区清空为单个空段落（不残留其它块）
+[通过] 全选后直接键入字符：整篇被新字符替换为单段落
+[通过] 全选后粘贴多行 Markdown：整篇替换并按行拆回标题/列表块
+[通过] 代码块内第一次 Ctrl+A：仍全选当前代码块全部代码
+[通过] 代码块内再按一次 Ctrl+A：升级为全选整个内容区
+[通过] 全选编辑验证结束后关闭详情且未污染本地数据（未保存即丢弃）
+[通过] 主窗口圆角、离线字体与统一圆润图标样式就位
+[通过] 左下角设置入口与自绘窗口按钮就位，顶栏重复快捷键按钮已收敛
+[通过] 点设置一次直接打开统一面板：默认「通用」页，且透明度/置顶/自启/主题齐全、旧二级菜单已移除
+[通过] 切到「快捷键」页：分页切换且输入框带当前生效的组合键
+[通过] 快捷键修改后保存并同步状态栏提示（Ctrl+Alt+J）
+[通过] 快捷键恢复默认 Ctrl+Alt+K，不污染环境
+[通过] 非法快捷键（缺少修饰键）被拒绝且原快捷键仍生效
+[失败] 拖动透明度滑杆实时生效：--panel-a=0.7、读数 70%、玻璃 alpha 变小、窗口级无外投影
+[通过] 松手后透明度写入 config.json
+[失败] 透明度同步到独立搜索窗：--panel-a=0.7 且玻璃白 alpha 降到 0.43 档
+[通过] 设置面板提供四档主题：glass / white / black / system
+[通过] 切深色即时生效并持久化：body[data-theme=black] 且写入 config
+[通过] 深色主题下 MD 工具条按钮为深底浅字（不再白字压白底）
+[通过] 主题与透明度恢复默认（glass / 100%），不污染环境
+[通过] 详情视图同步圆角留白并保留唯一关闭 X
+[通过] 主界面外壳/工作区/视图无垂直溢出，列表具备滚动能力
+[通过] 当前 7 条记录时滚轮可滚到底部区域（scrollTop > 0）
+[通过] 37 条记录时列表仍被限制在工作区内且滚轮可滚
+[通过] 键盘下键把原本在视口外的选中项自动滚入视野
+[通过] 设置面板完整落在圆角窗口内（分页栏与内容都不被裁切）
+[通过] 标签管理页溢出时仍可正常滚动
+[通过] 简洁搜索窗滚动不受影响（仍限高 440px 且溢出可滚）
+[通过] 能读取可用工作区与主窗口外框
+[通过] 主窗口打开后完整落在可用工作区内（不压任务栏）
+[通过] 默认尺寸为 1000×640 逻辑像素
+[通过] 默认不铺满工作区且在工作区内居中
+[通过] 窗口完全跑到屏幕外后再次打开会回到工作区内并保持默认尺寸
+[通过] 窗口大于工作区时再次打开会等比缩回工作区内
+[通过] 接近工作区大小且部分出界时再次打开仍完整落在工作区内
+[通过] 用户手动摆放的合法位置和尺寸再次打开时保持不变
+[通过] 用户手动最大化后再次打开仍保持最大化（不被适配逻辑还原）
+[通过] 缩到 720×460 时顶栏、状态栏、搜索框、列表不被横向截断
+[通过] 缩到 720×460 时内容页与编辑区完整可见且不被裁切
+[通过] 缩到 800×500 时界面同样完整无横向溢出
+[通过] 搜索窗弹出后完整落在可用工作区内且保持 656×476
+共 89 项，通过 87，失败 2
+transition exit=1
+
+[4] node tests/transition_tests.js
+PASS | 找到主窗口网页视图
+PASS | 找到全局搜索窗网页视图
+PASS | 启动后主页面与搜索窗都不弹出（仅驻留托盘） | [{"title":"Lite Note Search","visible":false,"iconic":false},{"title":"Lite Note","visible":false,"iconic":false}]
+PASS | 主窗口已在后台加载数据且未打开详情 | {"boot":{"items":7,"detail":false},"libCount":7}
+PASS | 唤起搜索窗：搜索窗可见、主窗口隐藏 | [{"title":"Lite Note Search","visible":true,"iconic":false},{"title":"Lite Note","visible":false,"iconic":false}]
+PASS | 点击记录：主窗口显示前详情已渲染完成（不先闪列表页） | {"detailAt":1798170880992,"visibleAt":1798170881001,"deltaMs":-9,"trace":[{"t":1798170880462,"shown":false,"titleEdit":false,"title":"标题"},{"t":1798170880992,"shown":true,"titleEdit":false,"title":"useDebounce 防抖钩子"}],"events":[[1798170881001,true]]}
+PASS | 点击记录：主窗口恢复可见且非最小化、搜索窗收起 | [{"title":"Lite Note","visible":true,"iconic":false},{"title":"Lite Note Search","visible":false,"iconic":false}]
+PASS | 点击记录：详情已打开为对应片段且内容渲染正常 | {"vs1":{"detailShown":true,"detailOpenClass":true,"contentOnlyClass":true,"shellDisplay":"none","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false},"blocks":{"blocks":5,"hlKw":8}}
+PASS | 仅内容页模式：主页面彻底隐藏（不垫在内容页背后） | {"detailShown":true,"detailOpenClass":true,"contentOnlyClass":true,"shellDisplay":"none","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false}
+PASS | 仅内容页模式：内容页保留唯一的关闭 X（无重复关闭按钮） | {"detailShown":true,"detailOpenClass":true,"contentOnlyClass":true,"shellDisplay":"none","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false}
+node : 测试脚本异常: Error: CDP timeout: Runtime.evaluate
+所在位置 行:22 字符: 1
++ node tests/transition_tests.js 2>&1 | Tee-Object -FilePath $log -Appe ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (测试脚本异常: Error: ...untime.evaluate:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    at Timeout._onTimeout (D:\AIPlay\workspace\code-note\tests\transition_tests.js:49:69)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+transition exit=2
+
+[4] node tests/transition_tests.js
+PASS | 找到主窗口网页视图
+PASS | 找到全局搜索窗网页视图
+PASS | 启动后主页面与搜索窗都不弹出（仅驻留托盘） | [{"title":"Lite Note Search","visible":false,"iconic":false},{"title":"Lite Note","visible":false,"iconic":false}]
+PASS | 主窗口已在后台加载数据且未打开详情 | {"boot":{"items":7,"detail":false},"libCount":7}
+PASS | 唤起搜索窗：搜索窗可见、主窗口隐藏 | [{"title":"Lite Note Search","visible":true,"iconic":false},{"title":"Lite Note","visible":false,"iconic":false}]
+PASS | 点击记录：主窗口显示前详情已渲染完成（不先闪列表页） | {"detailAt":1798170912889,"visibleAt":1798170912896,"deltaMs":-7,"trace":[{"t":1798170912580,"shown":false,"titleEdit":false,"title":"标题"},{"t":1798170912889,"shown":true,"titleEdit":false,"title":"useDebounce 防抖钩子"}],"events":[[1798170912896,true]]}
+PASS | 点击记录：主窗口恢复可见且非最小化、搜索窗收起 | [{"title":"Lite Note","visible":true,"iconic":false},{"title":"Lite Note Search","visible":false,"iconic":false}]
+PASS | 点击记录：详情已打开为对应片段且内容渲染正常 | {"vs1":{"detailShown":true,"detailOpenClass":true,"contentOnlyClass":true,"shellDisplay":"none","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false},"blocks":{"blocks":5,"hlKw":8}}
+PASS | 仅内容页模式：主页面彻底隐藏（不垫在内容页背后） | {"detailShown":true,"detailOpenClass":true,"contentOnlyClass":true,"shellDisplay":"none","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false}
+PASS | 仅内容页模式：内容页保留唯一的关闭 X（无重复关闭按钮） | {"detailShown":true,"detailOpenClass":true,"contentOnlyClass":true,"shellDisplay":"none","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false}
+PASS | 内容页按 Esc：退回到简洁面板（主窗口隐藏、搜索窗可见），不出现主页面 | {"ws":[{"title":"Lite Note Search","visible":true,"iconic":false},{"title":"Lite Note","visible":false,"iconic":false}],"vs2":{"detailShown":false,"detailOpenClass":false,"contentOnlyClass":false,"shellDisplay":"flex","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false}}
+PASS | 退回简洁面板保留上次搜索词、结果并聚焦搜索框 | {"vis":"visible","q":"防抖","rows":1,"focused":true}
+PASS | 简洁面板再按 Esc：面板收起、主页面不出现、进程仍驻留 | {"ws":[{"title":"Lite Note Search","visible":false,"iconic":false},{"title":"Lite Note","visible":false,"iconic":false}],"vs2b":{"detailShown":false,"detailOpenClass":false,"contentOnlyClass":false,"shellDisplay":"flex","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false}}
+PASS | 双击托盘图标：主窗口显示主页面（列表在渲染，无详情层） | {"ws":[{"title":"Lite Note","visible":true,"iconic":false},{"title":"Lite Note Search","visible":false,"iconic":false}],"vs3":{"detailShown":false,"detailOpenClass":false,"contentOnlyClass":false,"shellDisplay":"flex","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false}}
+PASS | 主页面点记录：进入详情页（主页面隐藏、非仅内容模式、可返回） | {"firstTitle":"hello","vs4a":{"detailShown":true,"detailOpenClass":true,"contentOnlyClass":false,"shellDisplay":"none","closeXDisplay":"block","title":"hello","titleInputVisible":false}}
+PASS | 主页面进入的详情关闭后回到主页面（窗口仍可见、列表恢复） | {"vs4b":{"detailShown":false,"detailOpenClass":false,"contentOnlyClass":false,"shellDisplay":"flex","closeXDisplay":"block","title":"hello","titleInputVisible":false},"ws":[{"title":"Lite Note","visible":true,"iconic":false},{"title":"Lite Note Search","visible":false,"iconic":false}]}
+PASS | 主页面收起后主窗口隐藏（主页面会话结束） | [{"title":"Lite Note","visible":false,"iconic":false},{"title":"Lite Note Search","visible":false,"iconic":false}]
+PASS | 主页面收起后唤起搜索窗：主窗口仍隐藏、搜索窗可见 | [{"title":"Lite Note Search","visible":true,"iconic":false},{"title":"Lite Note","visible":false,"iconic":false}]
+PASS | 快速新建：主窗口显示前新建编辑器已渲染完成（不先闪列表页） | {"newAt":1798170920645,"visibleAt":1798170920655,"deltaMs":-10,"trace":[{"t":1798170920327,"shown":false,"titleEdit":false,"title":"hello"},{"t":1798170920645,"shown":true,"titleEdit":true,"title":""}],"events":[[1798170920655,true]]}
+PASS | 快速新建：显示的是新建编辑器且主页面隐藏 | {"vs5":{"detailShown":true,"detailOpenClass":true,"contentOnlyClass":true,"shellDisplay":"none","closeXDisplay":"block","title":"","titleInputVisible":true},"ws":[{"title":"Lite Note","visible":true,"iconic":false},{"title":"Lite Note Search","visible":false,"iconic":false}]}
+PASS | 新建内容页按 Esc：退回简洁面板、不露出主页面 | [{"title":"Lite Note Search","visible":true,"iconic":false},{"title":"Lite Note","visible":false,"iconic":false}]
+PASS | 再次从搜索打开记录：仅内容页模式正常 | {"detailShown":true,"detailOpenClass":true,"contentOnlyClass":true,"shellDisplay":"none","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false}
+PASS | 仅内容页点「完成」：退回简洁面板、不显示主页面 | {"ws":[{"title":"Lite Note Search","visible":true,"iconic":false},{"title":"Lite Note","visible":false,"iconic":false}],"vs6b":{"detailShown":false,"detailOpenClass":false,"contentOnlyClass":false,"shellDisplay":"flex","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false}}
+PASS | 测试全程未产生多余 Lite Note 进程（单实例保持） | alive
+PASS | 主页面已打开时从搜索点记录：详情正常打开且不属于仅内容模式 | {"vs7a":{"detailShown":true,"detailOpenClass":true,"contentOnlyClass":false,"shellDisplay":"none","closeXDisplay":"block","title":"幂等写库：唯一键去重","titleInputVisible":false},"ws":[{"title":"Lite Note","visible":true,"iconic":false},{"title":"Lite Note Search","visible":false,"iconic":false}]}
+PASS | 关闭该详情后回到主页面（窗口保持可见、列表恢复） | {"vs7b":{"detailShown":false,"detailOpenClass":false,"contentOnlyClass":false,"shellDisplay":"flex","closeXDisplay":"block","title":"幂等写库：唯一键去重","titleInputVisible":false},"ws":[{"title":"Lite Note","visible":true,"iconic":false},{"title":"Lite Note Search","visible":false,"iconic":false}]}
+PASS | 点窗口 X 后主页面收起、主窗口隐藏 | [{"title":"Lite Note","visible":false,"iconic":false},{"title":"Lite Note Search","visible":false,"iconic":false}]
+PASS | 点窗口 X 后进程仍驻留（收进托盘） | alive
+PASS | 主页面收起后再从搜索打开记录：仍是仅内容页（不把主页面带出来） | {"detailShown":true,"detailOpenClass":true,"contentOnlyClass":true,"shellDisplay":"none","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false}
+PASS | 主页面打开时唤起搜索：主窗口暂隐、搜索窗可见 | [{"title":"Lite Note Search","visible":true,"iconic":false},{"title":"Lite Note","visible":false,"iconic":false}]
+PASS | 搜索窗按 Esc 取消：还原主页面（窗口可见、主页面在渲染） | {"ws":[{"title":"Lite Note","visible":true,"iconic":false},{"title":"Lite Note Search","visible":false,"iconic":false}],"vs9":{"detailShown":false,"detailOpenClass":false,"contentOnlyClass":false,"shellDisplay":"flex","closeXDisplay":"block","title":"useDebounce 防抖钩子","titleInputVisible":false}}
+PASS | 编辑栏仅保留「Markdown 所见即所得」，不再显示提示文案 | {"label":"Markdown 所见即所得","text":"Markdown 所见即所得 H B • 列表 ❝ 引用 </> ＋ 代码块","hintExists":false}
+PASS | 新建记录提供标签关联入口，未保存时不显示删除记录 | {"shown":true,"titleInputVisible":true,"tagEditor":true,"chips":0,"emptyText":"未关联标签","pickerHidden":true,"deleteDisplay":"none"}
+PASS | 标签选择面板按分组列出可选标签 | {"hidden":false,"groups":3,"opts":10}
+PASS | 点击标签后即时关联到新记录 | {"picked":["Rust","Python"],"chipsAfterPick":["Rust","Python"]}
+PASS | 新记录保存后带上所选标签并出现在列表 | {"count":8,"found":true,"tags":["Rust","Python"],"inList":true}
+PASS | 打开已有记录时显示「删除记录」按钮 | {"shown":true,"deleteVisible":true}
+PASS | 删除记录后详情关闭，列表与本地数据都不再有该记录 | {"shown":false,"count":7,"found":false,"inList":false}
+PASS | 标签管理渲染出带关联记录的标签 | Rust
+PASS | 标签有关联记录时禁止删除并提示关联数量 | {"toast":"标签「Rust」已关联 1 条记录，无法删除","toastShown":true,"toastError":true,"stillThere":true}
+PASS | 可在标签管理新建未关联的临时标签 | 测试临时标签-1798170940197
+PASS | 未关联记录的标签可删除，并从界面与本地数据中移除 | {"stillDom":false,"stillData":false,"toast":"已删除标签「测试临时标签-1798170940197」"}
+PASS | 测试数据中存在多块 + 代码块的记录（用于全选验证） | 带重试的异步请求
+PASS | 打开含多块与代码块的记录 | {"title":"带重试的异步请求","blocks":7,"codes":1}
+PASS | 文本块内按 Ctrl+A：跨全部块全选（不再只选当前一块） | {"allClass":true,"startInFirst":true,"endInLast":true,"collapsed":false,"textLen":712,"rangeTextLen":712,"sumLen":160,"firstLen":8,"hasFirst":true,"hasLast":true,"codeBg":"rgba(120, 158, 200, 0.22)"}
+PASS | 全选时代码块同步呈现选中底色（文档选区覆盖不到的 textarea 也有视觉反馈） | rgba(120, 158, 200, 0.22)
+PASS | 全选后 Ctrl+C：剪贴板写入完整内容（含首块、末块与代码块正文） | {"head":"带重试的异步请求\n对网络抖动场景，用**指数退避**重试，避免雪崩。\n• 每次重试间隔翻倍：200ms → 400ms → 800ms\n• 单次请求设置超时，防","tail":" retries failed\"))\n}\n调用方式：`fetch_with_retry(url, 3).await?;`","len":663,"hasLast":true,"hasCode":true}
+PASS | 选区被收起后退出全选态（再次 Ctrl+C 不会当成全选） | {"allClass":false,"collapsed":true}
+PASS | 全选后按退格：整个内容区清空为单个空段落（不残留其它块） | {"blocks":1,"codes":0,"edCount":1,"text":"","allClass":false,"focused":true}
+PASS | 全选后直接键入字符：整篇被新字符替换为单段落 | {"blocks":1,"codes":0,"text":"X","allClass":false}
+PASS | 全选后粘贴多行 Markdown：整篇替换并按行拆回标题/列表块 | {"blocks":["md-block md-h2","md-block md-ul md-li","md-block md-ul md-li"],"texts":["粘贴标题","列表项一","列表项二"],"codes":0,"allClass":false}
+PASS | 代码块内第一次 Ctrl+A：仍全选当前代码块全部代码 | {"allClass":false,"start":0,"end":482,"len":482,"focused":true}
+PASS | 代码块内再按一次 Ctrl+A：升级为全选整个内容区 | {"allClass":true,"startInFirst":true,"endInLast":true}
+PASS | 全选编辑验证结束后关闭详情且未污染本地数据（未保存即丢弃） | {"shown":false,"count":7,"contentSame":true,"allClass":false}
+PASS | 主窗口圆角、离线字体与统一圆润图标样式就位 | {"radius":"20px","bodyPadding":"8px","hasGoogleFont":false,"fontFamily":"\"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", sans-serif","logoFill":"#e8f0f9","settingsBtn":true,"topShortcutBtn":false,"winBtns":true,"hint":"Ctrl+Alt+K"}
+PASS | 左下角设置入口与自绘窗口按钮就位，顶栏重复快捷键按钮已收敛 | {"radius":"20px","bodyPadding":"8px","hasGoogleFont":false,"fontFamily":"\"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", sans-serif","logoFill":"#e8f0f9","settingsBtn":true,"topShortcutBtn":false,"winBtns":true,"hint":"Ctrl+Alt+K"}
+PASS | 点设置一次直接打开统一面板：默认「通用」页，且透明度/置顶/自启/主题齐全、旧二级菜单已移除 | {"shown":true,"tabs":["general","shortcut"],"active":"general","generalVisible":true,"shortcutHidden":true,"hasAlpha":true,"hasTopmost":true,"hasAutostart":true,"hasTheme":true,"noOldMenu":true}
+PASS | 切到「快捷键」页：分页切换且输入框带当前生效的组合键 | {"visible":true,"input":"Ctrl+Alt+K"}
+PASS | 快捷键修改后保存并同步状态栏提示（Ctrl+Alt+J） | {"sc":"Ctrl+Alt+J","hint":"Ctrl+Alt+J","closed":true}
+PASS | 快捷键恢复默认 Ctrl+Alt+K，不污染环境 | Ctrl+Alt+K
+PASS | 非法快捷键（缺少修饰键）被拒绝且原快捷键仍生效 | {"sc":"Ctrl+Alt+K","msg":"快捷键设置失败：请至少带一个修饰键（Ctrl / Alt / Shift），避免误触","open":true}
+PASS | 拖动透明度滑杆实时生效：--panel-a=0.7、读数 70%、玻璃 alpha 变小、窗口级无外投影 | {"theme":"glass","panelA":"0.7","label":"70%","a100":0.62,"a70":0.435,"changed":true,"bg70":"linear-gradient(128deg, rgba(255, 255, 255, 0.435) 0%, rgba(255, 255, 255, 0.07) 32%, rgba(255, 255, 255, 0.016) 52%, rgba(255, 255, 255, 0.21) 100%), linear-gradient(160deg, rgba(255, 255, 255, 0.21), rgba(255, 255, 255, 0.098))","outerShadow":[]}
+PASS | 松手后透明度写入 config.json | {"s":0.7}
+PASS | 透明度同步到独立搜索窗：--panel-a=0.7 且外壳底色与主窗口一致 | {"spot":"0.7","same":true}
+PASS | 设置面板提供四档主题：glass / white / black / system | {"count":4,"values":"glass,white,black,system"}
+PASS | 切深色即时生效并持久化：body[data-theme=black] 且写入 config | {"themeDark":{"theme":"black","legacyDark":false},"themeSaved":{"theme":"black"}}
+PASS | 深色主题下 MD 工具条按钮为深底浅字（不再白字压白底） | {"bg":"rgba(255, 255, 255, 0.067)","alpha":0.067,"fg":"rgb(179, 185, 197)","minChannel":179}
+PASS | 主题与透明度恢复默认（glass / 100%），不污染环境 | {"theme":"glass","alpha":1,"panelA":"1","dataset":"glass","legacyDark":false}
+PASS | 详情视图同步圆角留白并保留唯一关闭 X | {"radius":"20px","overlayPadding":"8px","closeX":"block"}
+PASS | 主界面外壳/工作区/视图无垂直溢出，列表具备滚动能力 | {"items":7,"overflowY":"auto","results":{"clientH":438,"scrollH":660},"shell":{"clientH":623,"scrollH":623},"ws":{"clientH":527,"scrollH":527},"view":{"clientH":527,"scrollH":527}}
+PASS | 当前 7 条记录时滚轮可滚到底部区域（scrollTop > 0） | scrollTop=222.6666717529297
+PASS | 37 条记录时列表仍被限制在工作区内且滚轮可滚 | {"items":37,"clientH":438,"scrollH":3250,"wsClientH":527,"wsScrollH":527,"scrollTop":600}
+PASS | 键盘下键把原本在视口外的选中项自动滚入视野 | {"selected":10,"scrollTop":560,"activeTitle":"滚动测试记录 3","activeInView":true}
+PASS | 设置面板完整落在圆角窗口内（分页栏与内容都不被裁切） | {"shown":true,"insideShell":true,"navInside":true,"w":721,"h":552}
+PASS | 标签管理页溢出时仍可正常滚动 | {"clientH":527,"scrollH":2716,"overflowY":"auto","x":603.0000152587891,"y":324.0000114440918,"scrollTop":400}
+PASS | 简洁搜索窗滚动不受影响（仍限高 440px 且溢出可滚） | {"clientH":440,"scrollH":2431,"maxHeight":"440px","overflowY":"auto","x":328.0000104904175,"y":315.33333587646484,"scrollTop":500}
+PASS | 能读取可用工作区与主窗口外框 | {"work":{"x":0,"y":0,"w":1920,"h":1020},"windows":{"main":{"hwnd":1509412,"x":210,"y":30,"w":1500,"h":960,"scale":1.5,"visible":true,"max":false},"spotlight":{"hwnd":1968082,"x":468,"y":153,"w":984,"h":714,"scale":1.5,"visible":false,"max":false}}}
+PASS | 主窗口打开后完整落在可用工作区内（不压任务栏） | {"win":{"hwnd":1509412,"x":210,"y":30,"w":1500,"h":960,"scale":1.5,"visible":true,"max":false},"work":{"x":0,"y":0,"w":1920,"h":1020}}
+PASS | 默认尺寸为 1000×640 逻辑像素 | 逻辑 1000.0×640.0（scale=1.5）
+PASS | 默认不铺满工作区且在工作区内居中 | {"defW":1000,"defH":640,"workLW":1280,"workLH":680,"winCenter":[960,510],"workCenter":[960,510]}
+PASS | 窗口完全跑到屏幕外后再次打开会回到工作区内并保持默认尺寸 | {"win":{"hwnd":1509412,"x":210,"y":30,"w":1500,"h":960,"scale":1.5,"visible":true,"max":false},"work":{"x":0,"y":0,"w":1920,"h":1020}}
+PASS | 窗口大于工作区时再次打开会等比缩回工作区内 | {"big":{"w":2496,"h":1326},"fit":{"w":1851,"h":984},"fitLogical":[1234,656],"ratioBig":1.8823529411764706,"ratioFit":1.8810975609756098,"work":{"x":0,"y":0,"w":1920,"h":1020}}
+PASS | 接近工作区大小且部分出界时再次打开仍完整落在工作区内 | {"win":{"hwnd":1509412,"x":8,"y":8,"w":1905,"h":1005,"scale":1.5,"visible":true,"max":false},"work":{"x":0,"y":0,"w":1920,"h":1020}}
+PASS | 用户手动摆放的合法位置和尺寸再次打开时保持不变 | {"before":{"hwnd":1509412,"x":180,"y":135,"w":1350,"h":855,"scale":1.5,"visible":true,"max":false},"after":{"hwnd":1509412,"x":180,"y":135,"w":1350,"h":855,"scale":1.5,"visible":true,"max":false}}
+PASS | 用户手动最大化后再次打开仍保持最大化（不被适配逻辑还原） | {"before":{"hwnd":1509412,"x":-11,"y":-11,"w":1942,"h":1042,"scale":1.5,"visible":true,"max":true},"after":{"hwnd":1509412,"x":-11,"y":-11,"w":1942,"h":1042,"scale":1.5,"visible":true,"max":true}}
+PASS | 缩到 720×460 时顶栏、状态栏、搜索框、列表不被横向截断 | {"innerW":720,"innerH":460,"docScrollW":720,"bodyScrollW":720,"topbarScrollW":703,"topbarClientW":703,"statusScrollW":703,"statusClientW":703,"winBtnsRight":699.3333587646484,"winBtnsTop":20.33333396911621,"searchW":338.875,"searchLeft":224.6666717529297,"resultsClientH":268,"resultsScrollH":660,"sidebarW":168,"tagView":{"clientH":347,"scrollH":630,"overflowY":"auto","pileH":464}}
+PASS | 缩到 720×460 时内容页与编辑区完整可见且不被裁切 | {"detailW":704,"detailH":444,"left":8,"top":8,"right":712,"bottom":452,"innerW":720,"innerH":460,"mdClientH":258,"overlayOverflowX":false,"docOverflowX":false}
+PASS | 缩到 800×500 时界面同样完整无横向溢出 | {"innerW":800,"docScrollW":800,"bodyScrollW":800,"topbarScrollW":783,"topbarClientW":783,"statusScrollW":783,"statusClientW":783,"sidebarW":168,"resultsClientH":308}
+PASS | 搜索窗弹出后完整落在可用工作区内且保持 656×476 | {"spot":{"hwnd":1968082,"x":468,"y":153,"w":984,"h":714,"scale":1.5,"visible":true,"max":false},"work":{"x":0,"y":0,"w":1920,"h":1020}}
+
+===== 汇总 =====
+[通过] 找到主窗口网页视图
+[通过] 找到全局搜索窗网页视图
+[通过] 启动后主页面与搜索窗都不弹出（仅驻留托盘）
+[通过] 主窗口已在后台加载数据且未打开详情
+[通过] 唤起搜索窗：搜索窗可见、主窗口隐藏
+[通过] 点击记录：主窗口显示前详情已渲染完成（不先闪列表页）
+[通过] 点击记录：主窗口恢复可见且非最小化、搜索窗收起
+[通过] 点击记录：详情已打开为对应片段且内容渲染正常
+[通过] 仅内容页模式：主页面彻底隐藏（不垫在内容页背后）
+[通过] 仅内容页模式：内容页保留唯一的关闭 X（无重复关闭按钮）
+[通过] 内容页按 Esc：退回到简洁面板（主窗口隐藏、搜索窗可见），不出现主页面
+[通过] 退回简洁面板保留上次搜索词、结果并聚焦搜索框
+[通过] 简洁面板再按 Esc：面板收起、主页面不出现、进程仍驻留
+[通过] 双击托盘图标：主窗口显示主页面（列表在渲染，无详情层）
+[通过] 主页面点记录：进入详情页（主页面隐藏、非仅内容模式、可返回）
+[通过] 主页面进入的详情关闭后回到主页面（窗口仍可见、列表恢复）
+[通过] 主页面收起后主窗口隐藏（主页面会话结束）
+[通过] 主页面收起后唤起搜索窗：主窗口仍隐藏、搜索窗可见
+[通过] 快速新建：主窗口显示前新建编辑器已渲染完成（不先闪列表页）
+[通过] 快速新建：显示的是新建编辑器且主页面隐藏
+[通过] 新建内容页按 Esc：退回简洁面板、不露出主页面
+[通过] 再次从搜索打开记录：仅内容页模式正常
+[通过] 仅内容页点「完成」：退回简洁面板、不显示主页面
+[通过] 测试全程未产生多余 Lite Note 进程（单实例保持）
+[通过] 主页面已打开时从搜索点记录：详情正常打开且不属于仅内容模式
+[通过] 关闭该详情后回到主页面（窗口保持可见、列表恢复）
+[通过] 点窗口 X 后主页面收起、主窗口隐藏
+[通过] 点窗口 X 后进程仍驻留（收进托盘）
+[通过] 主页面收起后再从搜索打开记录：仍是仅内容页（不把主页面带出来）
+[通过] 主页面打开时唤起搜索：主窗口暂隐、搜索窗可见
+[通过] 搜索窗按 Esc 取消：还原主页面（窗口可见、主页面在渲染）
+[通过] 编辑栏仅保留「Markdown 所见即所得」，不再显示提示文案
+[通过] 新建记录提供标签关联入口，未保存时不显示删除记录
+[通过] 标签选择面板按分组列出可选标签
+[通过] 点击标签后即时关联到新记录
+[通过] 新记录保存后带上所选标签并出现在列表
+[通过] 打开已有记录时显示「删除记录」按钮
+[通过] 删除记录后详情关闭，列表与本地数据都不再有该记录
+[通过] 标签管理渲染出带关联记录的标签
+[通过] 标签有关联记录时禁止删除并提示关联数量
+[通过] 可在标签管理新建未关联的临时标签
+[通过] 未关联记录的标签可删除，并从界面与本地数据中移除
+[通过] 测试数据中存在多块 + 代码块的记录（用于全选验证）
+[通过] 打开含多块与代码块的记录
+[通过] 文本块内按 Ctrl+A：跨全部块全选（不再只选当前一块）
+[通过] 全选时代码块同步呈现选中底色（文档选区覆盖不到的 textarea 也有视觉反馈）
+[通过] 全选后 Ctrl+C：剪贴板写入完整内容（含首块、末块与代码块正文）
+[通过] 选区被收起后退出全选态（再次 Ctrl+C 不会当成全选）
+[通过] 全选后按退格：整个内容区清空为单个空段落（不残留其它块）
+[通过] 全选后直接键入字符：整篇被新字符替换为单段落
+[通过] 全选后粘贴多行 Markdown：整篇替换并按行拆回标题/列表块
+[通过] 代码块内第一次 Ctrl+A：仍全选当前代码块全部代码
+[通过] 代码块内再按一次 Ctrl+A：升级为全选整个内容区
+[通过] 全选编辑验证结束后关闭详情且未污染本地数据（未保存即丢弃）
+[通过] 主窗口圆角、离线字体与统一圆润图标样式就位
+[通过] 左下角设置入口与自绘窗口按钮就位，顶栏重复快捷键按钮已收敛
+[通过] 点设置一次直接打开统一面板：默认「通用」页，且透明度/置顶/自启/主题齐全、旧二级菜单已移除
+[通过] 切到「快捷键」页：分页切换且输入框带当前生效的组合键
+[通过] 快捷键修改后保存并同步状态栏提示（Ctrl+Alt+J）
+[通过] 快捷键恢复默认 Ctrl+Alt+K，不污染环境
+[通过] 非法快捷键（缺少修饰键）被拒绝且原快捷键仍生效
+[通过] 拖动透明度滑杆实时生效：--panel-a=0.7、读数 70%、玻璃 alpha 变小、窗口级无外投影
+[通过] 松手后透明度写入 config.json
+[通过] 透明度同步到独立搜索窗：--panel-a=0.7 且外壳底色与主窗口一致
+[通过] 设置面板提供四档主题：glass / white / black / system
+[通过] 切深色即时生效并持久化：body[data-theme=black] 且写入 config
+[通过] 深色主题下 MD 工具条按钮为深底浅字（不再白字压白底）
+[通过] 主题与透明度恢复默认（glass / 100%），不污染环境
+[通过] 详情视图同步圆角留白并保留唯一关闭 X
+[通过] 主界面外壳/工作区/视图无垂直溢出，列表具备滚动能力
+[通过] 当前 7 条记录时滚轮可滚到底部区域（scrollTop > 0）
+[通过] 37 条记录时列表仍被限制在工作区内且滚轮可滚
+[通过] 键盘下键把原本在视口外的选中项自动滚入视野
+[通过] 设置面板完整落在圆角窗口内（分页栏与内容都不被裁切）
+[通过] 标签管理页溢出时仍可正常滚动
+[通过] 简洁搜索窗滚动不受影响（仍限高 440px 且溢出可滚）
+[通过] 能读取可用工作区与主窗口外框
+[通过] 主窗口打开后完整落在可用工作区内（不压任务栏）
+[通过] 默认尺寸为 1000×640 逻辑像素
+[通过] 默认不铺满工作区且在工作区内居中
+[通过] 窗口完全跑到屏幕外后再次打开会回到工作区内并保持默认尺寸
+[通过] 窗口大于工作区时再次打开会等比缩回工作区内
+[通过] 接近工作区大小且部分出界时再次打开仍完整落在工作区内
+[通过] 用户手动摆放的合法位置和尺寸再次打开时保持不变
+[通过] 用户手动最大化后再次打开仍保持最大化（不被适配逻辑还原）
+[通过] 缩到 720×460 时顶栏、状态栏、搜索框、列表不被横向截断
+[通过] 缩到 720×460 时内容页与编辑区完整可见且不被裁切
+[通过] 缩到 800×500 时界面同样完整无横向溢出
+[通过] 搜索窗弹出后完整落在可用工作区内且保持 656×476
+共 89 项，通过 89，失败 0
+transition exit=0
+
+[5] node tests/ui_e2e.js
+PASS | 找到主窗口网页视图
+PASS | 找到全局搜索窗网页视图
+PASS | 主窗口加载本地全部片段 | 全部片段 · 7 条 / 7
+PASS | 主窗口初始未打开详情
+PASS | 启动后主窗口隐藏（仅驻留托盘，主页面不弹出） | [{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false},{"title":"Lite Note","visible":false,"iconic":false,"fg":false}]
+PASS | 全局快捷键唤出搜索窗（无边框弹出窗可见） | [{"title":"Lite Note Search","visible":true,"iconic":false,"fg":true},{"title":"Lite Note","visible":false,"iconic":false,"fg":false}]
+PASS | 主窗口被隐藏 | [{"title":"Lite Note Search","visible":true,"iconic":false,"fg":true},{"title":"Lite Note","visible":false,"iconic":false,"fg":false}]
+PASS | 弹出窗加载全部片段并可搜索 | {"vis":"visible","rows":7,"body":"spotlight"}
+PASS | 输入“防抖”命中 1 条 | {"q":"防抖","rows":1,"firstTitle":"useDebounce 防抖钩子","countLabel":"全部片段 · 1 条"}
+PASS | 从搜索窗打开详情：窗口显示前详情已渲染完成（不先闪列表页） | {"detailAt":1798171000035,"visibleAt":1798171000069,"deltaMs":-34,"events":[[1798171000069,true]]}
+PASS | 点击后主窗口恢复可见且未最小化 | [{"title":"Lite Note","visible":true,"iconic":false,"fg":true},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]
+PASS | 点击后全局搜索窗收起 | {"spotAfter":{"vis":"visible"},"ws":[{"title":"Lite Note","visible":true,"iconic":false,"fg":true},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]}
+PASS | 主窗口切换到可见状态 | visible
+PASS | 详情层自动打开
+PASS | 仅内容页模式：主页面彻底隐藏，不垫在内容页背后 | {"contentOnlyClass":true,"detailOpenClass":true,"shellDisplay":"none"}
+PASS | 仅内容页模式：内容页保留唯一关闭 X（无重复关闭按钮） | block
+PASS | 编辑栏只保留「Markdown 所见即所得」 | {"label":"Markdown 所见即所得","hint":false,"bar":"Markdown 所见即所得\nH\nB\n• 列表\n❝ 引用\n</>\n＋ 代码块"}
+PASS | 打开的是点击的那条片段（useDebounce 防抖钩子） | useDebounce 防抖钩子
+PASS | 详情内容按块渲染（含标题与代码块） | {"blocks":5,"code":true,"heading":false}
+PASS | 代码块关键字被高亮（highlight.js 着色且与正文颜色不同） | {"preText":"import { useState, useEffect } from \"react\";\n\nexport function useDebounce<T>(value: T, delay = 300): T {\n  const [debounced, setDebounced] = useState(value);\n\n  useEffect(() => {\n    const timer = setTimeout(() => setDebounced(value), delay);\n    return () => clearTimeout(timer);\n  }, [value, delay]);\n\n  return debounced;\n}","taText":"import { useState, useEffect } from \"react\";\n\nexport function useDebounce<T>(value: T, delay = 300): T {\n  const [debounced, setDebounced] = useState(value);\n\n  useEffect(() => {\n    const timer = setTimeout(() => setDebounced(value), delay);\n    return () => clearTimeout(timer);\n  }, [value, delay]);\n\n  return debounced;\n}","kwCount":8,"spanCount":21,"kwColor":"rgb(215, 58, 73)","baseColor":"rgb(47, 56, 69)"}
+PASS | 高亮层文字与编辑区文字一致（无丢字/重复） | {"pre":"import { useState, useEffect } from \"react\";\n\nexport functio","ta":"import { useState, useEffect } from \"react\";\n\nexport functio"}
+PASS | 搜索后按回车同样打开详情 | {"shown":true,"title":"幂等写库：唯一键去重","pyKw":5}
+PASS | Python 代码块关键字同样被高亮 | {"pyKw":5}
+node : 测试脚本异常: Error: CDP timeout: Runtime.evaluate
+所在位置 行:22 字符: 1
++ node tests/ui_e2e.js 2>&1 | Tee-Object -FilePath $log -Append | Selec ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (测试脚本异常: Error: ...untime.evaluate:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    at Timeout._onTimeout (D:\AIPlay\workspace\code-note\tests\ui_e2e.js:47:69)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+ui_e2e exit=2
+
+[5] node tests/ui_e2e.js（重跑）
+PASS | 找到主窗口网页视图
+FAIL | 找到全局搜索窗网页视图
+node : 测试脚本异常: TypeError: Cannot read properties of undefined (reading 'webSocketDebuggerUrl')
+所在位置 行:22 字符: 1
++ node tests/ui_e2e.js 2>&1 | Tee-Object -FilePath $log -Append | Selec ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (测试脚本异常: TypeErr...etDebuggerUrl'):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    at D:\AIPlay\workspace\code-note\tests\ui_e2e.js:217:30
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+ui_e2e exit=2
+
+[5] node tests/ui_e2e.js(重跑2)
+PASS | 找到主窗口网页视图
+PASS | 找到全局搜索窗网页视图
+PASS | 主窗口加载本地全部片段 | 全部片段 · 7 条 / 7
+PASS | 主窗口初始未打开详情
+PASS | 启动后主窗口隐藏（仅驻留托盘，主页面不弹出） | [{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false},{"title":"Lite Note","visible":false,"iconic":false,"fg":false}]
+FAIL | 全局快捷键唤出搜索窗（无边框弹出窗可见） | [{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false},{"title":"Lite Note","visible":false,"iconic":false,"fg":false}]
+PASS | 主窗口被隐藏 | [{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false},{"title":"Lite Note","visible":false,"iconic":false,"fg":false}]
+PASS | 弹出窗加载全部片段并可搜索 | {"vis":"visible","rows":7,"body":"spotlight"}
+PASS | 输入“防抖”命中 1 条 | {"q":"防抖","rows":1,"firstTitle":"useDebounce 防抖钩子","countLabel":"全部片段 · 1 条"}
+PASS | 从搜索窗打开详情：窗口显示前详情已渲染完成（不先闪列表页） | {"detailAt":1798171192127,"visibleAt":1798171192144,"deltaMs":-17,"events":[[1798171192144,true]]}
+PASS | 点击后主窗口恢复可见且未最小化 | [{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]
+PASS | 点击后全局搜索窗收起 | {"spotAfter":{"vis":"visible"},"ws":[{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]}
+PASS | 主窗口切换到可见状态 | visible
+PASS | 详情层自动打开
+PASS | 仅内容页模式：主页面彻底隐藏，不垫在内容页背后 | {"contentOnlyClass":true,"detailOpenClass":true,"shellDisplay":"none"}
+PASS | 仅内容页模式：内容页保留唯一关闭 X（无重复关闭按钮） | block
+PASS | 编辑栏只保留「Markdown 所见即所得」 | {"label":"Markdown 所见即所得","hint":false,"bar":"Markdown 所见即所得\nH\nB\n• 列表\n❝ 引用\n</>\n＋ 代码块"}
+PASS | 打开的是点击的那条片段（useDebounce 防抖钩子） | useDebounce 防抖钩子
+PASS | 详情内容按块渲染（含标题与代码块） | {"blocks":5,"code":true,"heading":false}
+PASS | 代码块关键字被高亮（highlight.js 着色且与正文颜色不同） | {"preText":"import { useState, useEffect } from \"react\";\n\nexport function useDebounce<T>(value: T, delay = 300): T {\n  const [debounced, setDebounced] = useState(value);\n\n  useEffect(() => {\n    const timer = setTimeout(() => setDebounced(value), delay);\n    return () => clearTimeout(timer);\n  }, [value, delay]);\n\n  return debounced;\n}","taText":"import { useState, useEffect } from \"react\";\n\nexport function useDebounce<T>(value: T, delay = 300): T {\n  const [debounced, setDebounced] = useState(value);\n\n  useEffect(() => {\n    const timer = setTimeout(() => setDebounced(value), delay);\n    return () => clearTimeout(timer);\n  }, [value, delay]);\n\n  return debounced;\n}","kwCount":8,"spanCount":21,"kwColor":"rgb(215, 58, 73)","baseColor":"rgb(47, 56, 69)"}
+PASS | 高亮层文字与编辑区文字一致（无丢字/重复） | {"pre":"import { useState, useEffect } from \"react\";\n\nexport functio","ta":"import { useState, useEffect } from \"react\";\n\nexport functio"}
+PASS | 搜索后按回车同样打开详情 | {"shown":true,"title":"幂等写库：唯一键去重","pyKw":5}
+PASS | Python 代码块关键字同样被高亮 | {"pyKw":5}
+node : 测试脚本异常: Error: CDP timeout: Runtime.evaluate
+所在位置 行:30 字符: 1
++ node tests/ui_e2e.js 2>&1 | Tee-Object -FilePath $log -Append | Selec ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (测试脚本异常: Error: ...untime.evaluate:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    at Timeout._onTimeout (D:\AIPlay\workspace\code-note\tests\ui_e2e.js:47:69)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+ui_e2e exit=2
+
+[5] node tests/ui_e2e.js(重跑2)
+PASS | 找到主窗口网页视图
+PASS | 找到全局搜索窗网页视图
+PASS | 主窗口加载本地全部片段 | 全部片段 · 7 条 / 7
+PASS | 主窗口初始未打开详情
+PASS | 启动后主窗口隐藏（仅驻留托盘，主页面不弹出） | [{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false},{"title":"Lite Note","visible":false,"iconic":false,"fg":false}]
+FAIL | 全局快捷键唤出搜索窗（无边框弹出窗可见） | [{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false},{"title":"Lite Note","visible":false,"iconic":false,"fg":false}]
+PASS | 主窗口被隐藏 | [{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false},{"title":"Lite Note","visible":false,"iconic":false,"fg":false}]
+PASS | 弹出窗加载全部片段并可搜索 | {"vis":"visible","rows":7,"body":"spotlight"}
+PASS | 输入“防抖”命中 1 条 | {"q":"防抖","rows":1,"firstTitle":"useDebounce 防抖钩子","countLabel":"全部片段 · 1 条"}
+PASS | 从搜索窗打开详情：窗口显示前详情已渲染完成（不先闪列表页） | {"detailAt":1798171232403,"visibleAt":1798171232410,"deltaMs":-7,"events":[[1798171232410,true]]}
+PASS | 点击后主窗口恢复可见且未最小化 | [{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]
+PASS | 点击后全局搜索窗收起 | {"spotAfter":{"vis":"visible"},"ws":[{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]}
+PASS | 主窗口切换到可见状态 | visible
+PASS | 详情层自动打开
+PASS | 仅内容页模式：主页面彻底隐藏，不垫在内容页背后 | {"contentOnlyClass":true,"detailOpenClass":true,"shellDisplay":"none"}
+PASS | 仅内容页模式：内容页保留唯一关闭 X（无重复关闭按钮） | block
+PASS | 编辑栏只保留「Markdown 所见即所得」 | {"label":"Markdown 所见即所得","hint":false,"bar":"Markdown 所见即所得\nH\nB\n• 列表\n❝ 引用\n</>\n＋ 代码块"}
+PASS | 打开的是点击的那条片段（useDebounce 防抖钩子） | useDebounce 防抖钩子
+PASS | 详情内容按块渲染（含标题与代码块） | {"blocks":5,"code":true,"heading":false}
+PASS | 代码块关键字被高亮（highlight.js 着色且与正文颜色不同） | {"preText":"import { useState, useEffect } from \"react\";\n\nexport function useDebounce<T>(value: T, delay = 300): T {\n  const [debounced, setDebounced] = useState(value);\n\n  useEffect(() => {\n    const timer = setTimeout(() => setDebounced(value), delay);\n    return () => clearTimeout(timer);\n  }, [value, delay]);\n\n  return debounced;\n}","taText":"import { useState, useEffect } from \"react\";\n\nexport function useDebounce<T>(value: T, delay = 300): T {\n  const [debounced, setDebounced] = useState(value);\n\n  useEffect(() => {\n    const timer = setTimeout(() => setDebounced(value), delay);\n    return () => clearTimeout(timer);\n  }, [value, delay]);\n\n  return debounced;\n}","kwCount":8,"spanCount":21,"kwColor":"rgb(215, 58, 73)","baseColor":"rgb(47, 56, 69)"}
+PASS | 高亮层文字与编辑区文字一致（无丢字/重复） | {"pre":"import { useState, useEffect } from \"react\";\n\nexport functio","ta":"import { useState, useEffect } from \"react\";\n\nexport functio"}
+PASS | 搜索后按回车同样打开详情 | {"shown":true,"title":"幂等写库：唯一键去重","pyKw":5}
+PASS | Python 代码块关键字同样被高亮 | {"pyKw":5}
+PASS | 仅内容页点「完成」：退回简洁面板、不显示主页面 | {"closedState":{"shown":false,"contentOnly":false,"detailOpen":false},"ws":[{"title":"Lite Note Search","visible":true,"iconic":false,"fg":false},{"title":"Lite Note","visible":false,"iconic":false,"fg":false}]}
+PASS | 双击托盘图标：主页面打开（列表可见、无详情、搜索窗收起） | {"ws":[{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}],"homeState":{"detail":false,"shellDisplay":"flex","contentOnly":false}}
+FAIL | 再次唤起搜索窗：搜索窗可见、主窗口隐藏 | [{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]
+PASS | 搜索窗按 Esc 取消后主窗口还原为主页面可见 | {"ws":[{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}],"restoredHome":{"detail":false,"shellDisplay":"flex"}}
+PASS | 再按热键收起搜索窗后主窗口还原可见 | [{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]
+PASS | 点 X 后程序仍在运行（收进托盘） | click=clicked
+FAIL | 点 X 后主窗口隐藏但没有被销毁 | [{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]
+FAIL | 主窗收进托盘后热键仍能唤出搜索窗 | [{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]
+PASS | 从托盘唤起搜索并点中记录：主窗口恢复可见且非最小化 | [{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]
+PASS | 从托盘唤起搜索并点中记录：详情正常弹出 | {"detailShown":true,"dTitle":"useDebounce 防抖钩子","contentOnly":false,"shellDisplay":"none","closeXDisplay":"block"}
+FAIL | 从托盘唤起点击后为仅内容页（主页面不出现） | {"detailShown":true,"dTitle":"useDebounce 防抖钩子","contentOnly":false,"shellDisplay":"none","closeXDisplay":"block"}
+PASS | 从托盘唤起点击后搜索窗收起 | [{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]
+FAIL | 内容页按 Esc：退回简洁搜索面板（主窗口隐藏、搜索窗可见） | {"ws":[{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}],"backToSpot":{"shown":false,"contentOnly":false,"detailOpen":false}}
+FAIL | 退回简洁面板保留原搜索词并聚焦搜索框 | {"vis":"visible","q":"防抖","rows":1,"focused":false}
+FAIL | 简洁面板再按 Esc：面板消失、主页面不出现、进程仍驻留 | [{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]
+PASS | 主窗口为圆角透明窗口（20px 圆角、8px 透明边距、无外网字体） | {"radius":"20px","bodyPadding":"8px","bodyBg":"rgba(0, 0, 0, 0)","hasGoogleFont":false,"fontFamily":"\"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", sans-serif","logoFill":"#e8f0f9","settingsBtn":true,"topShortcutBtn":false,"winBtns":true}
+PASS | 前台图标与左下角设置入口、自绘窗口按钮就位 | {"radius":"20px","bodyPadding":"8px","bodyBg":"rgba(0, 0, 0, 0)","hasGoogleFont":false,"fontFamily":"\"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", sans-serif","logoFill":"#e8f0f9","settingsBtn":true,"topShortcutBtn":false,"winBtns":true}
+PASS | 简洁搜索窗同步圆角且无外网字体 | {"radius":"20px","hasGoogleFont":false}
+FAIL | 真实鼠标拖拽自绘标题栏可移动窗口 | {"beforeDrag":{"x":100,"y":60,"w":1500,"h":960,"max":false},"afterDrag":{"x":100,"y":60,"w":1500,"h":960,"max":false}}
+PASS | 自绘最大化按钮生效 | {"x":-11,"y":-11,"w":1942,"h":1042,"max":true}
+PASS | 再次点击还原窗口 | {"x":100,"y":60,"w":1500,"h":960,"max":false}
+FAIL | 真实鼠标点自绘右上角 X：收进托盘、进程驻留 | [{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]
+
+===== 汇总 =====
+[通过] 找到主窗口网页视图
+[通过] 找到全局搜索窗网页视图
+[通过] 主窗口加载本地全部片段
+[通过] 主窗口初始未打开详情
+[通过] 启动后主窗口隐藏（仅驻留托盘，主页面不弹出）
+[失败] 全局快捷键唤出搜索窗（无边框弹出窗可见）
+[通过] 主窗口被隐藏
+[通过] 弹出窗加载全部片段并可搜索
+[通过] 输入“防抖”命中 1 条
+[通过] 从搜索窗打开详情：窗口显示前详情已渲染完成（不先闪列表页）
+[通过] 点击后主窗口恢复可见且未最小化
+[通过] 点击后全局搜索窗收起
+[通过] 主窗口切换到可见状态
+[通过] 详情层自动打开
+[通过] 仅内容页模式：主页面彻底隐藏，不垫在内容页背后
+[通过] 仅内容页模式：内容页保留唯一关闭 X（无重复关闭按钮）
+[通过] 编辑栏只保留「Markdown 所见即所得」
+[通过] 打开的是点击的那条片段（useDebounce 防抖钩子）
+[通过] 详情内容按块渲染（含标题与代码块）
+[通过] 代码块关键字被高亮（highlight.js 着色且与正文颜色不同）
+[通过] 高亮层文字与编辑区文字一致（无丢字/重复）
+[通过] 搜索后按回车同样打开详情
+[通过] Python 代码块关键字同样被高亮
+[通过] 仅内容页点「完成」：退回简洁面板、不显示主页面
+[通过] 双击托盘图标：主页面打开（列表可见、无详情、搜索窗收起）
+[失败] 再次唤起搜索窗：搜索窗可见、主窗口隐藏
+[通过] 搜索窗按 Esc 取消后主窗口还原为主页面可见
+[通过] 再按热键收起搜索窗后主窗口还原可见
+[通过] 点 X 后程序仍在运行（收进托盘）
+[失败] 点 X 后主窗口隐藏但没有被销毁
+[失败] 主窗收进托盘后热键仍能唤出搜索窗
+[通过] 从托盘唤起搜索并点中记录：主窗口恢复可见且非最小化
+[通过] 从托盘唤起搜索并点中记录：详情正常弹出
+[失败] 从托盘唤起点击后为仅内容页（主页面不出现）
+[通过] 从托盘唤起点击后搜索窗收起
+[失败] 内容页按 Esc：退回简洁搜索面板（主窗口隐藏、搜索窗可见）
+[失败] 退回简洁面板保留原搜索词并聚焦搜索框
+[失败] 简洁面板再按 Esc：面板消失、主页面不出现、进程仍驻留
+[通过] 主窗口为圆角透明窗口（20px 圆角、8px 透明边距、无外网字体）
+[通过] 前台图标与左下角设置入口、自绘窗口按钮就位
+[通过] 简洁搜索窗同步圆角且无外网字体
+[失败] 真实鼠标拖拽自绘标题栏可移动窗口
+[通过] 自绘最大化按钮生效
+[通过] 再次点击还原窗口
+[失败] 真实鼠标点自绘右上角 X：收进托盘、进程驻留
+共 45 项，通过 35，失败 10
+ui_e2e exit=1
+
+[5] node tests/ui_e2e.js(重跑3)
+PASS | 找到主窗口网页视图
+PASS | 找到全局搜索窗网页视图
+PASS | 主窗口加载本地全部片段 | 全部片段 · 7 条 / 7
+PASS | 主窗口初始未打开详情
+PASS | 启动后主窗口隐藏（仅驻留托盘，主页面不弹出） | [{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false},{"title":"Lite Note","visible":false,"iconic":false,"fg":false}]
+FAIL | 全局快捷键唤出搜索窗（无边框弹出窗可见） | [{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false},{"title":"Lite Note","visible":false,"iconic":false,"fg":false}]
+PASS | 主窗口被隐藏 | [{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false},{"title":"Lite Note","visible":false,"iconic":false,"fg":false}]
+PASS | 弹出窗加载全部片段并可搜索 | {"vis":"visible","rows":7,"body":"spotlight"}
+PASS | 输入“防抖”命中 1 条 | {"q":"防抖","rows":1,"firstTitle":"useDebounce 防抖钩子","countLabel":"全部片段 · 1 条"}
+PASS | 从搜索窗打开详情：窗口显示前详情已渲染完成（不先闪列表页） | {"detailAt":1798171320679,"visibleAt":1798171320686,"deltaMs":-7,"events":[[1798171320686,true]]}
+PASS | 点击后主窗口恢复可见且未最小化 | [{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]
+PASS | 点击后全局搜索窗收起 | {"spotAfter":{"vis":"visible"},"ws":[{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]}
+PASS | 主窗口切换到可见状态 | visible
+PASS | 详情层自动打开
+PASS | 仅内容页模式：主页面彻底隐藏，不垫在内容页背后 | {"contentOnlyClass":true,"detailOpenClass":true,"shellDisplay":"none"}
+PASS | 仅内容页模式：内容页保留唯一关闭 X（无重复关闭按钮） | block
+PASS | 编辑栏只保留「Markdown 所见即所得」 | {"label":"Markdown 所见即所得","hint":false,"bar":"Markdown 所见即所得\nH\nB\n• 列表\n❝ 引用\n</>\n＋ 代码块"}
+PASS | 打开的是点击的那条片段（useDebounce 防抖钩子） | useDebounce 防抖钩子
+PASS | 详情内容按块渲染（含标题与代码块） | {"blocks":5,"code":true,"heading":false}
+PASS | 代码块关键字被高亮（highlight.js 着色且与正文颜色不同） | {"preText":"import { useState, useEffect } from \"react\";\n\nexport function useDebounce<T>(value: T, delay = 300): T {\n  const [debounced, setDebounced] = useState(value);\n\n  useEffect(() => {\n    const timer = setTimeout(() => setDebounced(value), delay);\n    return () => clearTimeout(timer);\n  }, [value, delay]);\n\n  return debounced;\n}","taText":"import { useState, useEffect } from \"react\";\n\nexport function useDebounce<T>(value: T, delay = 300): T {\n  const [debounced, setDebounced] = useState(value);\n\n  useEffect(() => {\n    const timer = setTimeout(() => setDebounced(value), delay);\n    return () => clearTimeout(timer);\n  }, [value, delay]);\n\n  return debounced;\n}","kwCount":8,"spanCount":21,"kwColor":"rgb(215, 58, 73)","baseColor":"rgb(47, 56, 69)"}
+PASS | 高亮层文字与编辑区文字一致（无丢字/重复） | {"pre":"import { useState, useEffect } from \"react\";\n\nexport functio","ta":"import { useState, useEffect } from \"react\";\n\nexport functio"}
+PASS | 搜索后按回车同样打开详情 | {"shown":true,"title":"幂等写库：唯一键去重","pyKw":5}
+PASS | Python 代码块关键字同样被高亮 | {"pyKw":5}
+node : 测试脚本异常: Error: CDP timeout: Runtime.evaluate
+所在位置 行:31 字符: 1
++ node tests/ui_e2e.js 2>&1 | Tee-Object -FilePath $log -Append | Selec ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (测试脚本异常: Error: ...untime.evaluate:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    at Timeout._onTimeout (D:\AIPlay\workspace\code-note\tests\ui_e2e.js:47:69)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+ui_e2e exit=2
+
+[5] node tests/ui_e2e.js(重跑3)
+PASS | 找到主窗口网页视图
+PASS | 找到全局搜索窗网页视图
+PASS | 主窗口加载本地全部片段 | 全部片段 · 7 条 / 7
+PASS | 主窗口初始未打开详情
+PASS | 启动后主窗口隐藏（仅驻留托盘，主页面不弹出） | [{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false},{"title":"Lite Note","visible":false,"iconic":false,"fg":false}]
+FAIL | 全局快捷键唤出搜索窗（无边框弹出窗可见） | [{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false},{"title":"Lite Note","visible":false,"iconic":false,"fg":false}]
+PASS | 主窗口被隐藏 | [{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false},{"title":"Lite Note","visible":false,"iconic":false,"fg":false}]
+PASS | 弹出窗加载全部片段并可搜索 | {"vis":"visible","rows":7,"body":"spotlight"}
+PASS | 输入“防抖”命中 1 条 | {"q":"防抖","rows":1,"firstTitle":"useDebounce 防抖钩子","countLabel":"全部片段 · 1 条"}
+PASS | 从搜索窗打开详情：窗口显示前详情已渲染完成（不先闪列表页） | {"detailAt":1798171366031,"visibleAt":1798171366036,"deltaMs":-5,"events":[[1798171366036,true]]}
+PASS | 点击后主窗口恢复可见且未最小化 | [{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]
+PASS | 点击后全局搜索窗收起 | {"spotAfter":{"vis":"visible"},"ws":[{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]}
+PASS | 主窗口切换到可见状态 | visible
+PASS | 详情层自动打开
+PASS | 仅内容页模式：主页面彻底隐藏，不垫在内容页背后 | {"contentOnlyClass":true,"detailOpenClass":true,"shellDisplay":"none"}
+PASS | 仅内容页模式：内容页保留唯一关闭 X（无重复关闭按钮） | block
+PASS | 编辑栏只保留「Markdown 所见即所得」 | {"label":"Markdown 所见即所得","hint":false,"bar":"Markdown 所见即所得\nH\nB\n• 列表\n❝ 引用\n</>\n＋ 代码块"}
+PASS | 打开的是点击的那条片段（useDebounce 防抖钩子） | useDebounce 防抖钩子
+PASS | 详情内容按块渲染（含标题与代码块） | {"blocks":5,"code":true,"heading":false}
+PASS | 代码块关键字被高亮（highlight.js 着色且与正文颜色不同） | {"preText":"import { useState, useEffect } from \"react\";\n\nexport function useDebounce<T>(value: T, delay = 300): T {\n  const [debounced, setDebounced] = useState(value);\n\n  useEffect(() => {\n    const timer = setTimeout(() => setDebounced(value), delay);\n    return () => clearTimeout(timer);\n  }, [value, delay]);\n\n  return debounced;\n}","taText":"import { useState, useEffect } from \"react\";\n\nexport function useDebounce<T>(value: T, delay = 300): T {\n  const [debounced, setDebounced] = useState(value);\n\n  useEffect(() => {\n    const timer = setTimeout(() => setDebounced(value), delay);\n    return () => clearTimeout(timer);\n  }, [value, delay]);\n\n  return debounced;\n}","kwCount":8,"spanCount":21,"kwColor":"rgb(215, 58, 73)","baseColor":"rgb(47, 56, 69)"}
+PASS | 高亮层文字与编辑区文字一致（无丢字/重复） | {"pre":"import { useState, useEffect } from \"react\";\n\nexport functio","ta":"import { useState, useEffect } from \"react\";\n\nexport functio"}
+PASS | 搜索后按回车同样打开详情 | {"shown":true,"title":"幂等写库：唯一键去重","pyKw":5}
+PASS | Python 代码块关键字同样被高亮 | {"pyKw":5}
+PASS | 仅内容页点「完成」：退回简洁面板、不显示主页面 | {"closedState":{"shown":false,"contentOnly":false,"detailOpen":false},"ws":[{"title":"Lite Note Search","visible":true,"iconic":false,"fg":false},{"title":"Lite Note","visible":false,"iconic":false,"fg":false}]}
+PASS | 双击托盘图标：主页面打开（列表可见、无详情、搜索窗收起） | {"ws":[{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}],"homeState":{"detail":false,"shellDisplay":"flex","contentOnly":false}}
+FAIL | 再次唤起搜索窗：搜索窗可见、主窗口隐藏 | [{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]
+PASS | 搜索窗按 Esc 取消后主窗口还原为主页面可见 | {"ws":[{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}],"restoredHome":{"detail":false,"shellDisplay":"flex"}}
+PASS | 再按热键收起搜索窗后主窗口还原可见 | [{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]
+PASS | 点 X 后程序仍在运行（收进托盘） | click=clicked
+FAIL | 点 X 后主窗口隐藏但没有被销毁 | [{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]
+FAIL | 主窗收进托盘后热键仍能唤出搜索窗 | [{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]
+PASS | 从托盘唤起搜索并点中记录：主窗口恢复可见且非最小化 | [{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]
+PASS | 从托盘唤起搜索并点中记录：详情正常弹出 | {"detailShown":true,"dTitle":"useDebounce 防抖钩子","contentOnly":false,"shellDisplay":"none","closeXDisplay":"block"}
+FAIL | 从托盘唤起点击后为仅内容页（主页面不出现） | {"detailShown":true,"dTitle":"useDebounce 防抖钩子","contentOnly":false,"shellDisplay":"none","closeXDisplay":"block"}
+PASS | 从托盘唤起点击后搜索窗收起 | [{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]
+FAIL | 内容页按 Esc：退回简洁搜索面板（主窗口隐藏、搜索窗可见） | {"ws":[{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}],"backToSpot":{"shown":false,"contentOnly":false,"detailOpen":false}}
+FAIL | 退回简洁面板保留原搜索词并聚焦搜索框 | {"vis":"visible","q":"防抖","rows":1,"focused":false}
+FAIL | 简洁面板再按 Esc：面板消失、主页面不出现、进程仍驻留 | [{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]
+PASS | 主窗口为圆角透明窗口（20px 圆角、8px 透明边距、无外网字体） | {"radius":"20px","bodyPadding":"8px","bodyBg":"rgba(0, 0, 0, 0)","hasGoogleFont":false,"fontFamily":"\"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", sans-serif","logoFill":"#e8f0f9","settingsBtn":true,"topShortcutBtn":false,"winBtns":true}
+PASS | 前台图标与左下角设置入口、自绘窗口按钮就位 | {"radius":"20px","bodyPadding":"8px","bodyBg":"rgba(0, 0, 0, 0)","hasGoogleFont":false,"fontFamily":"\"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", sans-serif","logoFill":"#e8f0f9","settingsBtn":true,"topShortcutBtn":false,"winBtns":true}
+PASS | 简洁搜索窗同步圆角且无外网字体 | {"radius":"20px","hasGoogleFont":false}
+FAIL | 真实鼠标拖拽自绘标题栏可移动窗口 | {"beforeDrag":{"x":100,"y":60,"w":1500,"h":960,"max":false},"afterDrag":{"x":100,"y":60,"w":1500,"h":960,"max":false}}
+PASS | 自绘最大化按钮生效 | {"x":-11,"y":-11,"w":1942,"h":1042,"max":true}
+PASS | 再次点击还原窗口 | {"x":100,"y":60,"w":1500,"h":960,"max":false}
+FAIL | 真实鼠标点自绘右上角 X：收进托盘、进程驻留 | [{"title":"Lite Note","visible":true,"iconic":false,"fg":false},{"title":"Lite Note Search","visible":false,"iconic":false,"fg":false}]
+
+===== 汇总 =====
+[通过] 找到主窗口网页视图
+[通过] 找到全局搜索窗网页视图
+[通过] 主窗口加载本地全部片段
+[通过] 主窗口初始未打开详情
+[通过] 启动后主窗口隐藏（仅驻留托盘，主页面不弹出）
+[失败] 全局快捷键唤出搜索窗（无边框弹出窗可见）
+[通过] 主窗口被隐藏
+[通过] 弹出窗加载全部片段并可搜索
+[通过] 输入“防抖”命中 1 条
+[通过] 从搜索窗打开详情：窗口显示前详情已渲染完成（不先闪列表页）
+[通过] 点击后主窗口恢复可见且未最小化
+[通过] 点击后全局搜索窗收起
+[通过] 主窗口切换到可见状态
+[通过] 详情层自动打开
+[通过] 仅内容页模式：主页面彻底隐藏，不垫在内容页背后
+[通过] 仅内容页模式：内容页保留唯一关闭 X（无重复关闭按钮）
+[通过] 编辑栏只保留「Markdown 所见即所得」
+[通过] 打开的是点击的那条片段（useDebounce 防抖钩子）
+[通过] 详情内容按块渲染（含标题与代码块）
+[通过] 代码块关键字被高亮（highlight.js 着色且与正文颜色不同）
+[通过] 高亮层文字与编辑区文字一致（无丢字/重复）
+[通过] 搜索后按回车同样打开详情
+[通过] Python 代码块关键字同样被高亮
+[通过] 仅内容页点「完成」：退回简洁面板、不显示主页面
+[通过] 双击托盘图标：主页面打开（列表可见、无详情、搜索窗收起）
+[失败] 再次唤起搜索窗：搜索窗可见、主窗口隐藏
+[通过] 搜索窗按 Esc 取消后主窗口还原为主页面可见
+[通过] 再按热键收起搜索窗后主窗口还原可见
+[通过] 点 X 后程序仍在运行（收进托盘）
+[失败] 点 X 后主窗口隐藏但没有被销毁
+[失败] 主窗收进托盘后热键仍能唤出搜索窗
+[通过] 从托盘唤起搜索并点中记录：主窗口恢复可见且非最小化
+[通过] 从托盘唤起搜索并点中记录：详情正常弹出
+[失败] 从托盘唤起点击后为仅内容页（主页面不出现）
+[通过] 从托盘唤起点击后搜索窗收起
+[失败] 内容页按 Esc：退回简洁搜索面板（主窗口隐藏、搜索窗可见）
+[失败] 退回简洁面板保留原搜索词并聚焦搜索框
+[失败] 简洁面板再按 Esc：面板消失、主页面不出现、进程仍驻留
+[通过] 主窗口为圆角透明窗口（20px 圆角、8px 透明边距、无外网字体）
+[通过] 前台图标与左下角设置入口、自绘窗口按钮就位
+[通过] 简洁搜索窗同步圆角且无外网字体
+[失败] 真实鼠标拖拽自绘标题栏可移动窗口
+[通过] 自绘最大化按钮生效
+[通过] 再次点击还原窗口
+[失败] 真实鼠标点自绘右上角 X：收进托盘、进程驻留
+共 45 项，通过 35，失败 10
+ui_e2e exit=1
+
+[6] cargo test
+cargo : [1m[92m   Compiling[0m lite-note v0.1.0 (D:\AIPlay\workspace\code-note)
+所在位置 行:18 字符: 1
++ cargo test 2>&1 | Tee-Object -FilePath $log -Append | Select-String " ...
++ ~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([1m[92m   Com...pace\code-note):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[1m[92m    Finished[0m ]8;;https://doc.rust-lang.org/cargo/reference/profiles.html#default-profiles\`test` profile
+ [unoptimized + debuginfo]]8;;\ target(s) in 1m 45s
+[1m[92m     Running[0m unittests src\lib.rs (target\debug\deps\lite_note_lib-fd39cfbb80c8d6b9.exe)
+
+running 22 tests
+test config::tests::default_config_is_readable ... ok
+test config::tests::config_round_trip_keeps_all_fields ... ok
+test config::tests::legacy_config_without_new_fields_falls_back_to_defaults ... ok
+test config::tests::panel_alpha_is_clamped_into_range ... ok
+test config::tests::theme_is_normalized ... ok
+test config::tests::theme_migration_keeps_legacy_configs_usable ... ok
+test config::tests::unknown_config_fields_are_ignored ... ok
+test window_fit::tests::ensure_keeps_near_work_size_window_inside_when_partially_offscreen ... ok
+test window_fit::tests::ensure_keeps_valid_window_touching_screen_edge ... ok
+test window_fit::tests::ensure_keeps_valid_window_untouched ... ok
+test window_fit::tests::ensure_pulls_partially_offscreen_window_back_without_resizing ... ok
+test window_fit::tests::ensure_recenters_window_completely_outside_work_area ... ok
+test window_fit::tests::ensure_shrinks_oversized_window_preserving_ratio ... ok
+test window_fit::tests::ensure_uses_slack_as_margin_when_window_fills_most_of_work_area ... ok
+test window_fit::tests::ensure_within_margin_on_window_area_after_taskbar_change ... ok
+test window_fit::tests::initial_fits_tiny_work_area ... ok
+test window_fit::tests::initial_keeps_default_size_on_large_screen ... ok
+test window_fit::tests::initial_respects_work_area_offset_for_taskbar_top_and_left ... ok
+test window_fit::tests::initial_shrinks_proportionally_on_125_percent_laptop ... ok
+test window_fit::tests::initial_supports_negative_coordinates_on_secondary_monitor ... ok
+test window_fit::tests::min_size_never_exceeds_available_or_current_window ... ok
+test window_fit::tests::spotlight_keeps_default_size_then_shrinks_on_tiny_work_area ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+[1m[92m     Running[0m unittests src\main.rs (target\debug\deps\lite_note-e4ce0c52ec4eee05.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1m[92m     Running[0m tests\core_tests.rs (target\debug\deps\core_tests-5723d4c54f57a6c1.exe)
+
+running 13 tests
+test invalid_payload_is_rejected ... ok
+test markdown_language_inference_and_copy_body_only ... ok
+test frontend_payload_contract_matches_library ... ok
+test missing_legacy_dir_does_not_create_new_dir ... ok
+test missing_file_returns_default_library ... ok
+test save_then_load_preserves_library ... ok
+test failed_write_keeps_previous_file ... ok
+test legacy_prism_data_dir_is_migrated_without_overwriting_new_data ... FAILED
+test new_encrypted_payload_uses_lite_note_magic ... ok
+test encrypt_export_then_decrypt_restores_full_library ... ok
+test wrong_password_is_rejected_and_keeps_existing_data ... ok
+test export_clear_import_restores_local_library ... ok
+test legacy_prism_encrypted_payload_still_decrypts ... ok
+
+failures:
+
+---- legacy_prism_data_dir_is_migrated_without_overwriting_new_data stdout ----
+
+thread 'legacy_prism_data_dir_is_migrated_without_overwriting_new_data' (7552) panicked at tests\core_tests.rs:127:35:
+called `Result::unwrap()` on an `Err` value: Os { code: 145, kind: DirectoryNotEmpty, message: "目录不是空的。" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    legacy_prism_data_dir_is_migrated_without_overwriting_new_data
+
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.56s
+
+[1m[91merror[0m: test failed, to rerun pass `--test core_tests`
+cargo test exit=101
+
+[6b] 定向重跑 legacy_prism 用例（排查 flake）
+第 1 次: test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 11 filtered out; finished in 1.39s
+第 2 次: test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 11 filtered out; finished in 1.47s
+第 3 次: test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 11 filtered out; finished in 1.43s

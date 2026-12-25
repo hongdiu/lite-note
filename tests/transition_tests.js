@@ -946,26 +946,34 @@ async function showSpotlightAndSearch(spot, keyword) {
     JSON.stringify(invalidRes));
   await main.eval(`window.alert=window.__origAlert;document.getElementById("settingsOverlay").classList.remove("show")`);
 
-  /* 第十二轮：设置面板分页 + 窗口透明度（玻璃背景 alpha）+ 主题（浅色 / 深色 / 跟随系统） */
+  /* 第十二轮：设置面板分页 + 窗口透明度（玻璃背景 alpha）+ 主题 */
+  /* 第十三轮：主题可切换，断言不能写死玻璃的白色 alpha，改为“同一主题下 100% → 70% 的 alpha 必须变小” */
   const alphaLive = await main.eval(`(()=>{
     document.getElementById("settingsBtn").click();
     const shell=document.querySelector(".app-shell");
+    const read=()=>getComputedStyle(shell).backgroundImage;
+    const outerShadow=(()=>{
+      const cs=getComputedStyle(shell).boxShadow;
+      if(!cs||cs==="none")return [];
+      return cs.split(/,(?![^()]*\\))/).map(s=>s.trim()).filter(s=>s&&!/inset/.test(s));
+    })();
+    const firstAlpha=s=>{const m=s.match(/rgba\\([^)]*,\\s*([\\d.]+)\\)/);return m?parseFloat(m[1]):1;};
+    const bg100=read();
     const r=document.getElementById("alphaRange");
     r.value="70";r.dispatchEvent(new Event("input",{bubbles:true}));
-    const cs=getComputedStyle(shell);
+    const bg70=read();
     return {
+      theme:document.body.dataset.theme,
       panelA:getComputedStyle(document.documentElement).getPropertyValue("--panel-a").trim(),
       label:document.getElementById("alphaVal").textContent,
-      bg:cs.backgroundImage,
-      shadow:cs.boxShadow
+      a100:firstAlpha(bg100), a70:firstAlpha(bg70), changed:bg100!==bg70,
+      bg70, outerShadow
     };
   })()`);
   await sleep(250);
-  const outerShadow = !alphaLive.shadow || alphaLive.shadow === "none"
-    ? [] : alphaLive.shadow.split(/,(?![^()]*\))/).map(s=>s.trim()).filter(s=>s && !/inset/.test(s));
   check("拖动透明度滑杆实时生效：--panel-a=0.7、读数 70%、玻璃 alpha 变小、窗口级无外投影",
     alphaLive.panelA==="0.7" && alphaLive.label==="70%" &&
-    alphaLive.bg.includes("0.435") && outerShadow.length === 0,
+    alphaLive.changed && alphaLive.a70 < alphaLive.a100 && alphaLive.outerShadow.length === 0,
     JSON.stringify(alphaLive).slice(0, 400));
   await main.eval(`(()=>{const r=document.getElementById("alphaRange");r.dispatchEvent(new Event("change",{bubbles:true}))})()`);
   await sleep(400);
@@ -981,29 +989,46 @@ async function showSpotlightAndSearch(spot, keyword) {
   })`);
   await callInvoke(spot, "hide_spotlight");
   await sleep(350);
-  check("透明度同步到独立搜索窗：--panel-a=0.7 且玻璃白 alpha 降到 0.43 档",
-    spotAlpha.panelA==="0.7" && /rgba\(255, 255, 255, 0\.43/.test(spotAlpha.bg),
-    JSON.stringify(spotAlpha).slice(0,300));
-  /* 主题三档（浅色 / 深色 / 跟随系统），深色落在 body.dark */
+  /* 两个窗口共用同一套 token，同主题同透明度下外壳底色必须完全一致 */
+  check("透明度同步到独立搜索窗：--panel-a=0.7 且外壳底色与主窗口一致",
+    spotAlpha.panelA==="0.7" && spotAlpha.bg===alphaLive.bg70,
+    JSON.stringify({spot:spotAlpha.panelA, same:spotAlpha.bg===alphaLive.bg70}).slice(0,300));
+  /* 第十三轮：四档主题（玻璃透亮 / 纯白 / 深色 / 跟随系统），状态落在 body[data-theme] */
+  const themeSegInfo = await main.eval(`(()=>({
+    count:document.querySelectorAll("#themeSeg button").length,
+    values:[...document.querySelectorAll("#themeSeg button")].map(b=>b.dataset.theme).join(",")
+  }))()`);
+  check("设置面板提供四档主题：glass / white / black / system",
+    themeSegInfo.count===4 && themeSegInfo.values==="glass,white,black,system", JSON.stringify(themeSegInfo));
   const themeDark = await main.eval(`(()=>{
-    document.querySelector('#themeSeg button[data-theme="dark"]').click();
-    return {hasDark:document.body.classList.contains("dark")};
+    document.querySelector('#themeSeg button[data-theme="black"]').click();
+    return {theme:document.body.dataset.theme,legacyDark:document.body.classList.contains("dark")};
   })()`);
   await sleep(350);
   const themeSaved = await main.eval(`(async()=>({theme:(await invoke("get_settings")).theme}))()`);
-  check("切深色即时生效并持久化",
-    themeDark.hasDark===true && themeSaved.theme==="dark",
+  check("切深色即时生效并持久化：body[data-theme=black] 且写入 config",
+    themeDark.theme==="black" && themeDark.legacyDark===false && themeSaved.theme==="black",
     JSON.stringify({themeDark,themeSaved}));
-  await main.eval(`document.querySelector('#themeSeg button[data-theme="light"]').click()`);
+  /* 存量缺陷“白字压白底”：深色主题下按钮底色必须是低 alpha 白叠加（深色），文字是浅色 */
+  const darkButton = await main.eval(`(()=>{
+    const cs=getComputedStyle(document.querySelector(".md-tools button"));
+    const alpha=parseFloat((cs.backgroundColor.match(/rgba?\\([^)]*,\\s*([\\d.]+)\\)/)||[])[1]||"1");
+    const rgb=cs.color.match(/\\d+/g).map(Number);
+    return {bg:cs.backgroundColor,alpha,fg:cs.color,minChannel:Math.min(rgb[0],rgb[1],rgb[2])};
+  })()`);
+  check("深色主题下 MD 工具条按钮为深底浅字（不再白字压白底）",
+    darkButton.alpha < 0.25 && darkButton.minChannel > 140,
+    JSON.stringify(darkButton));
+  await main.eval(`document.querySelector('#themeSeg button[data-theme="glass"]').click()`);
   await sleep(250);
   await main.eval(`(()=>{const r=document.getElementById("alphaRange");r.value="100";r.dispatchEvent(new Event("input",{bubbles:true}));r.dispatchEvent(new Event("change",{bubbles:true}))})()`);
   await sleep(400);
   const restoredLook = await main.eval(`(async()=>({theme:(await invoke("get_settings")).theme,alpha:(await invoke("get_settings")).panelAlpha,
     panelA:getComputedStyle(document.documentElement).getPropertyValue("--panel-a").trim(),
-    dark:document.body.classList.contains("dark")}))()`);
-  check("主题与透明度恢复默认（light / 100%），不污染环境",
-    restoredLook.theme==="light" && Number(restoredLook.alpha)===1 && restoredLook.panelA==="1" &&
-    restoredLook.dark===false,
+    dataset:document.body.dataset.theme,legacyDark:document.body.classList.contains("dark")}))()`);
+  check("主题与透明度恢复默认（glass / 100%），不污染环境",
+    restoredLook.theme==="glass" && Number(restoredLook.alpha)===1 && restoredLook.panelA==="1" &&
+    restoredLook.dataset==="glass" && !restoredLook.legacyDark,
     JSON.stringify(restoredLook));
   await main.eval(`document.getElementById("settingsOverlay").classList.remove("show")`);
   await sleep(150);

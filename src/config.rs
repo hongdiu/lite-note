@@ -2,8 +2,8 @@ use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
 
-/// 可选主题：浅色 / 深色 / 跟随系统
-pub const THEMES: [&str; 3] = ["light", "dark", "system"];
+/// 可选主题：玻璃透亮 / 纯白 / 深色（纯黑） / 跟随系统
+pub const THEMES: [&str; 4] = ["glass", "white", "black", "system"];
 /// 玻璃背景不透明度的下界（越低越透，文字仍由上层的独立颜色保证清晰）
 pub const PANEL_ALPHA_MIN: f64 = 0.6;
 pub const PANEL_ALPHA_MAX: f64 = 1.0;
@@ -13,7 +13,7 @@ pub const PANEL_ALPHA_MAX: f64 = 1.0;
 #[serde(default)]
 pub struct AppConfig {
     pub shortcut: String,
-    /// 主题：light / dark / system
+    /// 主题：glass / white / black / system
     pub theme: String,
     /// 玻璃背景不透明度，1.0 为当前观感，0.6 为最透
     pub panel_alpha: f64,
@@ -25,7 +25,7 @@ impl Default for AppConfig {
     fn default() -> Self {
         Self {
             shortcut: "Ctrl+Alt+K".to_string(),
-            theme: "light".to_string(),
+            theme: "glass".to_string(),
             panel_alpha: PANEL_ALPHA_MAX,
             always_on_top: false,
         }
@@ -40,13 +40,15 @@ pub fn clamp_panel_alpha(value: f64) -> f64 {
     value.clamp(PANEL_ALPHA_MIN, PANEL_ALPHA_MAX)
 }
 
-/// 主题只接受 light / dark / system，其余非法值回落浅色（= 现有玻璃观感）
+/// 主题只接受 glass / white / black / system；第十二轮及更早的 light / dark 迁移到对应的新主题
+/// （light → glass 观感不变，dark → black 即纯黑），其余非法值回落玻璃透亮
 pub fn normalize_theme(value: &str) -> String {
     let theme = value.trim().to_ascii_lowercase();
-    if THEMES.contains(&theme.as_str()) {
-        theme
-    } else {
-        "light".to_string()
+    match theme.as_str() {
+        "light" => "glass".to_string(),
+        "dark" => "black".to_string(),
+        _ if THEMES.contains(&theme.as_str()) => theme,
+        _ => "glass".to_string(),
     }
 }
 
@@ -81,7 +83,7 @@ mod tests {
     fn default_config_is_readable() {
         let cfg = AppConfig::default();
         assert_eq!(cfg.shortcut, "Ctrl+Alt+K");
-        assert_eq!(cfg.theme, "light");
+        assert_eq!(cfg.theme, "glass");
         assert_eq!(cfg.panel_alpha, PANEL_ALPHA_MAX);
         assert!(!cfg.always_on_top);
     }
@@ -90,7 +92,7 @@ mod tests {
     fn legacy_config_without_new_fields_falls_back_to_defaults() {
         let cfg: AppConfig = serde_json::from_str(r#"{"shortcut":"Ctrl+Shift+J"}"#).unwrap();
         assert_eq!(cfg.shortcut, "Ctrl+Shift+J");
-        assert_eq!(cfg.theme, "light");
+        assert_eq!(cfg.theme, "glass");
         assert_eq!(cfg.panel_alpha, PANEL_ALPHA_MAX);
         assert!(!cfg.always_on_top);
     }
@@ -116,15 +118,25 @@ mod tests {
 
     #[test]
     fn theme_is_normalized() {
-        // 三个合法值
-        assert_eq!(normalize_theme("light"), "light");
-        assert_eq!(normalize_theme("dark"), "dark");
+        // 四个合法值
+        assert_eq!(normalize_theme("glass"), "glass");
+        assert_eq!(normalize_theme("white"), "white");
+        assert_eq!(normalize_theme("black"), "black");
         assert_eq!(normalize_theme("  SYSTEM "), "system");
-        // 大小写不敏感
-        assert_eq!(normalize_theme("Light"), "light");
-        // 非法值回落浅色
-        assert_eq!(normalize_theme("purple"), "light");
-        assert_eq!(normalize_theme(""), "light");
+        // 旧值迁移：浅色 → 玻璃透亮（观感不变）、深色 → 深色（纯黑）
+        assert_eq!(normalize_theme("Light"), "glass");
+        assert_eq!(normalize_theme("dark"), "black");
+        // 非法值回落玻璃透亮
+        assert_eq!(normalize_theme("purple"), "glass");
+        assert_eq!(normalize_theme(""), "glass");
+    }
+
+    #[test]
+    fn theme_migration_keeps_legacy_configs_usable() {
+        let light: AppConfig = serde_json::from_str(r#"{"theme":"light"}"#).unwrap();
+        assert_eq!(normalize_theme(&light.theme), "glass");
+        let dark: AppConfig = serde_json::from_str(r#"{"theme":"dark"}"#).unwrap();
+        assert_eq!(normalize_theme(&dark.theme), "black");
     }
 
     #[test]

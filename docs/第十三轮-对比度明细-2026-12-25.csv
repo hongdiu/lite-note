@@ -1,0 +1,2245 @@
+theme,alpha,wall,screen,selector,kind,state,ratio,worst,need,status
+black,0.6,black,main,.nav-ico,icon,normal,3.43,3.42,3.0,PASS
+black,0.6,black,main,.item .lang,hint,normal,4.24,4.24,3.0,PASS
+black,0.6,black,main,.nav-ico,icon,normal,4.3,2.85,3.0,PASS
+black,0.6,black,main,.sidebar-title,hint,normal,5.45,5.22,3.0,PASS
+black,0.6,black,main,.results-head span,hint,normal,5.7,5.7,3.0,PASS
+black,0.6,black,main,.item .lang,hint,normal,6.06,6.02,3.0,PASS
+black,0.6,black,detail,.dt-picker .dt-group-title,hint,normal,6.28,6.17,3.0,PASS
+black,0.6,black,main,.statusbar,hint,normal,6.34,5.8,3.0,PASS
+black,0.6,black,detail,.dt-label,hint,normal,6.34,6.34,3.0,PASS
+black,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,6.4,2.22,4.5,PASS
+black,0.6,black,detail,.dt-picker .dt-group-title,hint,normal,6.43,6.33,3.0,PASS
+black,0.6,black,main,#encBadge,hint,normal,6.49,6.45,3.0,PASS
+black,0.6,black,detail,.code-block-bar,hint,normal,6.5,6.39,3.0,PASS
+black,0.6,black,main,.item .lang,hint,normal,6.54,6.49,3.0,PASS
+black,0.6,black,main,.nav-item .nav-count,secondary,normal,6.54,6.18,4.5,PASS
+black,0.6,black,detail,.dt-picker .dt-group-title,hint,normal,6.57,6.48,3.0,PASS
+black,0.6,black,settings,.settings-group-title,hint,normal,6.75,6.7,3.0,PASS
+black,0.6,black,main,.item .lang,hint,normal,6.78,6.75,3.0,PASS
+black,0.6,black,main,.results-head span,hint,normal,6.87,6.83,3.0,PASS
+black,0.6,black,main,.results-head span,hint,normal,6.87,6.83,3.0,PASS
+black,0.6,black,settings,.settings-group-title,hint,normal,6.92,6.87,3.0,PASS
+black,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,7.09,3.33,4.5,PASS
+black,0.6,black,main,.tb-btn,secondary,normal,7.71,6.07,4.5,PASS
+black,0.6,black,detail,.md-tools button,secondary,normal,7.71,3.31,4.5,PASS
+black,0.6,black,detail,.d-desc-input,secondary,normal,7.78,7.71,4.5,PASS
+black,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,7.79,3.29,4.5,PASS
+black,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,7.89,2.37,4.5,PASS
+black,0.6,black,main,.settings-btn,secondary,normal,7.97,6.8,4.5,PASS
+black,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,7.99,7.19,4.5,PASS
+black,0.6,black,main,.nav-item,secondary,normal,8.07,7.74,4.5,PASS
+black,0.6,black,main,.nav-item.active,primary,normal,8.07,7.74,7.0,PASS
+black,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,8.07,2.41,4.5,PASS
+black,0.6,black,main,.nav-item,secondary,normal,8.08,7.75,4.5,PASS
+black,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,8.17,5.52,4.5,PASS
+black,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,8.27,3.04,4.5,PASS
+black,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,8.37,2.88,4.5,PASS
+black,0.6,black,detail,.detail-head .icon,icon,normal,8.44,7.44,3.0,PASS
+black,0.6,black,tags,.tag-view-head .add-tag,secondary,normal,8.49,8.0,4.5,PASS
+black,0.6,black,detail,.md-tools button,secondary,normal,8.49,3.02,4.5,PASS
+black,0.6,black,tags,.tag-view-head p,secondary,normal,8.5,8.5,4.5,PASS
+black,0.6,black,main,.statusbar .k,secondary,normal,8.55,8.55,4.5,PASS
+black,0.6,black,main,.statusbar .k,secondary,normal,8.58,8.57,4.5,PASS
+black,0.6,black,detail,.md-tools button,secondary,normal,8.59,8.52,4.5,PASS
+black,0.6,black,detail,.md-tools button,secondary,normal,8.59,2.57,4.5,PASS
+black,0.6,black,main,.statusbar .k,secondary,normal,8.65,8.65,4.5,PASS
+black,0.6,black,main,.statusbar .k,secondary,normal,8.67,8.64,4.5,PASS
+black,0.6,black,detail,.md-tools button,secondary,normal,8.77,3.05,4.5,PASS
+black,0.6,black,tags,.strip,chip,normal,8.81,8.07,4.5,PASS
+black,0.6,black,main,.kbd,secondary,normal,8.84,8.74,4.5,PASS
+black,0.6,black,detail,.dt-add,primary,normal,8.92,2.9,7.0,PASS
+black,0.6,black,tags,.strip-del,icon,hover,9.1,9.07,3.0,PASS
+black,0.6,black,tags,.strip,chip,normal,9.21,8.44,4.5,PASS
+black,0.6,black,tags,.strip,chip,normal,9.21,8.44,4.5,PASS
+black,0.6,black,settings,.seg button,secondary,normal,9.34,9.28,4.5,PASS
+black,0.6,black,settings,.seg button,secondary,normal,9.34,9.34,4.5,PASS
+black,0.6,black,settings,.seg button,secondary,normal,9.37,9.37,4.5,PASS
+black,0.6,black,settings,.settings-tab,secondary,normal,9.43,9.04,4.5,PASS
+black,0.6,black,tags,.strip,chip,normal,9.45,8.78,4.5,PASS
+black,0.6,black,detail,.md-quote .md-edit,secondary,normal,9.45,9.23,4.5,PASS
+black,0.6,black,detail,.dt-chip,chip,normal,9.49,8.64,4.5,PASS
+black,0.6,black,main,.item .desc,secondary,normal,9.53,8.97,4.5,PASS
+black,0.6,black,main,.item .desc,secondary,normal,9.61,9.46,4.5,PASS
+black,0.6,black,main,.item .desc,secondary,normal,9.69,9.54,4.5,PASS
+black,0.6,black,tags,.strip,chip,normal,9.86,8.63,4.5,PASS
+black,0.6,black,io,.secure-note,secondary,normal,9.88,9.79,4.5,PASS
+black,0.6,black,main,.item .desc,secondary,normal,9.89,9.75,4.5,PASS
+black,0.6,black,settings,.settings-head .sub,secondary,normal,10.01,9.95,4.5,PASS
+black,0.6,black,settings,.settings-label span,secondary,normal,10.05,9.98,4.5,PASS
+black,0.6,black,io,.io-card .sub,secondary,normal,10.05,9.99,4.5,PASS
+black,0.6,black,io,.field label,secondary,normal,10.17,10.06,4.5,PASS
+black,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,10.21,6.04,4.5,PASS
+black,0.6,black,detail,.dt-picker .dt-opt.on,chip,normal,10.21,6.04,4.5,PASS
+black,0.6,black,settings,.settings-label span,secondary,normal,10.22,10.06,4.5,PASS
+black,0.6,black,main,.mini-tag,chip,normal,10.23,10.23,4.5,PASS
+black,0.6,black,settings,.seg button,secondary,normal,10.32,10.27,4.5,PASS
+black,0.6,black,settings,.seg button.on,primary,normal,10.32,10.27,7.0,PASS
+black,0.6,black,settings,.range-val,secondary,normal,10.35,10.31,4.5,PASS
+black,0.6,black,settings,.settings-label span,secondary,normal,10.36,10.31,4.5,PASS
+black,0.6,black,settings,.settings-tab,secondary,normal,10.42,10.22,4.5,PASS
+black,0.6,black,settings,.settings-tab.active,primary,normal,10.42,10.22,7.0,PASS
+black,0.6,black,settings,.settings-label span,secondary,normal,10.42,10.4,4.5,PASS
+black,0.6,black,tags,.strip,chip,normal,10.46,1.64,4.5,PASS
+black,0.6,black,tags,.strip,chip,normal,10.56,9.95,4.5,PASS
+black,0.6,black,tags,.tag-view-head .add-tag,secondary,hover,10.6,2.44,4.5,PASS
+black,0.6,black,tags,.strip,chip,normal,10.72,10.13,4.5,PASS
+black,0.6,black,main,.mini-tag,chip,normal,10.81,10.81,4.5,PASS
+black,0.6,black,detail,.md-tools button,secondary,hover,10.94,3.0,4.5,PASS
+black,0.6,black,tags,.strip,chip,normal,11.25,3.55,4.5,PASS
+black,0.6,black,main,.mini-tag,chip,normal,11.3,11.3,4.5,PASS
+black,0.6,black,detail,.close-x,secondary,hover,11.4,11.36,4.5,PASS
+black,0.6,black,main,.tb-btn,secondary,hover,11.45,2.73,4.5,PASS
+black,0.6,black,detail,.detail-copy,primary,hover,11.51,11.38,7.0,PASS
+black,0.6,black,detail,.md-tools button,secondary,normal,11.69,4.64,4.5,PASS
+black,0.6,black,main,.tb-btn,secondary,normal,11.76,6.85,4.5,PASS
+black,0.6,black,main,.tb-btn.primary,primary,normal,11.76,6.85,7.0,PASS
+black,0.6,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+black,0.6,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+black,0.6,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+black,0.6,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+black,0.6,black,detail,.d-title-input,primary,normal,12.23,12.12,7.0,PASS
+black,0.6,black,detail,.cb-lang-select,primary,normal,13.0,13.0,7.0,PASS
+black,0.6,black,main,.item .title,primary,normal,13.03,11.47,7.0,PASS
+black,0.6,black,detail,.md-body,primary,normal,13.49,12.58,7.0,PASS
+black,0.6,black,detail,.md-p .md-edit,primary,normal,13.7,13.48,7.0,PASS
+black,0.6,black,detail,.detail-save,primary,normal,14.44,14.44,7.0,PASS
+black,0.6,black,io,.io-btn,primary,normal,14.44,13.8,7.0,PASS
+black,0.6,black,io,.io-btn.solid,primary,normal,14.44,13.8,7.0,PASS
+black,0.6,black,io,.io-btn,primary,hover,14.44,5.25,7.0,PASS
+black,0.6,black,tags,.tag-view-head h2,primary,normal,15.09,15.08,7.0,PASS
+black,0.6,black,main,.quick-add,primary,normal,15.38,14.66,7.0,PASS
+black,0.6,black,main,.topbar .brand,primary,normal,15.7,15.2,7.0,PASS
+black,0.6,black,detail,.detail-copy,primary,normal,15.7,15.68,7.0,PASS
+black,0.6,black,io,.field input,primary,normal,15.87,15.5,7.0,PASS
+black,0.6,black,main,.search-input,primary,normal,16.06,15.08,7.0,PASS
+black,0.6,black,detail,.md-body code,secondary,normal,16.13,15.98,4.5,PASS
+black,0.6,black,io,.io-btn,primary,normal,16.51,15.87,7.0,PASS
+black,0.6,black,main,.item .title,primary,normal,16.94,16.76,7.0,PASS
+black,0.6,black,settings,.settings-nav,secondary,normal,16.99,16.61,4.5,PASS
+black,0.6,black,main,.item .title,primary,normal,17.07,16.04,7.0,PASS
+black,0.6,black,main,.item .title,primary,normal,17.19,16.94,7.0,PASS
+black,0.6,black,main,.item .title,primary,normal,17.42,17.2,7.0,PASS
+black,0.6,black,settings,.settings-head h2,primary,normal,17.74,17.62,7.0,PASS
+black,0.6,black,settings,.settings-label b,primary,normal,17.74,17.71,7.0,PASS
+black,0.6,black,io,.io-card h2,primary,normal,17.74,17.51,7.0,PASS
+black,0.6,black,settings,.settings-label b,primary,normal,18.06,17.95,7.0,PASS
+black,0.6,black,settings,.settings-label b,primary,normal,18.38,18.28,7.0,PASS
+black,0.6,black,settings,.settings-label b,primary,normal,18.46,18.41,7.0,PASS
+black,0.6,white,main,.nav-ico,icon,normal,3.43,3.42,3.0,PASS
+black,0.6,white,main,.item .lang,hint,normal,4.24,4.24,3.0,PASS
+black,0.6,white,main,.nav-ico,icon,normal,4.3,2.85,3.0,PASS
+black,0.6,white,main,.settings-btn,secondary,normal,4.58,1.54,4.5,PASS
+black,0.6,white,main,.sidebar-title,hint,normal,5.45,5.22,3.0,PASS
+black,0.6,white,main,.results-head span,hint,normal,5.7,5.7,3.0,PASS
+black,0.6,white,main,.item .lang,hint,normal,6.06,6.02,3.0,PASS
+black,0.6,white,detail,.dt-picker .dt-group-title,hint,normal,6.28,6.17,3.0,PASS
+black,0.6,white,main,.statusbar,hint,normal,6.34,5.8,3.0,PASS
+black,0.6,white,detail,.dt-label,hint,normal,6.34,6.34,3.0,PASS
+black,0.6,white,detail,.dt-picker .dt-group-title,hint,normal,6.43,6.33,3.0,PASS
+black,0.6,white,main,#encBadge,hint,normal,6.49,6.45,3.0,PASS
+black,0.6,white,detail,.code-block-bar,hint,normal,6.5,6.39,3.0,PASS
+black,0.6,white,main,.item .lang,hint,normal,6.54,6.49,3.0,PASS
+black,0.6,white,main,.nav-item .nav-count,secondary,normal,6.54,6.18,4.5,PASS
+black,0.6,white,detail,.dt-picker .dt-group-title,hint,normal,6.57,6.48,3.0,PASS
+black,0.6,white,settings,.settings-group-title,hint,normal,6.75,6.7,3.0,PASS
+black,0.6,white,main,.item .lang,hint,normal,6.78,6.75,3.0,PASS
+black,0.6,white,main,.results-head span,hint,normal,6.87,6.83,3.0,PASS
+black,0.6,white,main,.results-head span,hint,normal,6.87,6.83,3.0,PASS
+black,0.6,white,settings,.settings-group-title,hint,normal,6.92,6.87,3.0,PASS
+black,0.6,white,main,.tb-btn,secondary,normal,7.7,1.99,4.5,PASS
+black,0.6,white,detail,.d-desc-input,secondary,normal,7.78,7.71,4.5,PASS
+black,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,7.79,7.59,4.5,PASS
+black,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,7.89,7.59,4.5,PASS
+black,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,7.99,7.97,4.5,PASS
+black,0.6,white,main,.nav-item,secondary,normal,8.07,7.74,4.5,PASS
+black,0.6,white,main,.nav-item.active,primary,normal,8.07,7.74,7.0,PASS
+black,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,8.07,7.72,4.5,PASS
+black,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,8.07,7.8,4.5,PASS
+black,0.6,white,main,.nav-item,secondary,normal,8.08,7.75,4.5,PASS
+black,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,8.17,8.1,4.5,PASS
+black,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,8.19,7.82,4.5,PASS
+black,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,8.34,8.07,4.5,PASS
+black,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,8.37,8.1,4.5,PASS
+black,0.6,white,detail,.detail-head .icon,icon,normal,8.44,7.44,3.0,PASS
+black,0.6,white,tags,.tag-view-head .add-tag,secondary,normal,8.49,5.62,4.5,PASS
+black,0.6,white,detail,.md-tools button,secondary,normal,8.49,8.09,4.5,PASS
+black,0.6,white,tags,.tag-view-head p,secondary,normal,8.5,8.5,4.5,PASS
+black,0.6,white,main,.statusbar .k,secondary,normal,8.55,8.55,4.5,PASS
+black,0.6,white,main,.statusbar .k,secondary,normal,8.58,8.57,4.5,PASS
+black,0.6,white,detail,.md-tools button,secondary,normal,8.59,8.52,4.5,PASS
+black,0.6,white,detail,.md-tools button,secondary,normal,8.59,8.2,4.5,PASS
+black,0.6,white,main,.statusbar .k,secondary,normal,8.65,8.65,4.5,PASS
+black,0.6,white,detail,.md-tools button,secondary,normal,8.65,8.28,4.5,PASS
+black,0.6,white,main,.statusbar .k,secondary,normal,8.67,8.64,4.5,PASS
+black,0.6,white,tags,.strip,chip,normal,8.72,8.01,4.5,PASS
+black,0.6,white,detail,.md-tools button,secondary,normal,8.77,8.39,4.5,PASS
+black,0.6,white,main,.kbd,secondary,normal,8.84,8.74,4.5,PASS
+black,0.6,white,tags,.strip-del,icon,hover,9.1,9.07,3.0,PASS
+black,0.6,white,tags,.strip,chip,normal,9.14,8.44,4.5,PASS
+black,0.6,white,tags,.strip,chip,normal,9.21,8.44,4.5,PASS
+black,0.6,white,settings,.seg button,secondary,normal,9.28,9.28,4.5,PASS
+black,0.6,white,settings,.seg button,secondary,normal,9.34,9.34,4.5,PASS
+black,0.6,white,settings,.seg button,secondary,normal,9.37,9.37,4.5,PASS
+black,0.6,white,settings,.settings-tab,secondary,normal,9.43,9.04,4.5,PASS
+black,0.6,white,detail,.md-quote .md-edit,secondary,normal,9.45,9.23,4.5,PASS
+black,0.6,white,tags,.strip,chip,normal,9.46,8.84,4.5,PASS
+black,0.6,white,detail,.dt-chip,chip,normal,9.49,8.64,4.5,PASS
+black,0.6,white,main,.item .desc,secondary,normal,9.53,8.97,4.5,PASS
+black,0.6,white,main,.item .desc,secondary,normal,9.61,9.46,4.5,PASS
+black,0.6,white,main,.item .desc,secondary,normal,9.69,9.54,4.5,PASS
+black,0.6,white,io,.secure-note,secondary,normal,9.88,9.79,4.5,PASS
+black,0.6,white,main,.item .desc,secondary,normal,9.89,9.75,4.5,PASS
+black,0.6,white,tags,.strip,chip,normal,9.95,9.24,4.5,PASS
+black,0.6,white,settings,.settings-head .sub,secondary,normal,10.01,9.95,4.5,PASS
+black,0.6,white,settings,.settings-label span,secondary,normal,10.05,9.99,4.5,PASS
+black,0.6,white,io,.io-card .sub,secondary,normal,10.05,9.99,4.5,PASS
+black,0.6,white,io,.field label,secondary,normal,10.17,10.06,4.5,PASS
+black,0.6,white,settings,.settings-label span,secondary,normal,10.22,10.06,4.5,PASS
+black,0.6,white,main,.mini-tag,chip,normal,10.23,10.23,4.5,PASS
+black,0.6,white,settings,.seg button,secondary,normal,10.32,10.27,4.5,PASS
+black,0.6,white,settings,.seg button.on,primary,normal,10.32,10.27,7.0,PASS
+black,0.6,white,settings,.range-val,secondary,normal,10.35,10.31,4.5,PASS
+black,0.6,white,settings,.settings-label span,secondary,normal,10.36,10.31,4.5,PASS
+black,0.6,white,settings,.settings-tab,secondary,normal,10.42,10.22,4.5,PASS
+black,0.6,white,settings,.settings-tab.active,primary,normal,10.42,10.22,7.0,PASS
+black,0.6,white,settings,.settings-label span,secondary,normal,10.42,10.4,4.5,PASS
+black,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,10.51,10.0,4.5,PASS
+black,0.6,white,detail,.dt-picker .dt-opt.on,chip,normal,10.51,10.0,4.5,PASS
+black,0.6,white,tags,.strip,chip,normal,10.56,9.95,4.5,PASS
+black,0.6,white,tags,.tag-view-head .add-tag,secondary,hover,10.6,2.47,4.5,PASS
+black,0.6,white,tags,.strip,chip,normal,10.69,8.86,4.5,PASS
+black,0.6,white,tags,.strip,chip,normal,10.72,10.14,4.5,PASS
+black,0.6,white,main,.mini-tag,chip,normal,10.81,10.81,4.5,PASS
+black,0.6,white,detail,.md-tools button,secondary,hover,10.94,10.94,4.5,PASS
+black,0.6,white,tags,.strip,chip,normal,11.26,4.92,4.5,PASS
+black,0.6,white,main,.mini-tag,chip,normal,11.3,11.3,4.5,PASS
+black,0.6,white,detail,.close-x,secondary,hover,11.4,11.36,4.5,PASS
+black,0.6,white,main,.tb-btn,secondary,hover,11.45,2.71,4.5,PASS
+black,0.6,white,detail,.detail-copy,primary,hover,11.51,11.38,7.0,PASS
+black,0.6,white,main,.tb-btn,secondary,normal,11.76,1.3,4.5,PASS
+black,0.6,white,main,.tb-btn.primary,primary,normal,11.76,1.3,7.0,PASS
+black,0.6,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+black,0.6,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+black,0.6,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+black,0.6,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+black,0.6,white,detail,.d-title-input,primary,normal,12.23,12.12,7.0,PASS
+black,0.6,white,detail,.cb-lang-select,primary,normal,13.0,13.0,7.0,PASS
+black,0.6,white,main,.item .title,primary,normal,13.03,11.47,7.0,PASS
+black,0.6,white,detail,.md-body,primary,normal,13.49,12.58,7.0,PASS
+black,0.6,white,detail,.md-p .md-edit,primary,normal,13.7,13.48,7.0,PASS
+black,0.6,white,detail,.dt-add,primary,normal,13.91,12.72,7.0,PASS
+black,0.6,white,detail,.detail-save,primary,normal,14.44,14.44,7.0,PASS
+black,0.6,white,io,.io-btn,primary,normal,14.44,10.83,7.0,PASS
+black,0.6,white,io,.io-btn.solid,primary,normal,14.44,10.83,7.0,PASS
+black,0.6,white,io,.io-btn,primary,hover,14.44,13.8,7.0,PASS
+black,0.6,white,tags,.tag-view-head h2,primary,normal,15.09,15.08,7.0,PASS
+black,0.6,white,main,.quick-add,primary,normal,15.22,2.92,7.0,PASS
+black,0.6,white,detail,.md-tools button,secondary,normal,15.48,14.59,4.5,PASS
+black,0.6,white,main,.topbar .brand,primary,normal,15.7,15.2,7.0,PASS
+black,0.6,white,detail,.detail-copy,primary,normal,15.7,15.68,7.0,PASS
+black,0.6,white,io,.field input,primary,normal,15.87,15.5,7.0,PASS
+black,0.6,white,main,.search-input,primary,normal,16.06,15.08,7.0,PASS
+black,0.6,white,detail,.md-body code,secondary,normal,16.13,15.98,4.5,PASS
+black,0.6,white,io,.io-btn,primary,normal,16.51,10.12,7.0,PASS
+black,0.6,white,main,.item .title,primary,normal,16.94,16.76,7.0,PASS
+black,0.6,white,settings,.settings-nav,secondary,normal,16.99,16.61,4.5,PASS
+black,0.6,white,main,.item .title,primary,normal,17.07,16.04,7.0,PASS
+black,0.6,white,main,.item .title,primary,normal,17.19,16.94,7.0,PASS
+black,0.6,white,main,.item .title,primary,normal,17.42,17.2,7.0,PASS
+black,0.6,white,settings,.settings-head h2,primary,normal,17.74,17.59,7.0,PASS
+black,0.6,white,settings,.settings-label b,primary,normal,17.74,17.71,7.0,PASS
+black,0.6,white,io,.io-card h2,primary,normal,17.74,17.51,7.0,PASS
+black,0.6,white,settings,.settings-label b,primary,normal,18.06,17.95,7.0,PASS
+black,0.6,white,settings,.settings-label b,primary,normal,18.38,18.28,7.0,PASS
+black,0.6,white,settings,.settings-label b,primary,normal,18.46,18.41,7.0,PASS
+black,0.8,black,main,.nav-ico,icon,normal,3.46,3.43,3.0,PASS
+black,0.8,black,main,.nav-ico,icon,normal,4.31,2.92,3.0,PASS
+black,0.8,black,main,.settings-btn,secondary,normal,4.71,1.58,4.5,PASS
+black,0.8,black,main,.item .lang,hint,normal,4.85,4.85,3.0,PASS
+black,0.8,black,main,.sidebar-title,hint,normal,5.82,5.69,3.0,PASS
+black,0.8,black,detail,.dt-picker .dt-group-title,hint,normal,6.27,6.17,3.0,PASS
+black,0.8,black,main,.results-head span,hint,normal,6.33,6.29,3.0,PASS
+black,0.8,black,detail,.dt-picker .dt-group-title,hint,normal,6.43,6.32,3.0,PASS
+black,0.8,black,main,.item .lang,hint,normal,6.54,6.53,3.0,PASS
+black,0.8,black,detail,.dt-picker .dt-group-title,hint,normal,6.54,6.48,3.0,PASS
+black,0.8,black,detail,.dt-label,hint,normal,6.58,6.57,3.0,PASS
+black,0.8,black,detail,.code-block-bar,hint,normal,6.62,6.54,3.0,PASS
+black,0.8,black,main,.statusbar,hint,normal,6.63,5.88,3.0,PASS
+black,0.8,black,main,#encBadge,hint,normal,6.71,6.71,3.0,PASS
+black,0.8,black,main,.item .lang,hint,normal,6.78,6.78,3.0,PASS
+black,0.8,black,settings,.settings-group-title,hint,normal,6.82,6.75,3.0,PASS
+black,0.8,black,main,.results-head span,hint,normal,6.94,6.9,3.0,PASS
+black,0.8,black,main,.results-head span,hint,normal,6.94,6.9,3.0,PASS
+black,0.8,black,main,.item .lang,hint,normal,6.94,6.9,3.0,PASS
+black,0.8,black,settings,.settings-group-title,hint,normal,6.95,6.91,3.0,PASS
+black,0.8,black,main,.nav-item .nav-count,secondary,normal,7.28,6.82,4.5,PASS
+black,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,7.79,7.69,4.5,PASS
+black,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,7.89,7.79,4.5,PASS
+black,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,7.99,7.89,4.5,PASS
+black,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,8.07,7.99,4.5,PASS
+black,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,8.07,7.99,4.5,PASS
+black,0.8,black,detail,.d-desc-input,secondary,normal,8.1,8.08,4.5,PASS
+black,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,8.1,8.09,4.5,PASS
+black,0.8,black,main,.tb-btn,secondary,normal,8.19,2.05,4.5,PASS
+black,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,8.19,8.17,4.5,PASS
+black,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,8.34,8.27,4.5,PASS
+black,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,8.37,8.35,4.5,PASS
+black,0.8,black,detail,.detail-head .icon,icon,normal,8.42,7.36,3.0,PASS
+black,0.8,black,main,.nav-item,secondary,normal,8.47,8.21,4.5,PASS
+black,0.8,black,main,.nav-item,secondary,normal,8.52,7.85,4.5,PASS
+black,0.8,black,main,.nav-item.active,primary,normal,8.52,7.85,7.0,PASS
+black,0.8,black,tags,.strip,chip,normal,8.72,8.01,4.5,PASS
+black,0.8,black,main,.statusbar .k,secondary,normal,8.74,8.74,4.5,PASS
+black,0.8,black,main,.statusbar .k,secondary,normal,8.74,8.74,4.5,PASS
+black,0.8,black,main,.statusbar .k,secondary,normal,8.76,8.76,4.5,PASS
+black,0.8,black,detail,.md-tools button,secondary,normal,8.78,8.78,4.5,PASS
+black,0.8,black,detail,.md-tools button,secondary,normal,8.79,8.79,4.5,PASS
+black,0.8,black,main,.statusbar .k,secondary,normal,8.82,8.82,4.5,PASS
+black,0.8,black,detail,.md-tools button,secondary,normal,8.85,8.85,4.5,PASS
+black,0.8,black,tags,.tag-view-head .add-tag,secondary,normal,8.86,7.87,4.5,PASS
+black,0.8,black,detail,.md-tools button,secondary,normal,8.93,8.93,4.5,PASS
+black,0.8,black,detail,.md-tools button,secondary,normal,9.03,8.95,4.5,PASS
+black,0.8,black,main,.kbd,secondary,normal,9.04,9.01,4.5,PASS
+black,0.8,black,tags,.strip,chip,normal,9.07,8.43,4.5,PASS
+black,0.8,black,tags,.strip,chip,normal,9.21,8.49,4.5,PASS
+black,0.8,black,settings,.seg button,secondary,normal,9.42,9.36,4.5,PASS
+black,0.8,black,settings,.seg button,secondary,normal,9.44,9.36,4.5,PASS
+black,0.8,black,settings,.seg button,secondary,normal,9.44,9.42,4.5,PASS
+black,0.8,black,tags,.strip,chip,normal,9.45,8.84,4.5,PASS
+black,0.8,black,detail,.dt-chip,chip,normal,9.49,8.64,4.5,PASS
+black,0.8,black,tags,.tag-view-head p,secondary,normal,9.52,9.43,4.5,PASS
+black,0.8,black,settings,.settings-tab,secondary,normal,9.52,9.35,4.5,PASS
+black,0.8,black,detail,.md-quote .md-edit,secondary,normal,9.65,9.59,4.5,PASS
+black,0.8,black,io,.secure-note,secondary,normal,9.93,9.86,4.5,PASS
+black,0.8,black,tags,.strip,chip,normal,9.95,9.24,4.5,PASS
+black,0.8,black,main,.item .desc,secondary,normal,10.0,9.74,4.5,PASS
+black,0.8,black,main,.item .desc,secondary,normal,10.05,10.0,4.5,PASS
+black,0.8,black,settings,.settings-head .sub,secondary,normal,10.1,10.05,4.5,PASS
+black,0.8,black,main,.item .desc,secondary,normal,10.11,10.06,4.5,PASS
+black,0.8,black,settings,.settings-label span,secondary,normal,10.11,10.1,4.5,PASS
+black,0.8,black,io,.io-card .sub,secondary,normal,10.13,10.04,4.5,PASS
+black,0.8,black,main,.item .desc,secondary,normal,10.19,10.18,4.5,PASS
+black,0.8,black,tags,.strip,chip,normal,10.22,1.25,4.5,PASS
+black,0.8,black,io,.field label,secondary,normal,10.22,10.16,4.5,PASS
+black,0.8,black,main,.mini-tag,chip,normal,10.23,10.23,4.5,PASS
+black,0.8,black,settings,.settings-label span,secondary,normal,10.28,10.17,4.5,PASS
+black,0.8,black,settings,.range-val,secondary,normal,10.36,10.36,4.5,PASS
+black,0.8,black,settings,.settings-label span,secondary,normal,10.41,10.34,4.5,PASS
+black,0.8,black,settings,.settings-label span,secondary,normal,10.47,10.41,4.5,PASS
+black,0.8,black,settings,.seg button,secondary,normal,10.54,10.43,4.5,PASS
+black,0.8,black,settings,.seg button.on,primary,normal,10.54,10.43,7.0,PASS
+black,0.8,black,tags,.strip,chip,normal,10.57,4.02,4.5,PASS
+black,0.8,black,settings,.settings-tab,secondary,normal,10.59,10.26,4.5,PASS
+black,0.8,black,settings,.settings-tab.active,primary,normal,10.59,10.26,7.0,PASS
+black,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,10.72,10.04,4.5,PASS
+black,0.8,black,detail,.dt-picker .dt-opt.on,chip,normal,10.72,10.04,4.5,PASS
+black,0.8,black,tags,.strip,chip,normal,10.8,10.14,4.5,PASS
+black,0.8,black,main,.mini-tag,chip,normal,10.81,10.81,4.5,PASS
+black,0.8,black,tags,.strip,chip,normal,11.25,1.16,4.5,PASS
+black,0.8,black,main,.mini-tag,chip,normal,11.3,11.3,4.5,PASS
+black,0.8,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+black,0.8,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+black,0.8,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+black,0.8,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+black,0.8,black,main,.tb-btn,secondary,normal,12.16,1.32,4.5,PASS
+black,0.8,black,main,.tb-btn.primary,primary,normal,12.16,1.32,7.0,PASS
+black,0.8,black,detail,.d-title-input,primary,normal,12.77,12.61,7.0,PASS
+black,0.8,black,detail,.cb-lang-select,primary,normal,12.83,12.83,7.0,PASS
+black,0.8,black,detail,.md-body,primary,normal,13.63,13.07,7.0,PASS
+black,0.8,black,detail,.md-p .md-edit,primary,normal,13.93,13.86,7.0,PASS
+black,0.8,black,main,.item .title,primary,normal,14.2,12.96,7.0,PASS
+black,0.8,black,detail,.detail-save,primary,normal,14.44,14.44,7.0,PASS
+black,0.8,black,io,.io-btn,primary,normal,14.44,10.21,7.0,PASS
+black,0.8,black,io,.io-btn.solid,primary,normal,14.44,10.21,7.0,PASS
+black,0.8,black,detail,.dt-add,primary,normal,14.75,14.75,7.0,PASS
+black,0.8,black,main,.quick-add,primary,normal,15.5,3.1,7.0,PASS
+black,0.8,black,io,.field input,primary,normal,15.82,15.37,7.0,PASS
+black,0.8,black,detail,.md-tools button,secondary,normal,15.83,15.69,4.5,PASS
+black,0.8,black,detail,.detail-copy,primary,normal,16.16,16.14,7.0,PASS
+black,0.8,black,detail,.md-body code,secondary,normal,16.45,16.26,4.5,PASS
+black,0.8,black,main,.topbar .brand,primary,normal,16.47,16.29,7.0,PASS
+black,0.8,black,io,.io-btn,primary,normal,16.59,9.19,7.0,PASS
+black,0.8,black,tags,.tag-view-head h2,primary,normal,16.87,16.64,7.0,PASS
+black,0.8,black,main,.search-input,primary,normal,17.19,16.76,7.0,PASS
+black,0.8,black,settings,.settings-nav,secondary,normal,17.29,17.03,4.5,PASS
+black,0.8,black,main,.item .title,primary,normal,17.75,17.66,7.0,PASS
+black,0.8,black,main,.item .title,primary,normal,17.79,17.39,7.0,PASS
+black,0.8,black,settings,.settings-head h2,primary,normal,17.85,17.74,7.0,PASS
+black,0.8,black,io,.io-card h2,primary,normal,17.85,17.74,7.0,PASS
+black,0.8,black,settings,.settings-label b,primary,normal,17.93,17.85,7.0,PASS
+black,0.8,black,main,.item .title,primary,normal,17.94,17.79,7.0,PASS
+black,0.8,black,main,.item .title,primary,normal,18.07,17.97,7.0,PASS
+black,0.8,black,settings,.settings-label b,primary,normal,18.17,18.13,7.0,PASS
+black,0.8,black,settings,.settings-label b,primary,normal,18.38,18.36,7.0,PASS
+black,0.8,black,settings,.settings-label b,primary,normal,18.49,18.47,7.0,PASS
+black,0.8,white,main,.nav-ico,icon,normal,3.46,3.43,3.0,PASS
+black,0.8,white,main,.nav-ico,icon,normal,4.31,2.92,3.0,PASS
+black,0.8,white,main,.item .lang,hint,normal,4.85,4.85,3.0,PASS
+black,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,5.69,1.45,4.5,PASS
+black,0.8,white,main,.sidebar-title,hint,normal,5.82,5.69,3.0,PASS
+black,0.8,white,detail,.dt-picker .dt-group-title,hint,normal,6.27,6.17,3.0,PASS
+black,0.8,white,main,.results-head span,hint,normal,6.33,6.29,3.0,PASS
+black,0.8,white,detail,.dt-picker .dt-group-title,hint,normal,6.43,6.32,3.0,PASS
+black,0.8,white,main,.item .lang,hint,normal,6.54,6.53,3.0,PASS
+black,0.8,white,detail,.dt-picker .dt-group-title,hint,normal,6.54,6.48,3.0,PASS
+black,0.8,white,detail,.dt-label,hint,normal,6.58,6.57,3.0,PASS
+black,0.8,white,detail,.code-block-bar,hint,normal,6.62,6.54,3.0,PASS
+black,0.8,white,main,.statusbar,hint,normal,6.63,5.88,3.0,PASS
+black,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,6.7,2.38,4.5,PASS
+black,0.8,white,main,#encBadge,hint,normal,6.71,6.71,3.0,PASS
+black,0.8,white,main,.item .lang,hint,normal,6.78,6.78,3.0,PASS
+black,0.8,white,settings,.settings-group-title,hint,normal,6.82,6.75,3.0,PASS
+black,0.8,white,main,.results-head span,hint,normal,6.94,6.9,3.0,PASS
+black,0.8,white,main,.results-head span,hint,normal,6.94,6.9,3.0,PASS
+black,0.8,white,main,.item .lang,hint,normal,6.94,6.9,3.0,PASS
+black,0.8,white,settings,.settings-group-title,hint,normal,6.95,6.91,3.0,PASS
+black,0.8,white,main,.nav-item .nav-count,secondary,normal,7.28,6.82,4.5,PASS
+black,0.8,white,detail,.md-tools button,secondary,normal,7.7,2.52,4.5,PASS
+black,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,7.77,2.38,4.5,PASS
+black,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,7.86,1.57,4.5,PASS
+black,0.8,white,detail,.dt-add,primary,normal,7.96,1.94,7.0,PASS
+black,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,7.97,6.9,4.5,PASS
+black,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,7.99,1.59,4.5,PASS
+black,0.8,white,detail,.d-desc-input,secondary,normal,8.1,8.08,4.5,PASS
+black,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,8.1,4.66,4.5,PASS
+black,0.8,white,main,.settings-btn,secondary,normal,8.16,7.1,4.5,PASS
+black,0.8,white,main,.tb-btn,secondary,normal,8.19,6.43,4.5,PASS
+black,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,8.27,2.09,4.5,PASS
+black,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,8.35,1.98,4.5,PASS
+black,0.8,white,detail,.detail-head .icon,icon,normal,8.42,7.36,3.0,PASS
+black,0.8,white,main,.nav-item,secondary,normal,8.47,8.21,4.5,PASS
+black,0.8,white,main,.nav-item,secondary,normal,8.52,7.85,4.5,PASS
+black,0.8,white,main,.nav-item.active,primary,normal,8.52,7.85,7.0,PASS
+black,0.8,white,tags,.strip,chip,normal,8.72,8.01,4.5,PASS
+black,0.8,white,main,.statusbar .k,secondary,normal,8.74,8.74,4.5,PASS
+black,0.8,white,main,.statusbar .k,secondary,normal,8.74,8.74,4.5,PASS
+black,0.8,white,main,.statusbar .k,secondary,normal,8.76,8.76,4.5,PASS
+black,0.8,white,detail,.md-tools button,secondary,normal,8.78,2.22,4.5,PASS
+black,0.8,white,detail,.md-tools button,secondary,normal,8.79,8.79,4.5,PASS
+black,0.8,white,main,.statusbar .k,secondary,normal,8.82,8.82,4.5,PASS
+black,0.8,white,detail,.md-tools button,secondary,normal,8.85,1.85,4.5,PASS
+black,0.8,white,tags,.tag-view-head .add-tag,secondary,normal,8.86,4.79,4.5,PASS
+black,0.8,white,detail,.md-tools button,secondary,normal,9.01,2.25,4.5,PASS
+black,0.8,white,main,.kbd,secondary,normal,9.04,9.01,4.5,PASS
+black,0.8,white,tags,.strip,chip,normal,9.14,8.44,4.5,PASS
+black,0.8,white,tags,.strip,chip,normal,9.21,8.44,4.5,PASS
+black,0.8,white,settings,.seg button,secondary,normal,9.36,9.36,4.5,PASS
+black,0.8,white,settings,.seg button,secondary,normal,9.44,9.36,4.5,PASS
+black,0.8,white,tags,.strip,chip,normal,9.46,8.84,4.5,PASS
+black,0.8,white,settings,.seg button,secondary,normal,9.46,9.44,4.5,PASS
+black,0.8,white,detail,.dt-chip,chip,normal,9.49,8.64,4.5,PASS
+black,0.8,white,tags,.tag-view-head p,secondary,normal,9.52,9.43,4.5,PASS
+black,0.8,white,settings,.settings-tab,secondary,normal,9.52,9.35,4.5,PASS
+black,0.8,white,detail,.md-quote .md-edit,secondary,normal,9.65,9.59,4.5,PASS
+black,0.8,white,tags,.strip,chip,normal,9.88,9.24,4.5,PASS
+black,0.8,white,io,.secure-note,secondary,normal,9.93,9.86,4.5,PASS
+black,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,9.94,4.89,4.5,PASS
+black,0.8,white,detail,.dt-picker .dt-opt.on,chip,normal,9.94,4.89,4.5,PASS
+black,0.8,white,main,.item .desc,secondary,normal,10.0,9.74,4.5,PASS
+black,0.8,white,main,.item .desc,secondary,normal,10.05,10.0,4.5,PASS
+black,0.8,white,main,.item .desc,secondary,normal,10.11,10.06,4.5,PASS
+black,0.8,white,settings,.settings-head .sub,secondary,normal,10.11,10.05,4.5,PASS
+black,0.8,white,settings,.settings-label span,secondary,normal,10.11,10.1,4.5,PASS
+black,0.8,white,io,.io-card .sub,secondary,normal,10.13,10.04,4.5,PASS
+black,0.8,white,main,.item .desc,secondary,normal,10.19,10.18,4.5,PASS
+black,0.8,white,io,.field label,secondary,normal,10.22,10.16,4.5,PASS
+black,0.8,white,main,.mini-tag,chip,normal,10.23,10.23,4.5,PASS
+black,0.8,white,settings,.settings-label span,secondary,normal,10.28,10.17,4.5,PASS
+black,0.8,white,settings,.range-val,secondary,normal,10.36,10.36,4.5,PASS
+black,0.8,white,settings,.settings-label span,secondary,normal,10.41,10.34,4.5,PASS
+black,0.8,white,settings,.settings-label span,secondary,normal,10.47,10.41,4.5,PASS
+black,0.8,white,settings,.seg button,secondary,normal,10.54,10.43,4.5,PASS
+black,0.8,white,settings,.seg button.on,primary,normal,10.54,10.43,7.0,PASS
+black,0.8,white,tags,.strip,chip,normal,10.56,9.95,4.5,PASS
+black,0.8,white,settings,.settings-tab,secondary,normal,10.59,10.43,4.5,PASS
+black,0.8,white,settings,.settings-tab.active,primary,normal,10.59,10.43,7.0,PASS
+black,0.8,white,tags,.strip,chip,normal,10.6,10.07,4.5,PASS
+black,0.8,white,tags,.strip,chip,normal,10.72,10.11,4.5,PASS
+black,0.8,white,detail,.md-tools button,secondary,normal,10.79,3.3,4.5,PASS
+black,0.8,white,main,.mini-tag,chip,normal,10.81,10.81,4.5,PASS
+black,0.8,white,tags,.strip,chip,normal,11.26,7.07,4.5,PASS
+black,0.8,white,main,.mini-tag,chip,normal,11.3,11.3,4.5,PASS
+black,0.8,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+black,0.8,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+black,0.8,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+black,0.8,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+black,0.8,white,main,.tb-btn,secondary,normal,12.16,7.39,4.5,PASS
+black,0.8,white,main,.tb-btn.primary,primary,normal,12.16,7.39,7.0,PASS
+black,0.8,white,detail,.d-title-input,primary,normal,12.77,12.61,7.0,PASS
+black,0.8,white,detail,.cb-lang-select,primary,normal,12.83,12.83,7.0,PASS
+black,0.8,white,detail,.md-body,primary,normal,13.63,13.07,7.0,PASS
+black,0.8,white,detail,.md-p .md-edit,primary,normal,13.93,13.86,7.0,PASS
+black,0.8,white,main,.item .title,primary,normal,14.2,12.96,7.0,PASS
+black,0.8,white,detail,.detail-save,primary,normal,14.44,14.44,7.0,PASS
+black,0.8,white,io,.io-btn,primary,normal,14.44,13.3,7.0,PASS
+black,0.8,white,io,.io-btn.solid,primary,normal,14.44,13.3,7.0,PASS
+black,0.8,white,main,.quick-add,primary,normal,15.66,14.88,7.0,PASS
+black,0.8,white,io,.field input,primary,normal,15.82,15.37,7.0,PASS
+black,0.8,white,detail,.detail-copy,primary,normal,16.16,16.14,7.0,PASS
+black,0.8,white,detail,.md-body code,secondary,normal,16.45,16.26,4.5,PASS
+black,0.8,white,main,.topbar .brand,primary,normal,16.47,16.29,7.0,PASS
+black,0.8,white,io,.io-btn,primary,normal,16.59,15.18,7.0,PASS
+black,0.8,white,tags,.tag-view-head h2,primary,normal,16.87,16.64,7.0,PASS
+black,0.8,white,main,.search-input,primary,normal,17.19,16.76,7.0,PASS
+black,0.8,white,settings,.settings-nav,secondary,normal,17.29,17.03,4.5,PASS
+black,0.8,white,main,.item .title,primary,normal,17.75,17.66,7.0,PASS
+black,0.8,white,main,.item .title,primary,normal,17.79,17.39,7.0,PASS
+black,0.8,white,settings,.settings-head h2,primary,normal,17.85,17.74,7.0,PASS
+black,0.8,white,io,.io-card h2,primary,normal,17.85,17.74,7.0,PASS
+black,0.8,white,settings,.settings-label b,primary,normal,17.93,17.85,7.0,PASS
+black,0.8,white,main,.item .title,primary,normal,17.94,17.79,7.0,PASS
+black,0.8,white,main,.item .title,primary,normal,18.07,17.97,7.0,PASS
+black,0.8,white,settings,.settings-label b,primary,normal,18.17,18.13,7.0,PASS
+black,0.8,white,settings,.settings-label b,primary,normal,18.38,18.36,7.0,PASS
+black,0.8,white,settings,.settings-label b,primary,normal,18.49,18.47,7.0,PASS
+black,1,black,main,.nav-ico,icon,normal,3.47,3.42,3.0,PASS
+black,1,black,main,.nav-ico,icon,normal,4.45,2.97,3.0,PASS
+black,1,black,main,.item .lang,hint,normal,5.47,5.42,3.0,PASS
+black,1,black,main,.sidebar-title,hint,normal,6.23,6.05,3.0,PASS
+black,1,black,detail,.dt-picker .dt-opt,secondary,normal,6.24,2.21,4.5,PASS
+black,1,black,detail,.dt-picker .dt-group-title,hint,normal,6.26,6.15,3.0,PASS
+black,1,black,detail,.dt-picker .dt-group-title,hint,normal,6.39,6.28,3.0,PASS
+black,1,black,detail,.dt-picker .dt-group-title,hint,normal,6.54,6.44,3.0,PASS
+black,1,black,detail,.code-block-bar,hint,normal,6.66,6.63,3.0,PASS
+black,1,black,detail,.dt-label,hint,normal,6.75,6.75,3.0,PASS
+black,1,black,main,.statusbar,hint,normal,6.78,5.86,3.0,PASS
+black,1,black,main,.results-head span,hint,normal,6.82,6.81,3.0,PASS
+black,1,black,main,#encBadge,hint,normal,6.82,6.82,3.0,PASS
+black,1,black,settings,.settings-group-title,hint,normal,6.82,6.77,3.0,PASS
+black,1,black,main,.item .lang,hint,normal,6.91,6.91,3.0,PASS
+black,1,black,detail,.dt-picker .dt-opt,secondary,normal,6.91,3.29,4.5,PASS
+black,1,black,main,.results-head span,hint,normal,6.94,6.91,3.0,PASS
+black,1,black,main,.results-head span,hint,normal,6.94,6.91,3.0,PASS
+black,1,black,settings,.settings-group-title,hint,normal,6.94,6.91,3.0,PASS
+black,1,black,main,.item .lang,hint,normal,6.95,6.95,3.0,PASS
+black,1,black,main,.settings-btn,secondary,normal,7.0,4.37,4.5,PASS
+black,1,black,main,.item .lang,hint,normal,7.02,6.99,3.0,PASS
+black,1,black,detail,.dt-picker .dt-opt,secondary,normal,7.6,3.24,4.5,PASS
+black,1,black,detail,.dt-picker .dt-opt,secondary,normal,7.69,2.34,4.5,PASS
+black,1,black,detail,.dt-picker .dt-opt,secondary,normal,7.79,7.0,4.5,PASS
+black,1,black,detail,.dt-picker .dt-opt,secondary,normal,7.89,2.38,4.5,PASS
+black,1,black,detail,.dt-picker .dt-opt,secondary,normal,7.99,5.43,4.5,PASS
+black,1,black,main,.nav-item .nav-count,secondary,normal,8.05,7.65,4.5,PASS
+black,1,black,detail,.md-tools button,secondary,normal,8.15,3.46,4.5,PASS
+black,1,black,detail,.dt-picker .dt-opt,secondary,normal,8.17,3.01,4.5,PASS
+black,1,black,detail,.dt-picker .dt-opt,secondary,normal,8.27,2.87,4.5,PASS
+black,1,black,detail,.detail-head .icon,icon,normal,8.28,7.19,3.0,PASS
+black,1,black,main,.tb-btn,secondary,normal,8.35,4.41,4.5,PASS
+black,1,black,detail,.d-desc-input,secondary,normal,8.66,8.57,4.5,PASS
+black,1,black,main,.statusbar .k,secondary,normal,8.74,8.74,4.5,PASS
+black,1,black,main,.statusbar .k,secondary,normal,8.74,8.74,4.5,PASS
+black,1,black,main,.statusbar .k,secondary,normal,8.74,8.74,4.5,PASS
+black,1,black,tags,.strip,chip,normal,8.75,8.01,4.5,PASS
+black,1,black,main,.nav-item,secondary,normal,8.77,8.48,4.5,PASS
+black,1,black,main,.statusbar .k,secondary,normal,8.83,8.76,4.5,PASS
+black,1,black,detail,.md-tools button,secondary,normal,9.0,3.15,4.5,PASS
+black,1,black,detail,.md-tools button,secondary,normal,9.02,9.02,4.5,PASS
+black,1,black,detail,.md-tools button,secondary,normal,9.02,2.68,4.5,PASS
+black,1,black,tags,.tag-view-head .add-tag,secondary,normal,9.09,8.55,4.5,PASS
+black,1,black,detail,.md-tools button,secondary,normal,9.09,3.15,4.5,PASS
+black,1,black,main,.kbd,secondary,normal,9.11,9.09,4.5,PASS
+black,1,black,main,.nav-item,secondary,normal,9.19,8.02,4.5,PASS
+black,1,black,main,.nav-item.active,primary,normal,9.19,8.02,7.0,PASS
+black,1,black,tags,.strip,chip,normal,9.21,8.44,4.5,PASS
+black,1,black,tags,.strip,chip,normal,9.21,8.44,4.5,PASS
+black,1,black,settings,.seg button,secondary,normal,9.44,9.42,4.5,PASS
+black,1,black,settings,.seg button,secondary,normal,9.44,9.44,4.5,PASS
+black,1,black,tags,.strip,chip,normal,9.45,8.78,4.5,PASS
+black,1,black,detail,.dt-chip,chip,normal,9.49,8.71,4.5,PASS
+black,1,black,settings,.seg button,secondary,normal,9.5,9.5,4.5,PASS
+black,1,black,settings,.settings-tab,secondary,normal,9.59,9.59,4.5,PASS
+black,1,black,detail,.md-quote .md-edit,secondary,normal,9.86,9.86,4.5,PASS
+black,1,black,detail,.dt-add,primary,normal,9.9,3.05,7.0,PASS
+black,1,black,io,.secure-note,secondary,normal,9.93,9.81,4.5,PASS
+black,1,black,tags,.strip,chip,normal,9.95,9.24,4.5,PASS
+black,1,black,settings,.settings-head .sub,secondary,normal,10.06,10.0,4.5,PASS
+black,1,black,io,.io-card .sub,secondary,normal,10.16,10.06,4.5,PASS
+black,1,black,tags,.tag-view-head p,secondary,normal,10.17,10.17,4.5,PASS
+black,1,black,settings,.settings-label span,secondary,normal,10.17,10.11,4.5,PASS
+black,1,black,io,.field label,secondary,normal,10.18,10.11,4.5,PASS
+black,1,black,detail,.dt-picker .dt-opt,secondary,normal,10.21,6.04,4.5,PASS
+black,1,black,detail,.dt-picker .dt-opt.on,chip,normal,10.21,6.04,4.5,PASS
+black,1,black,main,.mini-tag,chip,normal,10.23,10.23,4.5,PASS
+black,1,black,settings,.settings-label span,secondary,normal,10.24,10.22,4.5,PASS
+black,1,black,tags,.strip-del,icon,hover,10.34,1.04,3.0,PASS
+black,1,black,main,.item .desc,secondary,normal,10.35,10.29,4.5,PASS
+black,1,black,settings,.range-val,secondary,normal,10.36,10.36,4.5,PASS
+black,1,black,settings,.settings-label span,secondary,normal,10.4,10.34,4.5,PASS
+black,1,black,main,.item .desc,secondary,normal,10.41,10.36,4.5,PASS
+black,1,black,settings,.settings-label span,secondary,normal,10.42,10.41,4.5,PASS
+black,1,black,main,.item .desc,secondary,normal,10.47,10.42,4.5,PASS
+black,1,black,main,.item .desc,secondary,normal,10.53,10.49,4.5,PASS
+black,1,black,tags,.strip,chip,normal,10.56,9.96,4.5,PASS
+black,1,black,settings,.seg button,secondary,normal,10.56,10.56,4.5,PASS
+black,1,black,settings,.seg button.on,primary,normal,10.56,10.56,7.0,PASS
+black,1,black,tags,.strip,chip,normal,10.68,4.57,4.5,PASS
+black,1,black,settings,.settings-tab,secondary,normal,10.7,10.59,4.5,PASS
+black,1,black,settings,.settings-tab.active,primary,normal,10.7,10.59,7.0,PASS
+black,1,black,tags,.strip,chip,normal,10.72,10.13,4.5,PASS
+black,1,black,main,.mini-tag,chip,normal,10.81,10.81,4.5,PASS
+black,1,black,detail,.close-x,secondary,hover,11.24,11.23,4.5,PASS
+black,1,black,tags,.strip,chip,normal,11.26,7.66,4.5,PASS
+black,1,black,main,.mini-tag,chip,normal,11.3,11.3,4.5,PASS
+black,1,black,detail,.md-tools button,secondary,hover,11.36,10.42,4.5,PASS
+black,1,black,tags,.tag-view-head .add-tag,secondary,hover,11.53,2.59,4.5,PASS
+black,1,black,detail,.detail-copy,primary,hover,11.99,11.97,7.0,PASS
+black,1,black,detail,.md-tools button,secondary,normal,12.0,4.79,4.5,PASS
+black,1,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+black,1,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+black,1,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+black,1,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+black,1,black,main,.tb-btn,secondary,hover,12.26,2.77,4.5,PASS
+black,1,black,main,.tb-btn,secondary,normal,12.44,3.73,4.5,PASS
+black,1,black,main,.tb-btn.primary,primary,normal,12.44,3.73,7.0,PASS
+black,1,black,detail,.cb-lang-select,primary,normal,12.71,12.71,7.0,PASS
+black,1,black,detail,.d-title-input,primary,normal,13.3,13.28,7.0,PASS
+black,1,black,detail,.md-body,primary,normal,13.63,13.27,7.0,PASS
+black,1,black,detail,.md-p .md-edit,primary,normal,14.19,14.12,7.0,PASS
+black,1,black,detail,.detail-save,primary,normal,14.44,14.44,7.0,PASS
+black,1,black,io,.io-btn,primary,normal,14.44,14.44,7.0,PASS
+black,1,black,io,.io-btn.solid,primary,normal,14.44,14.44,7.0,PASS
+black,1,black,io,.io-btn,primary,hover,14.44,6.78,7.0,PASS
+black,1,black,main,.item .title,primary,normal,15.38,14.68,7.0,PASS
+black,1,black,main,.quick-add,primary,normal,15.71,13.96,7.0,PASS
+black,1,black,io,.field input,primary,normal,15.82,15.53,7.0,PASS
+black,1,black,io,.io-btn,primary,normal,16.45,16.33,7.0,PASS
+black,1,black,detail,.detail-copy,primary,normal,16.54,16.53,7.0,PASS
+black,1,black,detail,.md-body code,secondary,normal,16.65,16.39,4.5,PASS
+black,1,black,main,.topbar .brand,primary,normal,17.02,17.02,7.0,PASS
+black,1,black,settings,.settings-nav,secondary,normal,17.38,17.16,4.5,PASS
+black,1,black,settings,.settings-head h2,primary,normal,17.85,17.74,7.0,PASS
+black,1,black,settings,.settings-label b,primary,normal,17.95,17.95,7.0,PASS
+black,1,black,io,.io-card h2,primary,normal,17.95,17.82,7.0,PASS
+black,1,black,tags,.tag-view-head h2,primary,normal,18.06,18.03,7.0,PASS
+black,1,black,main,.search-input,primary,normal,18.14,18.06,7.0,PASS
+black,1,black,settings,.settings-label b,primary,normal,18.14,18.06,7.0,PASS
+black,1,black,settings,.settings-label b,primary,normal,18.38,18.35,7.0,PASS
+black,1,black,main,.item .title,primary,normal,18.46,18.35,7.0,PASS
+black,1,black,main,.item .title,primary,normal,18.46,18.38,7.0,PASS
+black,1,black,settings,.settings-label b,primary,normal,18.47,18.38,7.0,PASS
+black,1,black,main,.item .title,primary,normal,18.58,18.47,7.0,PASS
+black,1,black,main,.item .title,primary,normal,18.69,18.58,7.0,PASS
+black,1,white,main,.nav-ico,icon,normal,3.47,3.42,3.0,PASS
+black,1,white,main,.nav-ico,icon,normal,4.45,2.97,3.0,PASS
+black,1,white,main,.settings-btn,secondary,normal,5.35,2.13,4.5,PASS
+black,1,white,main,.item .lang,hint,normal,5.47,5.42,3.0,PASS
+black,1,white,detail,.dt-picker .dt-opt,secondary,normal,5.6,1.44,4.5,PASS
+black,1,white,main,.sidebar-title,hint,normal,6.23,6.05,3.0,PASS
+black,1,white,detail,.dt-picker .dt-group-title,hint,normal,6.26,6.15,3.0,PASS
+black,1,white,detail,.dt-picker .dt-group-title,hint,normal,6.39,6.28,3.0,PASS
+black,1,white,detail,.dt-picker .dt-group-title,hint,normal,6.54,6.44,3.0,PASS
+black,1,white,detail,.dt-picker .dt-opt,secondary,normal,6.61,2.37,4.5,PASS
+black,1,white,detail,.code-block-bar,hint,normal,6.66,6.63,3.0,PASS
+black,1,white,detail,.dt-label,hint,normal,6.75,6.75,3.0,PASS
+black,1,white,main,.statusbar,hint,normal,6.78,5.86,3.0,PASS
+black,1,white,main,.results-head span,hint,normal,6.82,6.81,3.0,PASS
+black,1,white,main,#encBadge,hint,normal,6.82,6.82,3.0,PASS
+black,1,white,settings,.settings-group-title,hint,normal,6.82,6.77,3.0,PASS
+black,1,white,main,.item .lang,hint,normal,6.91,6.91,3.0,PASS
+black,1,white,main,.results-head span,hint,normal,6.94,6.91,3.0,PASS
+black,1,white,main,.results-head span,hint,normal,6.94,6.91,3.0,PASS
+black,1,white,settings,.settings-group-title,hint,normal,6.94,6.91,3.0,PASS
+black,1,white,main,.item .lang,hint,normal,6.95,6.95,3.0,PASS
+black,1,white,main,.item .lang,hint,normal,7.02,6.99,3.0,PASS
+black,1,white,detail,.dt-picker .dt-opt,secondary,normal,7.6,2.38,4.5,PASS
+black,1,white,detail,.dt-picker .dt-opt,secondary,normal,7.69,1.57,4.5,PASS
+black,1,white,detail,.dt-picker .dt-opt,secondary,normal,7.79,6.71,4.5,PASS
+black,1,white,detail,.md-tools button,secondary,normal,7.86,2.53,4.5,PASS
+black,1,white,detail,.dt-picker .dt-opt,secondary,normal,7.89,1.59,4.5,PASS
+black,1,white,detail,.dt-picker .dt-opt,secondary,normal,7.99,4.64,4.5,PASS
+black,1,white,main,.nav-item .nav-count,secondary,normal,8.05,7.65,4.5,PASS
+black,1,white,detail,.dt-picker .dt-opt,secondary,normal,8.17,2.07,4.5,PASS
+black,1,white,detail,.dt-picker .dt-opt,secondary,normal,8.27,1.97,4.5,PASS
+black,1,white,detail,.detail-head .icon,icon,normal,8.28,7.19,3.0,PASS
+black,1,white,detail,.dt-add,primary,normal,8.34,1.98,7.0,PASS
+black,1,white,main,.tb-btn,secondary,normal,8.35,2.55,4.5,PASS
+black,1,white,detail,.d-desc-input,secondary,normal,8.66,8.57,4.5,PASS
+black,1,white,main,.statusbar .k,secondary,normal,8.74,8.74,4.5,PASS
+black,1,white,main,.statusbar .k,secondary,normal,8.74,8.74,4.5,PASS
+black,1,white,main,.statusbar .k,secondary,normal,8.74,8.74,4.5,PASS
+black,1,white,main,.nav-item,secondary,normal,8.77,8.48,4.5,PASS
+black,1,white,tags,.strip,chip,normal,8.81,8.1,4.5,PASS
+black,1,white,main,.statusbar .k,secondary,normal,8.83,8.76,4.5,PASS
+black,1,white,detail,.md-tools button,secondary,normal,9.0,2.25,4.5,PASS
+black,1,white,detail,.md-tools button,secondary,normal,9.02,9.02,4.5,PASS
+black,1,white,detail,.md-tools button,secondary,normal,9.02,1.85,4.5,PASS
+black,1,white,tags,.tag-view-head .add-tag,secondary,normal,9.09,9.09,4.5,PASS
+black,1,white,detail,.md-tools button,secondary,normal,9.09,2.25,4.5,PASS
+black,1,white,main,.kbd,secondary,normal,9.11,9.09,4.5,PASS
+black,1,white,main,.nav-item,secondary,normal,9.19,8.02,4.5,PASS
+black,1,white,main,.nav-item.active,primary,normal,9.19,8.02,7.0,PASS
+black,1,white,tags,.strip,chip,normal,9.21,8.44,4.5,PASS
+black,1,white,tags,.strip,chip,normal,9.21,8.44,4.5,PASS
+black,1,white,settings,.seg button,secondary,normal,9.44,9.42,4.5,PASS
+black,1,white,settings,.seg button,secondary,normal,9.44,9.44,4.5,PASS
+black,1,white,tags,.strip,chip,normal,9.46,8.78,4.5,PASS
+black,1,white,detail,.dt-chip,chip,normal,9.49,8.71,4.5,PASS
+black,1,white,settings,.seg button,secondary,normal,9.5,9.5,4.5,PASS
+black,1,white,settings,.settings-tab,secondary,normal,9.59,9.59,4.5,PASS
+black,1,white,detail,.md-quote .md-edit,secondary,normal,9.86,9.86,4.5,PASS
+black,1,white,io,.secure-note,secondary,normal,9.93,9.81,4.5,PASS
+black,1,white,tags,.strip,chip,normal,9.94,8.37,4.5,PASS
+black,1,white,detail,.dt-picker .dt-opt,secondary,normal,9.94,4.89,4.5,PASS
+black,1,white,detail,.dt-picker .dt-opt.on,chip,normal,9.94,4.89,4.5,PASS
+black,1,white,settings,.settings-head .sub,secondary,normal,10.06,10.0,4.5,PASS
+black,1,white,io,.io-card .sub,secondary,normal,10.16,10.06,4.5,PASS
+black,1,white,tags,.tag-view-head p,secondary,normal,10.17,10.17,4.5,PASS
+black,1,white,settings,.settings-label span,secondary,normal,10.17,10.11,4.5,PASS
+black,1,white,io,.field label,secondary,normal,10.18,10.11,4.5,PASS
+black,1,white,main,.mini-tag,chip,normal,10.23,10.23,4.5,PASS
+black,1,white,settings,.settings-label span,secondary,normal,10.24,10.22,4.5,PASS
+black,1,white,tags,.strip-del,icon,hover,10.34,10.34,3.0,PASS
+black,1,white,main,.item .desc,secondary,normal,10.35,10.29,4.5,PASS
+black,1,white,settings,.range-val,secondary,normal,10.36,10.34,4.5,PASS
+black,1,white,settings,.settings-label span,secondary,normal,10.4,10.34,4.5,PASS
+black,1,white,main,.item .desc,secondary,normal,10.41,10.36,4.5,PASS
+black,1,white,settings,.settings-label span,secondary,normal,10.42,10.41,4.5,PASS
+black,1,white,main,.item .desc,secondary,normal,10.47,10.42,4.5,PASS
+black,1,white,main,.item .desc,secondary,normal,10.53,10.49,4.5,PASS
+black,1,white,settings,.seg button,secondary,normal,10.56,10.56,4.5,PASS
+black,1,white,settings,.seg button.on,primary,normal,10.56,10.56,7.0,PASS
+black,1,white,tags,.strip,chip,normal,10.63,9.96,4.5,PASS
+black,1,white,tags,.strip,chip,normal,10.67,3.97,4.5,PASS
+black,1,white,settings,.settings-tab,secondary,normal,10.7,10.59,4.5,PASS
+black,1,white,settings,.settings-tab.active,primary,normal,10.7,10.59,7.0,PASS
+black,1,white,tags,.strip,chip,normal,10.72,10.14,4.5,PASS
+black,1,white,main,.mini-tag,chip,normal,10.81,10.81,4.5,PASS
+black,1,white,detail,.md-tools button,secondary,normal,10.84,3.35,4.5,PASS
+black,1,white,detail,.close-x,secondary,hover,11.24,11.23,4.5,PASS
+black,1,white,main,.mini-tag,chip,normal,11.3,11.3,4.5,PASS
+black,1,white,detail,.md-tools button,secondary,hover,11.36,11.03,4.5,PASS
+black,1,white,tags,.tag-view-head .add-tag,secondary,hover,11.53,2.66,4.5,PASS
+black,1,white,tags,.strip,chip,normal,11.67,8.0,4.5,PASS
+black,1,white,detail,.detail-copy,primary,hover,11.99,11.97,7.0,PASS
+black,1,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+black,1,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+black,1,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+black,1,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+black,1,white,main,.tb-btn,secondary,hover,12.26,4.09,4.5,PASS
+black,1,white,main,.tb-btn,secondary,normal,12.44,1.71,4.5,PASS
+black,1,white,main,.tb-btn.primary,primary,normal,12.44,1.71,7.0,PASS
+black,1,white,detail,.cb-lang-select,primary,normal,12.71,12.71,7.0,PASS
+black,1,white,detail,.d-title-input,primary,normal,13.3,13.28,7.0,PASS
+black,1,white,detail,.md-body,primary,normal,13.63,13.27,7.0,PASS
+black,1,white,detail,.md-p .md-edit,primary,normal,14.19,14.12,7.0,PASS
+black,1,white,detail,.detail-save,primary,normal,14.44,14.44,7.0,PASS
+black,1,white,io,.io-btn,primary,normal,14.44,14.44,7.0,PASS
+black,1,white,io,.io-btn.solid,primary,normal,14.44,14.44,7.0,PASS
+black,1,white,io,.io-btn,primary,hover,14.44,5.83,7.0,PASS
+black,1,white,main,.item .title,primary,normal,15.38,14.68,7.0,PASS
+black,1,white,main,.quick-add,primary,normal,15.71,6.13,7.0,PASS
+black,1,white,io,.field input,primary,normal,15.82,15.53,7.0,PASS
+black,1,white,io,.io-btn,primary,normal,16.45,16.33,7.0,PASS
+black,1,white,detail,.detail-copy,primary,normal,16.54,16.53,7.0,PASS
+black,1,white,detail,.md-body code,secondary,normal,16.65,16.39,4.5,PASS
+black,1,white,main,.topbar .brand,primary,normal,17.02,17.02,7.0,PASS
+black,1,white,settings,.settings-nav,secondary,normal,17.38,17.16,4.5,PASS
+black,1,white,settings,.settings-head h2,primary,normal,17.85,17.74,7.0,PASS
+black,1,white,settings,.settings-label b,primary,normal,17.95,17.95,7.0,PASS
+black,1,white,io,.io-card h2,primary,normal,17.95,17.82,7.0,PASS
+black,1,white,tags,.tag-view-head h2,primary,normal,18.06,18.03,7.0,PASS
+black,1,white,main,.search-input,primary,normal,18.14,18.06,7.0,PASS
+black,1,white,settings,.settings-label b,primary,normal,18.14,18.06,7.0,PASS
+black,1,white,settings,.settings-label b,primary,normal,18.38,18.35,7.0,PASS
+black,1,white,main,.item .title,primary,normal,18.46,18.35,7.0,PASS
+black,1,white,main,.item .title,primary,normal,18.46,18.38,7.0,PASS
+black,1,white,settings,.settings-label b,primary,normal,18.47,18.46,7.0,PASS
+black,1,white,main,.item .title,primary,normal,18.58,18.47,7.0,PASS
+black,1,white,main,.item .title,primary,normal,18.69,18.58,7.0,PASS
+glass,0.6,black,main,.item .lang,hint,normal,2.13,2.1,,INFO
+glass,0.6,black,main,.statusbar,hint,normal,2.32,2.13,,INFO
+glass,0.6,black,main,#encBadge,hint,normal,2.36,2.32,,INFO
+glass,0.6,black,main,.item .lang,hint,normal,2.52,2.51,,INFO
+glass,0.6,black,main,.item .lang,hint,normal,2.58,2.56,,INFO
+glass,0.6,black,main,.results-head span,hint,normal,2.6,2.53,,INFO
+glass,0.6,black,main,.results-head span,hint,normal,2.6,2.53,,INFO
+glass,0.6,black,main,.item .lang,hint,normal,2.62,2.55,,INFO
+glass,0.6,black,settings,.settings-group-title,hint,normal,2.72,2.7,,INFO
+glass,0.6,black,settings,.settings-group-title,hint,normal,2.77,2.72,,INFO
+glass,0.6,black,detail,.dt-picker .dt-group-title,hint,normal,2.78,2.77,,INFO
+glass,0.6,black,detail,.dt-picker .dt-group-title,hint,normal,2.8,2.78,,INFO
+glass,0.6,black,detail,.dt-picker .dt-group-title,hint,normal,2.81,2.81,,INFO
+glass,0.6,black,detail,.dt-label,hint,normal,2.85,2.83,,INFO
+glass,0.6,black,detail,.code-block-bar,hint,normal,2.87,2.85,,INFO
+glass,0.6,black,main,.results-head span,hint,normal,2.88,2.88,,INFO
+glass,0.6,black,main,.sidebar-title,hint,normal,2.88,2.88,,INFO
+glass,0.6,black,main,.item .desc,secondary,normal,3.88,3.77,,INFO
+glass,0.6,black,main,.nav-ico,icon,normal,4.14,3.06,,INFO
+glass,0.6,black,main,.item .desc,secondary,normal,4.16,3.95,,INFO
+glass,0.6,black,main,.item .desc,secondary,normal,4.25,4.22,,INFO
+glass,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,4.35,1.59,,INFO
+glass,0.6,black,settings,.seg button,secondary,normal,4.57,4.53,,INFO
+glass,0.6,black,settings,.seg button,secondary,normal,4.58,4.53,,INFO
+glass,0.6,black,io,.secure-note,secondary,normal,4.61,4.58,,INFO
+glass,0.6,black,settings,.seg button,secondary,normal,4.63,4.58,,INFO
+glass,0.6,black,main,.item .desc,secondary,normal,4.66,4.13,,INFO
+glass,0.6,black,detail,.md-quote .md-edit,secondary,normal,4.67,4.62,,INFO
+glass,0.6,black,detail,.md-tools button,secondary,normal,4.8,2.43,,INFO
+glass,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,4.81,2.66,,INFO
+glass,0.6,black,settings,.settings-tab,secondary,normal,4.99,4.94,,INFO
+glass,0.6,black,tags,.tag-view-head .add-tag,secondary,normal,5.01,3.36,,INFO
+glass,0.6,black,settings,.settings-label span,secondary,normal,5.02,4.97,,INFO
+glass,0.6,black,main,.tb-btn,secondary,normal,5.06,4.22,,INFO
+glass,0.6,black,settings,.settings-label span,secondary,normal,5.06,4.98,,INFO
+glass,0.6,black,settings,.range-val,secondary,normal,5.06,5.06,,INFO
+glass,0.6,black,main,.settings-btn,secondary,normal,5.07,4.43,,INFO
+glass,0.6,black,tags,.tag-view-head p,secondary,normal,5.11,4.77,,INFO
+glass,0.6,black,settings,.settings-label span,secondary,normal,5.13,5.1,,INFO
+glass,0.6,black,io,.field label,secondary,normal,5.15,5.06,,INFO
+glass,0.6,black,io,.io-card .sub,secondary,normal,5.16,5.06,,INFO
+glass,0.6,black,settings,.settings-label span,secondary,normal,5.19,5.14,,INFO
+glass,0.6,black,main,.kbd,secondary,normal,5.2,5.17,,INFO
+glass,0.6,black,main,.nav-item,secondary,normal,5.21,5.07,,INFO
+glass,0.6,black,detail,.md-tools button,secondary,normal,5.24,2.18,,INFO
+glass,0.6,black,detail,.md-tools button,secondary,normal,5.24,2.0,,INFO
+glass,0.6,black,main,.statusbar .k,secondary,normal,5.25,5.2,,INFO
+glass,0.6,black,detail,.md-tools button,secondary,normal,5.28,5.25,,INFO
+glass,0.6,black,detail,.md-tools button,secondary,normal,5.3,2.29,,INFO
+glass,0.6,black,settings,.settings-head .sub,secondary,normal,5.3,5.15,,INFO
+glass,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,5.34,2.36,,INFO
+glass,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,5.34,2.23,,INFO
+glass,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,5.35,4.0,,INFO
+glass,0.6,black,main,.statusbar .k,secondary,normal,5.39,5.39,,INFO
+glass,0.6,black,main,.statusbar .k,secondary,normal,5.39,5.35,,INFO
+glass,0.6,black,main,.nav-item .nav-count,secondary,normal,5.39,5.35,,INFO
+glass,0.6,black,detail,.d-desc-input,secondary,normal,5.39,5.39,,INFO
+glass,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,5.39,5.03,,INFO
+glass,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,5.39,1.81,,INFO
+glass,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,5.4,1.77,,INFO
+glass,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,5.43,2.62,,INFO
+glass,0.6,black,main,.statusbar .k,secondary,normal,5.44,5.39,,INFO
+glass,0.6,black,tags,.strip-del,icon,hover,5.56,5.55,,INFO
+glass,0.6,black,detail,.dt-add,primary,normal,6.14,2.36,,INFO
+glass,0.6,black,detail,.md-body code,secondary,normal,6.26,6.1,,INFO
+glass,0.6,black,detail,.detail-head .icon,icon,normal,6.87,6.24,,INFO
+glass,0.6,black,detail,.md-tools button,secondary,normal,7.4,4.13,,INFO
+glass,0.6,black,main,.nav-ico,icon,normal,7.77,7.67,,INFO
+glass,0.6,black,detail,.detail-copy,primary,normal,7.86,7.85,,INFO
+glass,0.6,black,detail,.cb-lang-select,primary,normal,8.23,8.23,,INFO
+glass,0.6,black,detail,.detail-save,primary,normal,8.3,8.3,,INFO
+glass,0.6,black,io,.io-btn,primary,normal,8.3,4.87,,INFO
+glass,0.6,black,io,.io-btn.solid,primary,normal,8.3,4.87,,INFO
+glass,0.6,black,detail,.detail-copy,primary,hover,8.3,8.3,,INFO
+glass,0.6,black,io,.io-btn,primary,hover,8.3,4.39,,INFO
+glass,0.6,black,tags,.strip,chip,normal,8.72,8.01,,INFO
+glass,0.6,black,detail,.md-p .md-edit,primary,normal,8.83,8.36,,INFO
+glass,0.6,black,tags,.strip,chip,normal,9.14,8.43,,INFO
+glass,0.6,black,tags,.strip,chip,normal,9.21,8.49,,INFO
+glass,0.6,black,main,.item .title,primary,normal,9.24,8.79,,INFO
+glass,0.6,black,tags,.strip,chip,normal,9.48,8.84,,INFO
+glass,0.6,black,detail,.md-body,primary,normal,9.49,8.51,,INFO
+glass,0.6,black,main,.item .title,primary,normal,9.53,9.14,,INFO
+glass,0.6,black,main,.item .title,primary,normal,9.7,9.53,,INFO
+glass,0.6,black,tags,.strip,chip,normal,9.88,9.24,,INFO
+glass,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,9.94,4.89,,INFO
+glass,0.6,black,detail,.dt-picker .dt-opt.on,chip,normal,9.94,4.89,,INFO
+glass,0.6,black,main,.mini-tag,chip,normal,10.23,10.23,,INFO
+glass,0.6,black,main,.item .title,primary,normal,10.58,9.77,,INFO
+glass,0.6,black,main,.item .title,primary,normal,10.59,9.71,,INFO
+glass,0.6,black,tags,.strip,chip,normal,10.71,10.07,,INFO
+glass,0.6,black,tags,.strip,chip,normal,10.73,10.11,,INFO
+glass,0.6,black,main,.mini-tag,chip,normal,10.81,10.81,,INFO
+glass,0.6,black,detail,.dt-chip,chip,normal,10.87,10.16,,INFO
+glass,0.6,black,main,.search-input,primary,normal,11.09,9.71,,INFO
+glass,0.6,black,main,.mini-tag,chip,normal,11.3,11.3,,INFO
+glass,0.6,black,tags,.strip,chip,normal,11.34,10.14,,INFO
+glass,0.6,black,settings,.settings-nav,secondary,normal,11.39,11.19,,INFO
+glass,0.6,black,settings,.settings-label b,primary,normal,11.73,11.56,,INFO
+glass,0.6,black,settings,.settings-label b,primary,normal,11.76,11.73,,INFO
+glass,0.6,black,tags,.strip,chip,normal,11.8,11.25,,INFO
+glass,0.6,black,tags,.tag-view-head h2,primary,normal,11.95,11.27,,INFO
+glass,0.6,black,settings,.settings-label b,primary,normal,11.97,11.85,,INFO
+glass,0.6,black,main,.mini-tag,chip,normal,12.02,12.02,,INFO
+glass,0.6,black,main,.mini-tag,chip,normal,12.02,12.02,,INFO
+glass,0.6,black,main,.mini-tag,chip,normal,12.02,12.02,,INFO
+glass,0.6,black,main,.mini-tag,chip,normal,12.02,12.02,,INFO
+glass,0.6,black,io,.io-card h2,primary,normal,12.15,11.95,,INFO
+glass,0.6,black,main,.nav-item,secondary,normal,12.22,12.02,,INFO
+glass,0.6,black,main,.nav-item.active,primary,normal,12.22,12.02,,INFO
+glass,0.6,black,settings,.settings-label b,primary,normal,12.27,12.07,,INFO
+glass,0.6,black,io,.io-btn,primary,normal,12.27,9.2,,INFO
+glass,0.6,black,settings,.settings-head h2,primary,normal,12.32,12.06,,INFO
+glass,0.6,black,main,.tb-btn,secondary,hover,12.39,5.22,,INFO
+glass,0.6,black,io,.field input,primary,normal,12.44,12.39,,INFO
+glass,0.6,black,main,.quick-add,primary,normal,12.49,12.32,,INFO
+glass,0.6,black,main,.tb-btn,secondary,normal,12.51,9.18,,INFO
+glass,0.6,black,main,.tb-btn.primary,primary,normal,12.51,9.18,,INFO
+glass,0.6,black,main,.topbar .brand,primary,normal,12.54,12.54,,INFO
+glass,0.6,black,detail,.d-title-input,primary,normal,12.54,12.54,,INFO
+glass,0.6,black,settings,.seg button,secondary,normal,12.54,12.32,,INFO
+glass,0.6,black,settings,.seg button.on,primary,normal,12.54,12.32,,INFO
+glass,0.6,black,settings,.settings-tab,secondary,normal,12.64,12.12,,INFO
+glass,0.6,black,settings,.settings-tab.active,primary,normal,12.64,12.12,,INFO
+glass,0.6,black,tags,.tag-view-head .add-tag,secondary,hover,12.64,6.61,,INFO
+glass,0.6,black,detail,.md-tools button,secondary,hover,12.64,12.54,,INFO
+glass,0.6,black,detail,.close-x,secondary,hover,12.64,12.64,,INFO
+glass,0.6,white,main,.item .lang,hint,normal,2.13,2.1,,INFO
+glass,0.6,white,main,.statusbar,hint,normal,2.32,2.13,,INFO
+glass,0.6,white,main,#encBadge,hint,normal,2.36,2.32,,INFO
+glass,0.6,white,main,.item .lang,hint,normal,2.52,2.51,,INFO
+glass,0.6,white,main,.item .lang,hint,normal,2.58,2.56,,INFO
+glass,0.6,white,main,.results-head span,hint,normal,2.6,2.53,,INFO
+glass,0.6,white,main,.results-head span,hint,normal,2.6,2.53,,INFO
+glass,0.6,white,main,.item .lang,hint,normal,2.62,2.55,,INFO
+glass,0.6,white,settings,.settings-group-title,hint,normal,2.72,2.7,,INFO
+glass,0.6,white,settings,.settings-group-title,hint,normal,2.77,2.72,,INFO
+glass,0.6,white,detail,.dt-picker .dt-group-title,hint,normal,2.78,2.77,,INFO
+glass,0.6,white,detail,.dt-picker .dt-group-title,hint,normal,2.8,2.78,,INFO
+glass,0.6,white,detail,.dt-picker .dt-group-title,hint,normal,2.81,2.81,,INFO
+glass,0.6,white,detail,.dt-label,hint,normal,2.85,2.83,,INFO
+glass,0.6,white,detail,.code-block-bar,hint,normal,2.87,2.85,,INFO
+glass,0.6,white,main,.results-head span,hint,normal,2.88,2.88,,INFO
+glass,0.6,white,main,.sidebar-title,hint,normal,2.88,2.88,,INFO
+glass,0.6,white,main,.item .desc,secondary,normal,3.88,3.77,,INFO
+glass,0.6,white,main,.nav-ico,icon,normal,4.14,3.06,,INFO
+glass,0.6,white,main,.item .desc,secondary,normal,4.16,3.95,,INFO
+glass,0.6,white,main,.item .desc,secondary,normal,4.25,4.22,,INFO
+glass,0.6,white,settings,.seg button,secondary,normal,4.54,4.46,,INFO
+glass,0.6,white,settings,.seg button,secondary,normal,4.58,4.49,,INFO
+glass,0.6,white,io,.secure-note,secondary,normal,4.61,4.58,,INFO
+glass,0.6,white,main,.settings-btn,secondary,normal,4.64,3.44,,INFO
+glass,0.6,white,settings,.seg button,secondary,normal,4.64,4.51,,INFO
+glass,0.6,white,main,.item .desc,secondary,normal,4.66,4.13,,INFO
+glass,0.6,white,detail,.md-quote .md-edit,secondary,normal,4.67,4.62,,INFO
+glass,0.6,white,settings,.settings-tab,secondary,normal,4.99,4.85,,INFO
+glass,0.6,white,tags,.tag-view-head .add-tag,secondary,normal,5.01,2.84,,INFO
+glass,0.6,white,settings,.settings-label span,secondary,normal,5.02,4.97,,INFO
+glass,0.6,white,main,.tb-btn,secondary,normal,5.06,3.57,,INFO
+glass,0.6,white,settings,.range-val,secondary,normal,5.06,5.05,,INFO
+glass,0.6,white,settings,.settings-label span,secondary,normal,5.07,4.97,,INFO
+glass,0.6,white,tags,.tag-view-head p,secondary,normal,5.11,4.77,,INFO
+glass,0.6,white,io,.field label,secondary,normal,5.15,5.06,,INFO
+glass,0.6,white,settings,.settings-label span,secondary,normal,5.16,5.1,,INFO
+glass,0.6,white,io,.io-card .sub,secondary,normal,5.16,5.06,,INFO
+glass,0.6,white,settings,.settings-label span,secondary,normal,5.19,5.14,,INFO
+glass,0.6,white,main,.kbd,secondary,normal,5.2,5.17,,INFO
+glass,0.6,white,main,.nav-item,secondary,normal,5.21,5.07,,INFO
+glass,0.6,white,detail,.md-tools button,secondary,normal,5.24,5.24,,INFO
+glass,0.6,white,main,.statusbar .k,secondary,normal,5.25,5.2,,INFO
+glass,0.6,white,detail,.md-tools button,secondary,normal,5.25,5.24,,INFO
+glass,0.6,white,detail,.md-tools button,secondary,normal,5.26,5.25,,INFO
+glass,0.6,white,detail,.md-tools button,secondary,normal,5.28,5.25,,INFO
+glass,0.6,white,detail,.md-tools button,secondary,normal,5.3,5.26,,INFO
+glass,0.6,white,settings,.settings-head .sub,secondary,normal,5.3,5.14,,INFO
+glass,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,5.34,5.34,,INFO
+glass,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,5.35,5.35,,INFO
+glass,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,5.35,5.35,,INFO
+glass,0.6,white,main,.statusbar .k,secondary,normal,5.39,5.39,,INFO
+glass,0.6,white,main,.statusbar .k,secondary,normal,5.39,5.35,,INFO
+glass,0.6,white,main,.nav-item .nav-count,secondary,normal,5.39,5.35,,INFO
+glass,0.6,white,detail,.d-desc-input,secondary,normal,5.39,5.39,,INFO
+glass,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,5.39,5.39,,INFO
+glass,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,5.39,5.35,,INFO
+glass,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,5.39,5.39,,INFO
+glass,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,5.39,5.34,,INFO
+glass,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,5.4,5.4,,INFO
+glass,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,5.43,5.4,,INFO
+glass,0.6,white,main,.statusbar .k,secondary,normal,5.44,5.39,,INFO
+glass,0.6,white,tags,.strip-del,icon,hover,5.55,5.51,,INFO
+glass,0.6,white,detail,.md-body code,secondary,normal,6.26,6.1,,INFO
+glass,0.6,white,detail,.detail-head .icon,icon,normal,6.87,6.24,,INFO
+glass,0.6,white,main,.nav-ico,icon,normal,7.77,7.67,,INFO
+glass,0.6,white,detail,.detail-copy,primary,normal,7.86,7.85,,INFO
+glass,0.6,white,detail,.dt-add,primary,normal,8.09,8.01,,INFO
+glass,0.6,white,detail,.md-tools button,secondary,normal,8.1,8.08,,INFO
+glass,0.6,white,detail,.cb-lang-select,primary,normal,8.23,8.23,,INFO
+glass,0.6,white,detail,.detail-save,primary,normal,8.3,8.3,,INFO
+glass,0.6,white,io,.io-btn,primary,normal,8.3,5.24,,INFO
+glass,0.6,white,io,.io-btn.solid,primary,normal,8.3,5.24,,INFO
+glass,0.6,white,detail,.detail-copy,primary,hover,8.3,8.3,,INFO
+glass,0.6,white,io,.io-btn,primary,hover,8.3,3.01,,INFO
+glass,0.6,white,tags,.strip,chip,normal,8.72,8.01,,INFO
+glass,0.6,white,detail,.md-p .md-edit,primary,normal,8.83,8.36,,INFO
+glass,0.6,white,tags,.strip,chip,normal,9.14,8.43,,INFO
+glass,0.6,white,tags,.strip,chip,normal,9.21,8.49,,INFO
+glass,0.6,white,main,.item .title,primary,normal,9.24,8.79,,INFO
+glass,0.6,white,tags,.strip,chip,normal,9.48,8.84,,INFO
+glass,0.6,white,detail,.md-body,primary,normal,9.49,8.51,,INFO
+glass,0.6,white,main,.item .title,primary,normal,9.53,9.14,,INFO
+glass,0.6,white,main,.item .title,primary,normal,9.7,9.53,,INFO
+glass,0.6,white,tags,.strip,chip,normal,9.88,9.24,,INFO
+glass,0.6,white,main,.mini-tag,chip,normal,10.23,10.23,,INFO
+glass,0.6,white,main,.item .title,primary,normal,10.58,9.77,,INFO
+glass,0.6,white,main,.item .title,primary,normal,10.59,9.71,,INFO
+glass,0.6,white,tags,.strip,chip,normal,10.59,9.97,,INFO
+glass,0.6,white,tags,.strip,chip,normal,10.62,10.14,,INFO
+glass,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,10.72,10.04,,INFO
+glass,0.6,white,detail,.dt-picker .dt-opt.on,chip,normal,10.72,10.04,,INFO
+glass,0.6,white,tags,.strip,chip,normal,10.73,10.13,,INFO
+glass,0.6,white,main,.mini-tag,chip,normal,10.81,10.81,,INFO
+glass,0.6,white,detail,.dt-chip,chip,normal,10.87,10.16,,INFO
+glass,0.6,white,main,.search-input,primary,normal,11.09,9.71,,INFO
+glass,0.6,white,main,.mini-tag,chip,normal,11.3,11.3,,INFO
+glass,0.6,white,settings,.settings-nav,secondary,normal,11.39,11.23,,INFO
+glass,0.6,white,settings,.settings-label b,primary,normal,11.73,11.56,,INFO
+glass,0.6,white,settings,.settings-label b,primary,normal,11.76,11.73,,INFO
+glass,0.6,white,tags,.strip,chip,normal,11.8,11.25,,INFO
+glass,0.6,white,tags,.tag-view-head h2,primary,normal,11.95,11.27,,INFO
+glass,0.6,white,settings,.settings-label b,primary,normal,11.97,11.86,,INFO
+glass,0.6,white,main,.mini-tag,chip,normal,12.02,12.02,,INFO
+glass,0.6,white,main,.mini-tag,chip,normal,12.02,12.02,,INFO
+glass,0.6,white,main,.mini-tag,chip,normal,12.02,12.02,,INFO
+glass,0.6,white,main,.mini-tag,chip,normal,12.02,12.02,,INFO
+glass,0.6,white,io,.io-card h2,primary,normal,12.15,11.95,,INFO
+glass,0.6,white,settings,.settings-label b,primary,normal,12.19,12.07,,INFO
+glass,0.6,white,main,.nav-item,secondary,normal,12.22,12.02,,INFO
+glass,0.6,white,main,.nav-item.active,primary,normal,12.22,12.02,,INFO
+glass,0.6,white,io,.io-btn,primary,normal,12.27,9.62,,INFO
+glass,0.6,white,settings,.settings-head h2,primary,normal,12.32,12.06,,INFO
+glass,0.6,white,main,.tb-btn,secondary,hover,12.39,5.14,,INFO
+glass,0.6,white,settings,.seg button,secondary,normal,12.43,12.09,,INFO
+glass,0.6,white,settings,.seg button.on,primary,normal,12.43,12.09,,INFO
+glass,0.6,white,main,.quick-add,primary,normal,12.44,11.99,,INFO
+glass,0.6,white,io,.field input,primary,normal,12.44,12.39,,INFO
+glass,0.6,white,main,.tb-btn,secondary,normal,12.51,6.61,,INFO
+glass,0.6,white,main,.tb-btn.primary,primary,normal,12.51,6.61,,INFO
+glass,0.6,white,main,.topbar .brand,primary,normal,12.54,12.54,,INFO
+glass,0.6,white,detail,.d-title-input,primary,normal,12.54,12.54,,INFO
+glass,0.6,white,settings,.settings-tab,secondary,normal,12.64,11.91,,INFO
+glass,0.6,white,settings,.settings-tab.active,primary,normal,12.64,11.91,,INFO
+glass,0.6,white,tags,.tag-view-head .add-tag,secondary,hover,12.64,6.64,,INFO
+glass,0.6,white,detail,.md-tools button,secondary,hover,12.64,5.08,,INFO
+glass,0.6,white,detail,.close-x,secondary,hover,12.64,12.64,,INFO
+glass,0.8,black,main,.item .lang,hint,normal,2.19,2.18,,INFO
+glass,0.8,black,main,.statusbar,hint,normal,2.39,2.25,,INFO
+glass,0.8,black,main,#encBadge,hint,normal,2.46,2.41,,INFO
+glass,0.8,black,main,.item .lang,hint,normal,2.52,2.51,,INFO
+glass,0.8,black,main,.item .lang,hint,normal,2.6,2.55,,INFO
+glass,0.8,black,main,.item .lang,hint,normal,2.63,2.58,,INFO
+glass,0.8,black,main,.results-head span,hint,normal,2.69,2.61,,INFO
+glass,0.8,black,main,.results-head span,hint,normal,2.69,2.61,,INFO
+glass,0.8,black,settings,.settings-group-title,hint,normal,2.75,2.73,,INFO
+glass,0.8,black,detail,.dt-picker .dt-group-title,hint,normal,2.8,2.78,,INFO
+glass,0.8,black,detail,.dt-picker .dt-group-title,hint,normal,2.81,2.8,,INFO
+glass,0.8,black,settings,.settings-group-title,hint,normal,2.81,2.78,,INFO
+glass,0.8,black,detail,.dt-label,hint,normal,2.83,2.81,,INFO
+glass,0.8,black,detail,.dt-picker .dt-group-title,hint,normal,2.83,2.83,,INFO
+glass,0.8,black,detail,.code-block-bar,hint,normal,2.87,2.86,,INFO
+glass,0.8,black,main,.results-head span,hint,normal,2.88,2.88,,INFO
+glass,0.8,black,main,.sidebar-title,hint,normal,2.88,2.88,,INFO
+glass,0.8,black,main,.settings-btn,secondary,normal,3.95,2.09,,INFO
+glass,0.8,black,main,.item .desc,secondary,normal,3.99,3.87,,INFO
+glass,0.8,black,main,.nav-ico,icon,normal,4.18,3.07,,INFO
+glass,0.8,black,main,.item .desc,secondary,normal,4.22,4.07,,INFO
+glass,0.8,black,main,.item .desc,secondary,normal,4.34,4.3,,INFO
+glass,0.8,black,io,.secure-note,secondary,normal,4.63,4.6,,INFO
+glass,0.8,black,settings,.seg button,secondary,normal,4.68,4.68,,INFO
+glass,0.8,black,settings,.seg button,secondary,normal,4.68,4.68,,INFO
+glass,0.8,black,settings,.seg button,secondary,normal,4.68,4.68,,INFO
+glass,0.8,black,main,.item .desc,secondary,normal,4.7,4.26,,INFO
+glass,0.8,black,detail,.md-quote .md-edit,secondary,normal,4.77,4.68,,INFO
+glass,0.8,black,settings,.settings-tab,secondary,normal,5.02,4.98,,INFO
+glass,0.8,black,tags,.tag-view-head .add-tag,secondary,normal,5.06,5.01,,INFO
+glass,0.8,black,main,.tb-btn,secondary,normal,5.11,2.51,,INFO
+glass,0.8,black,tags,.tag-view-head p,secondary,normal,5.11,4.86,,INFO
+glass,0.8,black,settings,.settings-label span,secondary,normal,5.11,5.06,,INFO
+glass,0.8,black,settings,.settings-label span,secondary,normal,5.12,5.1,,INFO
+glass,0.8,black,settings,.range-val,secondary,normal,5.12,5.12,,INFO
+glass,0.8,black,settings,.settings-label span,secondary,normal,5.2,5.16,,INFO
+glass,0.8,black,main,.nav-item,secondary,normal,5.22,5.07,,INFO
+glass,0.8,black,main,.statusbar .k,secondary,normal,5.24,5.2,,INFO
+glass,0.8,black,main,.kbd,secondary,normal,5.25,5.16,,INFO
+glass,0.8,black,settings,.settings-label span,secondary,normal,5.25,5.24,,INFO
+glass,0.8,black,io,.io-card .sub,secondary,normal,5.25,5.19,,INFO
+glass,0.8,black,io,.field label,secondary,normal,5.25,5.16,,INFO
+glass,0.8,black,detail,.md-tools button,secondary,normal,5.26,5.26,,INFO
+glass,0.8,black,detail,.md-tools button,secondary,normal,5.29,5.26,,INFO
+glass,0.8,black,detail,.md-tools button,secondary,normal,5.29,5.29,,INFO
+glass,0.8,black,detail,.md-tools button,secondary,normal,5.3,5.29,,INFO
+glass,0.8,black,detail,.md-tools button,secondary,normal,5.3,5.29,,INFO
+glass,0.8,black,settings,.settings-head .sub,secondary,normal,5.33,5.25,,INFO
+glass,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,5.34,5.34,,INFO
+glass,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,5.34,5.34,,INFO
+glass,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,5.35,5.35,,INFO
+glass,0.8,black,main,.statusbar .k,secondary,normal,5.39,5.3,,INFO
+glass,0.8,black,main,.nav-item .nav-count,secondary,normal,5.39,5.35,,INFO
+glass,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,5.39,5.39,,INFO
+glass,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,5.39,5.39,,INFO
+glass,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,5.39,5.39,,INFO
+glass,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,5.39,5.39,,INFO
+glass,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,5.39,5.35,,INFO
+glass,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,5.4,5.39,,INFO
+glass,0.8,black,main,.statusbar .k,secondary,normal,5.44,5.39,,INFO
+glass,0.8,black,main,.statusbar .k,secondary,normal,5.44,5.39,,INFO
+glass,0.8,black,detail,.d-desc-input,secondary,normal,5.44,5.44,,INFO
+glass,0.8,black,detail,.md-body code,secondary,normal,6.28,6.15,,INFO
+glass,0.8,black,detail,.detail-head .icon,icon,normal,6.87,6.24,,INFO
+glass,0.8,black,main,.nav-ico,icon,normal,7.77,7.67,,INFO
+glass,0.8,black,detail,.detail-copy,primary,normal,7.93,7.93,,INFO
+glass,0.8,black,detail,.dt-add,primary,normal,8.09,7.95,,INFO
+glass,0.8,black,detail,.md-tools button,secondary,normal,8.15,8.08,,INFO
+glass,0.8,black,detail,.cb-lang-select,primary,normal,8.23,8.23,,INFO
+glass,0.8,black,detail,.detail-save,primary,normal,8.3,8.3,,INFO
+glass,0.8,black,io,.io-btn,primary,normal,8.3,5.4,,INFO
+glass,0.8,black,io,.io-btn.solid,primary,normal,8.3,5.4,,INFO
+glass,0.8,black,tags,.strip,chip,normal,8.83,8.07,,INFO
+glass,0.8,black,detail,.md-p .md-edit,primary,normal,8.91,8.44,,INFO
+glass,0.8,black,tags,.strip,chip,normal,9.14,8.43,,INFO
+glass,0.8,black,tags,.strip,chip,normal,9.28,8.49,,INFO
+glass,0.8,black,main,.item .title,primary,normal,9.41,9.03,,INFO
+glass,0.8,black,tags,.strip,chip,normal,9.46,8.78,,INFO
+glass,0.8,black,detail,.md-body,primary,normal,9.56,8.69,,INFO
+glass,0.8,black,main,.item .title,primary,normal,9.8,9.41,,INFO
+glass,0.8,black,main,.item .title,primary,normal,9.96,9.78,,INFO
+glass,0.8,black,tags,.strip,chip,normal,10.05,9.24,,INFO
+glass,0.8,black,main,.mini-tag,chip,normal,10.23,10.23,,INFO
+glass,0.8,black,main,.item .title,primary,normal,10.69,9.99,,INFO
+glass,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,10.72,10.04,,INFO
+glass,0.8,black,detail,.dt-picker .dt-opt.on,chip,normal,10.72,10.04,,INFO
+glass,0.8,black,tags,.strip,chip,normal,10.73,10.14,,INFO
+glass,0.8,black,main,.item .title,primary,normal,10.76,9.97,,INFO
+glass,0.8,black,main,.mini-tag,chip,normal,10.81,10.81,,INFO
+glass,0.8,black,detail,.dt-chip,chip,normal,10.87,10.16,,INFO
+glass,0.8,black,main,.search-input,primary,normal,11.2,9.89,,INFO
+glass,0.8,black,tags,.strip,chip,normal,11.26,10.13,,INFO
+glass,0.8,black,main,.mini-tag,chip,normal,11.3,11.3,,INFO
+glass,0.8,black,settings,.settings-nav,secondary,normal,11.47,11.18,,INFO
+glass,0.8,black,tags,.strip,chip,normal,11.68,10.07,,INFO
+glass,0.8,black,settings,.settings-label b,primary,normal,11.87,11.84,,INFO
+glass,0.8,black,settings,.settings-label b,primary,normal,11.97,11.86,,INFO
+glass,0.8,black,tags,.tag-view-head h2,primary,normal,11.98,11.37,,INFO
+glass,0.8,black,main,.mini-tag,chip,normal,12.02,12.02,,INFO
+glass,0.8,black,main,.mini-tag,chip,normal,12.02,12.02,,INFO
+glass,0.8,black,main,.mini-tag,chip,normal,12.02,12.02,,INFO
+glass,0.8,black,main,.mini-tag,chip,normal,12.02,12.02,,INFO
+glass,0.8,black,settings,.settings-label b,primary,normal,12.11,12.0,,INFO
+glass,0.8,black,main,.nav-item,secondary,normal,12.19,12.02,,INFO
+glass,0.8,black,main,.nav-item.active,primary,normal,12.19,12.02,,INFO
+glass,0.8,black,io,.io-btn,primary,normal,12.23,9.75,,INFO
+glass,0.8,black,settings,.settings-label b,primary,normal,12.29,12.19,,INFO
+glass,0.8,black,io,.io-card h2,primary,normal,12.29,12.17,,INFO
+glass,0.8,black,main,.tb-btn,secondary,normal,12.44,3.0,,INFO
+glass,0.8,black,main,.tb-btn.primary,primary,normal,12.44,3.0,,INFO
+glass,0.8,black,settings,.settings-head h2,primary,normal,12.44,12.11,,INFO
+glass,0.8,black,main,.quick-add,primary,normal,12.51,7.38,,INFO
+glass,0.8,black,io,.field input,primary,normal,12.52,12.52,,INFO
+glass,0.8,black,main,.topbar .brand,primary,normal,12.54,12.54,,INFO
+glass,0.8,black,detail,.d-title-input,primary,normal,12.64,12.64,,INFO
+glass,0.8,black,settings,.settings-tab,secondary,normal,12.64,12.64,,INFO
+glass,0.8,black,settings,.settings-tab.active,primary,normal,12.64,12.64,,INFO
+glass,0.8,black,settings,.seg button,secondary,normal,12.64,12.64,,INFO
+glass,0.8,black,settings,.seg button.on,primary,normal,12.64,12.64,,INFO
+glass,0.8,black,tags,.strip,chip,normal,12.92,11.25,,INFO
+glass,0.8,white,main,.item .lang,hint,normal,2.19,2.18,,INFO
+glass,0.8,white,main,.statusbar,hint,normal,2.39,2.25,,INFO
+glass,0.8,white,main,#encBadge,hint,normal,2.46,2.41,,INFO
+glass,0.8,white,main,.item .lang,hint,normal,2.52,2.51,,INFO
+glass,0.8,white,main,.item .lang,hint,normal,2.6,2.55,,INFO
+glass,0.8,white,main,.item .lang,hint,normal,2.63,2.58,,INFO
+glass,0.8,white,main,.results-head span,hint,normal,2.69,2.61,,INFO
+glass,0.8,white,main,.results-head span,hint,normal,2.69,2.61,,INFO
+glass,0.8,white,settings,.settings-group-title,hint,normal,2.75,2.73,,INFO
+glass,0.8,white,detail,.dt-picker .dt-group-title,hint,normal,2.8,2.78,,INFO
+glass,0.8,white,detail,.dt-picker .dt-group-title,hint,normal,2.81,2.8,,INFO
+glass,0.8,white,settings,.settings-group-title,hint,normal,2.81,2.77,,INFO
+glass,0.8,white,detail,.dt-label,hint,normal,2.83,2.81,,INFO
+glass,0.8,white,detail,.dt-picker .dt-group-title,hint,normal,2.83,2.83,,INFO
+glass,0.8,white,detail,.code-block-bar,hint,normal,2.87,2.86,,INFO
+glass,0.8,white,main,.results-head span,hint,normal,2.88,2.88,,INFO
+glass,0.8,white,main,.sidebar-title,hint,normal,2.88,2.88,,INFO
+glass,0.8,white,main,.settings-btn,secondary,normal,3.65,1.63,,INFO
+glass,0.8,white,main,.item .desc,secondary,normal,3.99,3.87,,INFO
+glass,0.8,white,main,.nav-ico,icon,normal,4.18,3.07,,INFO
+glass,0.8,white,main,.item .desc,secondary,normal,4.22,4.07,,INFO
+glass,0.8,white,main,.item .desc,secondary,normal,4.34,4.3,,INFO
+glass,0.8,white,io,.secure-note,secondary,normal,4.63,4.6,,INFO
+glass,0.8,white,settings,.seg button,secondary,normal,4.67,4.67,,INFO
+glass,0.8,white,settings,.seg button,secondary,normal,4.67,4.67,,INFO
+glass,0.8,white,settings,.seg button,secondary,normal,4.68,4.68,,INFO
+glass,0.8,white,main,.item .desc,secondary,normal,4.7,4.26,,INFO
+glass,0.8,white,detail,.md-quote .md-edit,secondary,normal,4.77,4.68,,INFO
+glass,0.8,white,settings,.settings-tab,secondary,normal,5.03,4.98,,INFO
+glass,0.8,white,tags,.tag-view-head .add-tag,secondary,normal,5.05,4.58,,INFO
+glass,0.8,white,main,.tb-btn,secondary,normal,5.11,2.11,,INFO
+glass,0.8,white,tags,.tag-view-head p,secondary,normal,5.11,4.86,,INFO
+glass,0.8,white,settings,.settings-label span,secondary,normal,5.11,5.06,,INFO
+glass,0.8,white,settings,.range-val,secondary,normal,5.12,5.11,,INFO
+glass,0.8,white,settings,.settings-label span,secondary,normal,5.13,5.1,,INFO
+glass,0.8,white,settings,.settings-label span,secondary,normal,5.2,5.16,,INFO
+glass,0.8,white,main,.nav-item,secondary,normal,5.22,5.07,,INFO
+glass,0.8,white,main,.statusbar .k,secondary,normal,5.24,5.2,,INFO
+glass,0.8,white,main,.kbd,secondary,normal,5.25,5.16,,INFO
+glass,0.8,white,settings,.settings-label span,secondary,normal,5.25,5.24,,INFO
+glass,0.8,white,io,.io-card .sub,secondary,normal,5.25,5.19,,INFO
+glass,0.8,white,io,.field label,secondary,normal,5.25,5.16,,INFO
+glass,0.8,white,detail,.md-tools button,secondary,normal,5.26,5.16,,INFO
+glass,0.8,white,detail,.md-tools button,secondary,normal,5.26,5.2,,INFO
+glass,0.8,white,detail,.md-tools button,secondary,normal,5.29,5.17,,INFO
+glass,0.8,white,detail,.md-tools button,secondary,normal,5.3,5.29,,INFO
+glass,0.8,white,detail,.md-tools button,secondary,normal,5.3,5.24,,INFO
+glass,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,5.34,5.34,,INFO
+glass,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,5.34,5.3,,INFO
+glass,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,5.34,5.3,,INFO
+glass,0.8,white,settings,.settings-head .sub,secondary,normal,5.34,5.25,,INFO
+glass,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,5.35,5.35,,INFO
+glass,0.8,white,main,.statusbar .k,secondary,normal,5.39,5.3,,INFO
+glass,0.8,white,main,.nav-item .nav-count,secondary,normal,5.39,5.35,,INFO
+glass,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,5.39,5.35,,INFO
+glass,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,5.39,5.34,,INFO
+glass,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,5.39,5.34,,INFO
+glass,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,5.39,5.35,,INFO
+glass,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,5.39,5.34,,INFO
+glass,0.8,white,main,.statusbar .k,secondary,normal,5.44,5.39,,INFO
+glass,0.8,white,main,.statusbar .k,secondary,normal,5.44,5.39,,INFO
+glass,0.8,white,detail,.d-desc-input,secondary,normal,5.44,5.44,,INFO
+glass,0.8,white,detail,.md-body code,secondary,normal,6.28,6.15,,INFO
+glass,0.8,white,detail,.detail-head .icon,icon,normal,6.87,6.24,,INFO
+glass,0.8,white,main,.nav-ico,icon,normal,7.77,7.67,,INFO
+glass,0.8,white,detail,.detail-copy,primary,normal,7.93,7.93,,INFO
+glass,0.8,white,detail,.dt-add,primary,normal,7.96,7.88,,INFO
+glass,0.8,white,detail,.md-tools button,secondary,normal,8.08,8.01,,INFO
+glass,0.8,white,detail,.cb-lang-select,primary,normal,8.23,8.23,,INFO
+glass,0.8,white,detail,.detail-save,primary,normal,8.3,8.3,,INFO
+glass,0.8,white,io,.io-btn,primary,normal,8.3,8.04,,INFO
+glass,0.8,white,io,.io-btn.solid,primary,normal,8.3,8.04,,INFO
+glass,0.8,white,tags,.strip,chip,normal,8.72,8.01,,INFO
+glass,0.8,white,detail,.md-p .md-edit,primary,normal,8.91,8.44,,INFO
+glass,0.8,white,tags,.strip,chip,normal,9.14,8.43,,INFO
+glass,0.8,white,tags,.strip,chip,normal,9.28,8.49,,INFO
+glass,0.8,white,main,.item .title,primary,normal,9.41,9.03,,INFO
+glass,0.8,white,tags,.strip,chip,normal,9.48,8.84,,INFO
+glass,0.8,white,detail,.md-body,primary,normal,9.56,8.69,,INFO
+glass,0.8,white,main,.item .title,primary,normal,9.8,9.41,,INFO
+glass,0.8,white,tags,.strip,chip,normal,9.95,9.24,,INFO
+glass,0.8,white,main,.item .title,primary,normal,9.96,9.78,,INFO
+glass,0.8,white,main,.mini-tag,chip,normal,10.23,10.23,,INFO
+glass,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,10.64,10.04,,INFO
+glass,0.8,white,detail,.dt-picker .dt-opt.on,chip,normal,10.64,10.04,,INFO
+glass,0.8,white,main,.item .title,primary,normal,10.69,9.99,,INFO
+glass,0.8,white,tags,.strip,chip,normal,10.73,10.14,,INFO
+glass,0.8,white,main,.item .title,primary,normal,10.76,9.97,,INFO
+glass,0.8,white,main,.mini-tag,chip,normal,10.81,10.81,,INFO
+glass,0.8,white,detail,.dt-chip,chip,normal,10.87,10.16,,INFO
+glass,0.8,white,main,.search-input,primary,normal,11.2,9.89,,INFO
+glass,0.8,white,tags,.strip,chip,normal,11.26,10.07,,INFO
+glass,0.8,white,tags,.strip,chip,normal,11.26,10.13,,INFO
+glass,0.8,white,main,.mini-tag,chip,normal,11.3,11.3,,INFO
+glass,0.8,white,settings,.settings-nav,secondary,normal,11.48,11.27,,INFO
+glass,0.8,white,tags,.strip,chip,normal,11.8,11.25,,INFO
+glass,0.8,white,settings,.settings-label b,primary,normal,11.87,11.84,,INFO
+glass,0.8,white,settings,.settings-label b,primary,normal,11.97,11.86,,INFO
+glass,0.8,white,tags,.tag-view-head h2,primary,normal,11.98,11.37,,INFO
+glass,0.8,white,main,.mini-tag,chip,normal,12.02,12.02,,INFO
+glass,0.8,white,main,.mini-tag,chip,normal,12.02,12.02,,INFO
+glass,0.8,white,main,.mini-tag,chip,normal,12.02,12.02,,INFO
+glass,0.8,white,main,.mini-tag,chip,normal,12.02,12.02,,INFO
+glass,0.8,white,settings,.settings-label b,primary,normal,12.11,12.0,,INFO
+glass,0.8,white,main,.nav-item,secondary,normal,12.19,12.02,,INFO
+glass,0.8,white,main,.nav-item.active,primary,normal,12.19,12.02,,INFO
+glass,0.8,white,io,.io-btn,primary,normal,12.21,11.93,,INFO
+glass,0.8,white,io,.io-card h2,primary,normal,12.29,12.17,,INFO
+glass,0.8,white,settings,.settings-label b,primary,normal,12.32,12.19,,INFO
+glass,0.8,white,main,.tb-btn,secondary,normal,12.44,1.97,,INFO
+glass,0.8,white,main,.tb-btn.primary,primary,normal,12.44,1.97,,INFO
+glass,0.8,white,settings,.settings-head h2,primary,normal,12.44,12.2,,INFO
+glass,0.8,white,main,.quick-add,primary,normal,12.51,4.57,,INFO
+glass,0.8,white,io,.field input,primary,normal,12.52,12.52,,INFO
+glass,0.8,white,main,.topbar .brand,primary,normal,12.54,12.54,,INFO
+glass,0.8,white,detail,.d-title-input,primary,normal,12.64,12.64,,INFO
+glass,0.8,white,settings,.settings-tab,secondary,normal,12.64,12.64,,INFO
+glass,0.8,white,settings,.settings-tab.active,primary,normal,12.64,12.64,,INFO
+glass,0.8,white,settings,.seg button,secondary,normal,12.64,12.64,,INFO
+glass,0.8,white,settings,.seg button.on,primary,normal,12.64,12.64,,INFO
+glass,1,black,main,.item .lang,hint,normal,2.24,2.22,2.2,PASS
+glass,1,black,main,.statusbar,hint,normal,2.46,2.33,2.2,PASS
+glass,1,black,main,.item .lang,hint,normal,2.52,2.49,2.2,PASS
+glass,1,black,main,#encBadge,hint,normal,2.53,2.49,2.2,PASS
+glass,1,black,main,.item .lang,hint,normal,2.6,2.57,2.2,PASS
+glass,1,black,main,.item .lang,hint,normal,2.65,2.58,2.2,PASS
+glass,1,black,main,.results-head span,hint,normal,2.7,2.64,2.2,PASS
+glass,1,black,main,.results-head span,hint,normal,2.7,2.64,2.2,PASS
+glass,1,black,detail,.dt-picker .dt-group-title,hint,normal,2.78,2.77,2.2,PASS
+glass,1,black,settings,.settings-group-title,hint,normal,2.78,2.76,2.2,PASS
+glass,1,black,detail,.dt-picker .dt-group-title,hint,normal,2.81,2.8,2.2,PASS
+glass,1,black,detail,.dt-label,hint,normal,2.83,2.81,2.2,PASS
+glass,1,black,detail,.dt-picker .dt-group-title,hint,normal,2.83,2.83,2.2,PASS
+glass,1,black,settings,.settings-group-title,hint,normal,2.83,2.81,2.2,PASS
+glass,1,black,main,.results-head span,hint,normal,2.88,2.88,2.2,PASS
+glass,1,black,main,.sidebar-title,hint,normal,2.88,2.88,2.2,PASS
+glass,1,black,detail,.code-block-bar,hint,normal,2.88,2.88,2.2,PASS
+glass,1,black,main,.item .desc,secondary,normal,4.08,4.02,3.9,PASS
+glass,1,black,main,.nav-ico,icon,normal,4.18,3.07,2.4,PASS
+glass,1,black,main,.item .desc,secondary,normal,4.3,4.25,3.9,PASS
+glass,1,black,main,.item .desc,secondary,normal,4.42,4.39,3.9,PASS
+glass,1,black,io,.secure-note,secondary,normal,4.71,4.67,3.9,PASS
+glass,1,black,settings,.seg button,secondary,normal,4.73,4.73,3.9,PASS
+glass,1,black,settings,.seg button,secondary,normal,4.73,4.73,3.9,PASS
+glass,1,black,settings,.seg button,secondary,normal,4.73,4.69,3.9,PASS
+glass,1,black,main,.item .desc,secondary,normal,4.78,4.34,3.9,PASS
+glass,1,black,detail,.md-quote .md-edit,secondary,normal,4.82,4.77,3.9,PASS
+glass,1,black,main,.settings-btn,secondary,normal,4.98,4.23,3.9,PASS
+glass,1,black,settings,.settings-tab,secondary,normal,5.03,5.03,3.9,PASS
+glass,1,black,tags,.tag-view-head .add-tag,secondary,normal,5.1,3.46,3.9,PASS
+glass,1,black,tags,.tag-view-head p,secondary,normal,5.11,4.9,3.9,PASS
+glass,1,black,main,.tb-btn,secondary,normal,5.15,4.11,3.9,PASS
+glass,1,black,settings,.settings-label span,secondary,normal,5.17,5.16,3.9,PASS
+glass,1,black,settings,.settings-label span,secondary,normal,5.2,5.17,3.9,PASS
+glass,1,black,settings,.range-val,secondary,normal,5.21,5.21,3.9,PASS
+glass,1,black,main,.nav-item,secondary,normal,5.22,5.07,3.9,PASS
+glass,1,black,main,.kbd,secondary,normal,5.26,5.2,3.9,PASS
+glass,1,black,settings,.settings-label span,secondary,normal,5.26,5.26,3.9,PASS
+glass,1,black,io,.field label,secondary,normal,5.26,5.26,3.9,PASS
+glass,1,black,main,.statusbar .k,secondary,normal,5.29,5.24,3.9,PASS
+glass,1,black,settings,.settings-label span,secondary,normal,5.3,5.26,3.9,PASS
+glass,1,black,io,.io-card .sub,secondary,normal,5.3,5.26,3.9,PASS
+glass,1,black,detail,.dt-picker .dt-opt,secondary,normal,5.34,5.34,3.9,PASS
+glass,1,black,detail,.dt-picker .dt-opt,secondary,normal,5.34,5.33,3.9,PASS
+glass,1,black,settings,.settings-head .sub,secondary,normal,5.34,5.31,3.9,PASS
+glass,1,black,detail,.md-tools button,secondary,normal,5.35,5.35,3.9,PASS
+glass,1,black,detail,.md-tools button,secondary,normal,5.35,5.35,3.9,PASS
+glass,1,black,detail,.md-tools button,secondary,normal,5.35,5.35,3.9,PASS
+glass,1,black,detail,.md-tools button,secondary,normal,5.35,5.35,3.9,PASS
+glass,1,black,detail,.md-tools button,secondary,normal,5.35,5.35,3.9,PASS
+glass,1,black,detail,.dt-picker .dt-opt,secondary,normal,5.35,5.35,3.9,PASS
+glass,1,black,detail,.dt-picker .dt-opt,secondary,normal,5.36,5.34,3.9,PASS
+glass,1,black,main,.statusbar .k,secondary,normal,5.39,5.35,3.9,PASS
+glass,1,black,main,.nav-item .nav-count,secondary,normal,5.39,5.35,3.9,PASS
+glass,1,black,detail,.dt-picker .dt-opt,secondary,normal,5.39,5.39,3.9,PASS
+glass,1,black,detail,.dt-picker .dt-opt,secondary,normal,5.39,5.39,3.9,PASS
+glass,1,black,detail,.dt-picker .dt-opt,secondary,normal,5.39,5.39,3.9,PASS
+glass,1,black,detail,.dt-picker .dt-opt,secondary,normal,5.39,5.39,3.9,PASS
+glass,1,black,detail,.dt-picker .dt-opt,secondary,normal,5.39,5.39,3.9,PASS
+glass,1,black,main,.statusbar .k,secondary,normal,5.44,5.39,3.9,PASS
+glass,1,black,main,.statusbar .k,secondary,normal,5.44,5.39,3.9,PASS
+glass,1,black,detail,.d-desc-input,secondary,normal,5.44,5.43,3.9,PASS
+glass,1,black,tags,.strip-del,icon,hover,5.6,5.56,2.4,PASS
+glass,1,black,detail,.md-body code,secondary,normal,6.32,6.2,3.9,PASS
+glass,1,black,detail,.detail-head .icon,icon,normal,6.87,6.24,2.4,PASS
+glass,1,black,main,.nav-ico,icon,normal,7.77,7.67,2.4,PASS
+glass,1,black,detail,.detail-copy,primary,normal,8.03,8.01,4.5,PASS
+glass,1,black,detail,.dt-add,primary,normal,8.09,8.01,4.5,PASS
+glass,1,black,detail,.md-tools button,secondary,normal,8.15,8.15,3.9,PASS
+glass,1,black,detail,.cb-lang-select,primary,normal,8.3,8.3,4.5,PASS
+glass,1,black,detail,.detail-save,primary,normal,8.3,8.3,4.5,PASS
+glass,1,black,io,.io-btn,primary,normal,8.3,8.17,4.5,PASS
+glass,1,black,io,.io-btn.solid,primary,normal,8.3,8.17,4.5,PASS
+glass,1,black,detail,.detail-copy,primary,hover,8.3,8.3,4.5,PASS
+glass,1,black,io,.io-btn,primary,hover,8.3,2.82,4.5,PASS
+glass,1,black,tags,.strip,chip,normal,8.65,8.01,4.5,PASS
+glass,1,black,detail,.md-p .md-edit,primary,normal,9.0,8.44,4.5,PASS
+glass,1,black,tags,.strip,chip,normal,9.21,8.44,4.5,PASS
+glass,1,black,tags,.strip,chip,normal,9.21,8.44,4.5,PASS
+glass,1,black,tags,.strip,chip,normal,9.46,8.78,4.5,PASS
+glass,1,black,main,.item .title,primary,normal,9.6,9.25,4.5,PASS
+glass,1,black,detail,.md-body,primary,normal,9.66,8.78,4.5,PASS
+glass,1,black,tags,.strip,chip,normal,9.86,9.24,4.5,PASS
+glass,1,black,main,.item .title,primary,normal,9.99,9.54,4.5,PASS
+glass,1,black,main,.item .title,primary,normal,10.09,9.92,4.5,PASS
+glass,1,black,main,.mini-tag,chip,normal,10.23,10.23,4.5,PASS
+glass,1,black,tags,.strip,chip,normal,10.56,9.97,4.5,PASS
+glass,1,black,tags,.strip,chip,normal,10.64,10.04,4.5,PASS
+glass,1,black,tags,.strip,chip,normal,10.72,10.04,4.5,PASS
+glass,1,black,detail,.dt-picker .dt-opt,secondary,normal,10.72,10.04,3.9,PASS
+glass,1,black,detail,.dt-picker .dt-opt.on,chip,normal,10.72,10.04,4.5,PASS
+glass,1,black,main,.mini-tag,chip,normal,10.81,10.81,4.5,PASS
+glass,1,black,main,.item .title,primary,normal,10.82,10.18,4.5,PASS
+glass,1,black,detail,.dt-chip,chip,normal,10.87,10.16,4.5,PASS
+glass,1,black,main,.item .title,primary,normal,10.9,10.08,4.5,PASS
+glass,1,black,main,.search-input,primary,normal,11.3,10.11,4.5,PASS
+glass,1,black,main,.mini-tag,chip,normal,11.3,11.3,4.5,PASS
+glass,1,black,settings,.settings-nav,secondary,normal,11.49,11.39,3.9,PASS
+glass,1,black,tags,.strip,chip,normal,11.68,11.25,4.5,PASS
+glass,1,black,tags,.tag-view-head h2,primary,normal,11.94,11.48,4.5,PASS
+glass,1,black,settings,.settings-label b,primary,normal,12.01,11.99,4.5,PASS
+glass,1,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+glass,1,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+glass,1,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+glass,1,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+glass,1,black,settings,.settings-label b,primary,normal,12.11,12.01,4.5,PASS
+glass,1,black,settings,.settings-label b,primary,normal,12.21,12.21,4.5,PASS
+glass,1,black,main,.nav-item,secondary,normal,12.29,12.02,3.9,PASS
+glass,1,black,main,.nav-item.active,primary,normal,12.29,12.02,4.5,PASS
+glass,1,black,settings,.settings-label b,primary,normal,12.33,12.31,4.5,PASS
+glass,1,black,io,.io-card h2,primary,normal,12.33,12.31,4.5,PASS
+glass,1,black,io,.io-btn,primary,normal,12.34,12.2,4.5,PASS
+glass,1,black,main,.tb-btn,secondary,hover,12.41,5.27,3.9,PASS
+glass,1,black,settings,.settings-head h2,primary,normal,12.44,12.33,4.5,PASS
+glass,1,black,main,.tb-btn,secondary,normal,12.52,8.42,3.9,PASS
+glass,1,black,main,.tb-btn.primary,primary,normal,12.52,8.42,4.5,PASS
+glass,1,black,main,.topbar .brand,primary,normal,12.54,12.54,4.5,PASS
+glass,1,black,main,.quick-add,primary,normal,12.54,12.33,4.5,PASS
+glass,1,black,io,.field input,primary,normal,12.54,12.51,4.5,PASS
+glass,1,black,detail,.d-title-input,primary,normal,12.64,12.64,4.5,PASS
+glass,1,black,settings,.settings-tab,secondary,normal,12.64,12.64,3.9,PASS
+glass,1,black,settings,.settings-tab.active,primary,normal,12.64,12.64,4.5,PASS
+glass,1,black,settings,.seg button,secondary,normal,12.64,12.64,3.9,PASS
+glass,1,black,settings,.seg button.on,primary,normal,12.64,12.64,4.5,PASS
+glass,1,black,tags,.tag-view-head .add-tag,secondary,hover,12.64,9.67,3.9,PASS
+glass,1,black,detail,.md-tools button,secondary,hover,12.64,4.86,3.9,PASS
+glass,1,black,detail,.close-x,secondary,hover,12.64,12.64,3.9,PASS
+glass,1,white,main,.item .lang,hint,normal,2.24,2.22,2.2,PASS
+glass,1,white,main,.statusbar,hint,normal,2.46,2.33,2.2,PASS
+glass,1,white,main,.item .lang,hint,normal,2.52,2.49,2.2,PASS
+glass,1,white,main,#encBadge,hint,normal,2.53,2.49,2.2,PASS
+glass,1,white,main,.item .lang,hint,normal,2.6,2.57,2.2,PASS
+glass,1,white,main,.item .lang,hint,normal,2.65,2.58,2.2,PASS
+glass,1,white,main,.results-head span,hint,normal,2.7,2.64,2.2,PASS
+glass,1,white,main,.results-head span,hint,normal,2.7,2.64,2.2,PASS
+glass,1,white,detail,.dt-picker .dt-group-title,hint,normal,2.78,2.77,2.2,PASS
+glass,1,white,settings,.settings-group-title,hint,normal,2.78,2.76,2.2,PASS
+glass,1,white,detail,.dt-picker .dt-group-title,hint,normal,2.81,2.8,2.2,PASS
+glass,1,white,detail,.dt-label,hint,normal,2.83,2.81,2.2,PASS
+glass,1,white,detail,.dt-picker .dt-group-title,hint,normal,2.83,2.83,2.2,PASS
+glass,1,white,settings,.settings-group-title,hint,normal,2.83,2.81,2.2,PASS
+glass,1,white,main,.results-head span,hint,normal,2.88,2.88,2.2,PASS
+glass,1,white,main,.sidebar-title,hint,normal,2.88,2.88,2.2,PASS
+glass,1,white,detail,.code-block-bar,hint,normal,2.88,2.88,2.2,PASS
+glass,1,white,main,.settings-btn,secondary,normal,3.94,2.05,3.9,PASS
+glass,1,white,main,.item .desc,secondary,normal,4.08,4.02,3.9,PASS
+glass,1,white,main,.nav-ico,icon,normal,4.18,3.07,2.4,PASS
+glass,1,white,main,.item .desc,secondary,normal,4.3,4.25,3.9,PASS
+glass,1,white,main,.item .desc,secondary,normal,4.42,4.39,3.9,PASS
+glass,1,white,io,.secure-note,secondary,normal,4.71,4.67,3.9,PASS
+glass,1,white,settings,.seg button,secondary,normal,4.73,4.73,3.9,PASS
+glass,1,white,settings,.seg button,secondary,normal,4.73,4.73,3.9,PASS
+glass,1,white,settings,.seg button,secondary,normal,4.73,4.69,3.9,PASS
+glass,1,white,main,.item .desc,secondary,normal,4.78,4.34,3.9,PASS
+glass,1,white,detail,.md-quote .md-edit,secondary,normal,4.82,4.77,3.9,PASS
+glass,1,white,settings,.settings-tab,secondary,normal,5.03,5.03,3.9,PASS
+glass,1,white,tags,.tag-view-head .add-tag,secondary,normal,5.1,3.42,3.9,PASS
+glass,1,white,tags,.tag-view-head p,secondary,normal,5.11,4.9,3.9,PASS
+glass,1,white,main,.tb-btn,secondary,normal,5.15,2.46,3.9,PASS
+glass,1,white,detail,.dt-picker .dt-opt,secondary,normal,5.16,4.51,3.9,PASS
+glass,1,white,settings,.settings-label span,secondary,normal,5.17,5.16,3.9,PASS
+glass,1,white,settings,.settings-label span,secondary,normal,5.2,5.17,3.9,PASS
+glass,1,white,settings,.range-val,secondary,normal,5.21,5.2,3.9,PASS
+glass,1,white,main,.nav-item,secondary,normal,5.22,5.07,3.9,PASS
+glass,1,white,detail,.md-tools button,secondary,normal,5.25,4.64,3.9,PASS
+glass,1,white,main,.kbd,secondary,normal,5.26,5.2,3.9,PASS
+glass,1,white,detail,.dt-picker .dt-opt,secondary,normal,5.26,4.81,3.9,PASS
+glass,1,white,settings,.settings-label span,secondary,normal,5.26,5.26,3.9,PASS
+glass,1,white,io,.field label,secondary,normal,5.26,5.26,3.9,PASS
+glass,1,white,main,.statusbar .k,secondary,normal,5.29,5.24,3.9,PASS
+glass,1,white,detail,.dt-picker .dt-opt,secondary,normal,5.3,4.67,3.9,PASS
+glass,1,white,settings,.settings-label span,secondary,normal,5.3,5.26,3.9,PASS
+glass,1,white,io,.io-card .sub,secondary,normal,5.3,5.26,3.9,PASS
+glass,1,white,detail,.dt-picker .dt-opt,secondary,normal,5.34,4.68,3.9,PASS
+glass,1,white,settings,.settings-head .sub,secondary,normal,5.34,5.31,3.9,PASS
+glass,1,white,detail,.md-tools button,secondary,normal,5.35,4.56,3.9,PASS
+glass,1,white,detail,.md-tools button,secondary,normal,5.35,5.35,3.9,PASS
+glass,1,white,detail,.md-tools button,secondary,normal,5.35,4.47,3.9,PASS
+glass,1,white,detail,.md-tools button,secondary,normal,5.35,4.6,3.9,PASS
+glass,1,white,detail,.dt-picker .dt-opt,secondary,normal,5.35,5.29,3.9,PASS
+glass,1,white,main,.statusbar .k,secondary,normal,5.39,5.35,3.9,PASS
+glass,1,white,main,.nav-item .nav-count,secondary,normal,5.39,5.35,3.9,PASS
+glass,1,white,detail,.dt-picker .dt-opt,secondary,normal,5.39,4.77,3.9,PASS
+glass,1,white,detail,.dt-picker .dt-opt,secondary,normal,5.39,4.56,3.9,PASS
+glass,1,white,detail,.dt-picker .dt-opt,secondary,normal,5.39,4.6,3.9,PASS
+glass,1,white,detail,.dt-picker .dt-opt,secondary,normal,5.39,5.11,3.9,PASS
+glass,1,white,main,.statusbar .k,secondary,normal,5.44,5.39,3.9,PASS
+glass,1,white,main,.statusbar .k,secondary,normal,5.44,5.39,3.9,PASS
+glass,1,white,detail,.d-desc-input,secondary,normal,5.44,5.43,3.9,PASS
+glass,1,white,tags,.strip-del,icon,hover,5.6,5.55,2.4,PASS
+glass,1,white,detail,.md-body code,secondary,normal,6.32,6.2,3.9,PASS
+glass,1,white,detail,.detail-head .icon,icon,normal,6.87,6.24,2.4,PASS
+glass,1,white,detail,.dt-add,primary,normal,7.65,6.55,4.5,PASS
+glass,1,white,main,.nav-ico,icon,normal,7.77,7.67,2.4,PASS
+glass,1,white,detail,.md-tools button,secondary,normal,7.96,7.15,3.9,PASS
+glass,1,white,detail,.detail-copy,primary,normal,8.03,8.01,4.5,PASS
+glass,1,white,detail,.cb-lang-select,primary,normal,8.3,8.3,4.5,PASS
+glass,1,white,detail,.detail-save,primary,normal,8.3,8.3,4.5,PASS
+glass,1,white,io,.io-btn,primary,normal,8.3,3.83,4.5,PASS
+glass,1,white,io,.io-btn.solid,primary,normal,8.3,3.83,4.5,PASS
+glass,1,white,detail,.detail-copy,primary,hover,8.3,8.3,4.5,PASS
+glass,1,white,io,.io-btn,primary,hover,8.3,2.17,4.5,PASS
+glass,1,white,tags,.strip,chip,normal,8.66,8.01,4.5,PASS
+glass,1,white,detail,.md-p .md-edit,primary,normal,9.0,8.44,4.5,PASS
+glass,1,white,tags,.strip,chip,normal,9.14,8.37,4.5,PASS
+glass,1,white,tags,.strip,chip,normal,9.28,8.49,4.5,PASS
+glass,1,white,tags,.strip,chip,normal,9.48,8.84,4.5,PASS
+glass,1,white,main,.item .title,primary,normal,9.6,9.25,4.5,PASS
+glass,1,white,detail,.md-body,primary,normal,9.66,8.78,4.5,PASS
+glass,1,white,tags,.strip,chip,normal,9.86,9.24,4.5,PASS
+glass,1,white,main,.item .title,primary,normal,9.99,9.54,4.5,PASS
+glass,1,white,main,.item .title,primary,normal,10.09,9.92,4.5,PASS
+glass,1,white,main,.mini-tag,chip,normal,10.23,10.23,4.5,PASS
+glass,1,white,detail,.dt-picker .dt-opt,secondary,normal,10.45,9.08,3.9,PASS
+glass,1,white,detail,.dt-picker .dt-opt.on,chip,normal,10.45,9.08,4.5,PASS
+glass,1,white,tags,.strip,chip,normal,10.59,9.97,4.5,PASS
+glass,1,white,tags,.strip,chip,normal,10.8,10.11,4.5,PASS
+glass,1,white,main,.mini-tag,chip,normal,10.81,10.81,4.5,PASS
+glass,1,white,main,.item .title,primary,normal,10.82,10.18,4.5,PASS
+glass,1,white,detail,.dt-chip,chip,normal,10.87,10.16,4.5,PASS
+glass,1,white,main,.item .title,primary,normal,10.9,10.08,4.5,PASS
+glass,1,white,tags,.strip,chip,normal,11.17,10.03,4.5,PASS
+glass,1,white,main,.search-input,primary,normal,11.3,10.11,4.5,PASS
+glass,1,white,main,.mini-tag,chip,normal,11.3,11.3,4.5,PASS
+glass,1,white,settings,.settings-nav,secondary,normal,11.49,11.39,3.9,PASS
+glass,1,white,tags,.strip,chip,normal,11.79,11.25,4.5,PASS
+glass,1,white,tags,.tag-view-head h2,primary,normal,11.94,11.48,4.5,PASS
+glass,1,white,settings,.settings-label b,primary,normal,12.01,11.99,4.5,PASS
+glass,1,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+glass,1,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+glass,1,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+glass,1,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+glass,1,white,settings,.settings-label b,primary,normal,12.11,12.01,4.5,PASS
+glass,1,white,settings,.settings-label b,primary,normal,12.21,12.21,4.5,PASS
+glass,1,white,main,.nav-item,secondary,normal,12.29,12.02,3.9,PASS
+glass,1,white,main,.nav-item.active,primary,normal,12.29,12.02,4.5,PASS
+glass,1,white,settings,.settings-label b,primary,normal,12.33,12.31,4.5,PASS
+glass,1,white,io,.io-card h2,primary,normal,12.33,12.31,4.5,PASS
+glass,1,white,io,.io-btn,primary,normal,12.34,8.17,4.5,PASS
+glass,1,white,main,.tb-btn,secondary,hover,12.41,5.27,3.9,PASS
+glass,1,white,settings,.settings-head h2,primary,normal,12.44,12.33,4.5,PASS
+glass,1,white,main,.tb-btn,secondary,normal,12.52,2.78,3.9,PASS
+glass,1,white,main,.tb-btn.primary,primary,normal,12.52,2.78,4.5,PASS
+glass,1,white,main,.topbar .brand,primary,normal,12.54,12.54,4.5,PASS
+glass,1,white,main,.quick-add,primary,normal,12.54,6.99,4.5,PASS
+glass,1,white,io,.field input,primary,normal,12.54,12.51,4.5,PASS
+glass,1,white,detail,.d-title-input,primary,normal,12.64,12.64,4.5,PASS
+glass,1,white,settings,.settings-tab,secondary,normal,12.64,12.64,3.9,PASS
+glass,1,white,settings,.settings-tab.active,primary,normal,12.64,12.64,4.5,PASS
+glass,1,white,settings,.seg button,secondary,normal,12.64,12.64,3.9,PASS
+glass,1,white,settings,.seg button.on,primary,normal,12.64,12.64,4.5,PASS
+glass,1,white,tags,.tag-view-head .add-tag,secondary,hover,12.64,4.79,3.9,PASS
+glass,1,white,detail,.md-tools button,secondary,hover,12.64,12.43,3.9,PASS
+glass,1,white,detail,.close-x,secondary,hover,12.64,12.64,3.9,PASS
+white,0.6,black,detail,.code-block-bar,hint,normal,4.29,4.29,3.0,PASS
+white,0.6,black,main,.item .lang,hint,normal,4.42,4.4,3.0,PASS
+white,0.6,black,main,.item .lang,hint,normal,4.73,4.73,3.0,PASS
+white,0.6,black,main,.item .lang,hint,normal,4.76,4.76,3.0,PASS
+white,0.6,black,detail,.dt-picker .dt-group-title,hint,normal,4.76,4.73,3.0,PASS
+white,0.6,black,settings,.settings-group-title,hint,normal,4.76,4.76,3.0,PASS
+white,0.6,black,detail,.dt-picker .dt-group-title,hint,normal,4.77,4.77,3.0,PASS
+white,0.6,black,main,.results-head span,hint,normal,4.8,4.8,3.0,PASS
+white,0.6,black,main,.results-head span,hint,normal,4.8,4.8,3.0,PASS
+white,0.6,black,main,.item .lang,hint,normal,4.8,4.8,3.0,PASS
+white,0.6,black,main,.sidebar-title,hint,normal,4.81,4.77,3.0,PASS
+white,0.6,black,detail,.dt-label,hint,normal,4.81,4.77,3.0,PASS
+white,0.6,black,detail,.dt-picker .dt-group-title,hint,normal,4.81,4.81,3.0,PASS
+white,0.6,black,settings,.settings-group-title,hint,normal,4.81,4.8,3.0,PASS
+white,0.6,black,main,.results-head span,hint,normal,4.84,4.84,3.0,PASS
+white,0.6,black,main,.statusbar,hint,normal,4.84,4.57,3.0,PASS
+white,0.6,black,main,#encBadge,hint,normal,4.84,4.84,3.0,PASS
+white,0.6,black,main,.nav-ico,icon,normal,5.4,3.77,3.0,PASS
+white,0.6,black,main,.settings-btn,secondary,normal,5.46,2.95,4.5,PASS
+white,0.6,black,detail,.md-body code,secondary,normal,6.38,6.26,4.5,PASS
+white,0.6,black,settings,.seg button,secondary,normal,6.49,6.49,4.5,PASS
+white,0.6,black,settings,.seg button,secondary,normal,6.5,6.49,4.5,PASS
+white,0.6,black,settings,.seg button,secondary,normal,6.54,6.54,4.5,PASS
+white,0.6,black,tags,.strip-del,icon,hover,6.54,6.54,3.0,PASS
+white,0.6,black,detail,.md-quote .md-edit,secondary,normal,6.57,6.45,4.5,PASS
+white,0.6,black,io,.secure-note,secondary,normal,6.57,6.56,4.5,PASS
+white,0.6,black,settings,.settings-tab,secondary,normal,6.86,6.76,4.5,PASS
+white,0.6,black,detail,.detail-head .icon,icon,normal,6.87,6.24,3.0,PASS
+white,0.6,black,main,.nav-item,secondary,normal,6.98,6.85,4.5,PASS
+white,0.6,black,main,.item .desc,secondary,normal,7.05,7.05,4.5,PASS
+white,0.6,black,settings,.settings-label span,secondary,normal,7.09,7.09,4.5,PASS
+white,0.6,black,main,.item .desc,secondary,normal,7.11,7.11,4.5,PASS
+white,0.6,black,main,.item .desc,secondary,normal,7.11,7.09,4.5,PASS
+white,0.6,black,main,.nav-item .nav-count,secondary,normal,7.15,7.09,4.5,PASS
+white,0.6,black,settings,.settings-label span,secondary,normal,7.15,7.09,4.5,PASS
+white,0.6,black,settings,.range-val,secondary,normal,7.15,7.15,4.5,PASS
+white,0.6,black,io,.field label,secondary,normal,7.17,7.12,4.5,PASS
+white,0.6,black,settings,.settings-label span,secondary,normal,7.18,7.17,4.5,PASS
+white,0.6,black,settings,.settings-label span,secondary,normal,7.18,7.17,4.5,PASS
+white,0.6,black,main,.item .desc,secondary,normal,7.21,7.15,4.5,PASS
+white,0.6,black,io,.io-card .sub,secondary,normal,7.21,7.16,4.5,PASS
+white,0.6,black,tags,.tag-view-head p,secondary,normal,7.28,7.24,4.5,PASS
+white,0.6,black,settings,.settings-head .sub,secondary,normal,7.28,7.24,4.5,PASS
+white,0.6,black,main,.kbd,secondary,normal,7.29,7.29,4.5,PASS
+white,0.6,black,tags,.tag-view-head .add-tag,secondary,normal,7.29,4.95,4.5,PASS
+white,0.6,black,detail,.md-tools button,secondary,normal,7.3,7.28,4.5,PASS
+white,0.6,black,detail,.md-tools button,secondary,normal,7.3,7.28,4.5,PASS
+white,0.6,black,detail,.md-tools button,secondary,normal,7.3,7.28,4.5,PASS
+white,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,7.3,7.3,4.5,PASS
+white,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,7.3,7.3,4.5,PASS
+white,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,7.3,7.29,4.5,PASS
+white,0.6,black,detail,.md-tools button,secondary,normal,7.34,7.28,4.5,PASS
+white,0.6,black,detail,.md-tools button,secondary,normal,7.34,7.34,4.5,PASS
+white,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,7.34,7.3,4.5,PASS
+white,0.6,black,main,.tb-btn,secondary,normal,7.36,3.44,4.5,PASS
+white,0.6,black,main,.statusbar .k,secondary,normal,7.36,7.36,4.5,PASS
+white,0.6,black,main,.statusbar .k,secondary,normal,7.36,7.36,4.5,PASS
+white,0.6,black,main,.statusbar .k,secondary,normal,7.36,7.36,4.5,PASS
+white,0.6,black,main,.statusbar .k,secondary,normal,7.36,7.36,4.5,PASS
+white,0.6,black,detail,.d-desc-input,secondary,normal,7.36,7.36,4.5,PASS
+white,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,7.36,7.36,4.5,PASS
+white,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,7.36,7.36,4.5,PASS
+white,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,7.36,7.36,4.5,PASS
+white,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,7.36,7.34,4.5,PASS
+white,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,7.36,7.34,4.5,PASS
+white,0.6,black,detail,.detail-copy,primary,hover,7.63,7.63,7.0,PASS
+white,0.6,black,detail,.dt-add,primary,normal,8.09,8.09,7.0,PASS
+white,0.6,black,detail,.cb-lang-select,primary,normal,8.21,8.21,7.0,PASS
+white,0.6,black,detail,.md-tools button,secondary,normal,8.23,8.21,4.5,PASS
+white,0.6,black,detail,.detail-copy,primary,normal,8.23,8.23,7.0,PASS
+white,0.6,black,detail,.detail-save,primary,normal,8.3,8.3,7.0,PASS
+white,0.6,black,io,.io-btn,primary,normal,8.3,4.26,7.0,PASS
+white,0.6,black,io,.io-btn.solid,primary,normal,8.3,4.26,7.0,PASS
+white,0.6,black,io,.io-btn,primary,hover,8.3,1.8,7.0,PASS
+white,0.6,black,tags,.strip,chip,normal,8.72,8.01,4.5,PASS
+white,0.6,black,main,.nav-ico,icon,normal,9.04,8.93,3.0,PASS
+white,0.6,black,tags,.strip,chip,normal,9.21,8.44,4.5,PASS
+white,0.6,black,tags,.strip,chip,normal,9.21,8.44,4.5,PASS
+white,0.6,black,tags,.strip,chip,normal,9.46,8.78,4.5,PASS
+white,0.6,black,tags,.strip,chip,normal,9.95,9.24,4.5,PASS
+white,0.6,black,main,.mini-tag,chip,normal,10.23,10.23,4.5,PASS
+white,0.6,black,tags,.strip,chip,normal,10.56,9.96,4.5,PASS
+white,0.6,black,tags,.strip,chip,normal,10.72,10.07,4.5,PASS
+white,0.6,black,detail,.dt-picker .dt-opt,secondary,normal,10.72,10.04,4.5,PASS
+white,0.6,black,detail,.dt-picker .dt-opt.on,chip,normal,10.72,10.04,4.5,PASS
+white,0.6,black,tags,.strip,chip,normal,10.73,10.11,4.5,PASS
+white,0.6,black,main,.mini-tag,chip,normal,10.81,10.81,4.5,PASS
+white,0.6,black,detail,.dt-chip,chip,normal,10.87,10.16,4.5,PASS
+white,0.6,black,main,.mini-tag,chip,normal,11.3,11.3,4.5,PASS
+white,0.6,black,tags,.strip,chip,normal,11.78,11.25,4.5,PASS
+white,0.6,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+white,0.6,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+white,0.6,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+white,0.6,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+white,0.6,black,detail,.md-p .md-edit,primary,normal,12.7,11.91,7.0,PASS
+white,0.6,black,detail,.md-body,primary,normal,13.34,12.25,7.0,PASS
+white,0.6,black,main,.nav-item,secondary,normal,14.21,13.47,4.5,PASS
+white,0.6,black,main,.nav-item.active,primary,normal,14.21,13.47,7.0,PASS
+white,0.6,black,tags,.tag-view-head .add-tag,secondary,hover,14.36,4.96,4.5,PASS
+white,0.6,black,main,.item .title,primary,normal,14.38,14.13,7.0,PASS
+white,0.6,black,detail,.md-tools button,secondary,hover,14.39,5.24,4.5,PASS
+white,0.6,black,detail,.close-x,secondary,hover,14.39,14.39,4.5,PASS
+white,0.6,black,settings,.settings-nav,secondary,normal,14.45,14.33,4.5,PASS
+white,0.6,black,main,.item .title,primary,normal,14.77,14.54,7.0,PASS
+white,0.6,black,main,.tb-btn,secondary,normal,14.94,3.31,4.5,PASS
+white,0.6,black,main,.tb-btn.primary,primary,normal,14.94,3.31,7.0,PASS
+white,0.6,black,main,.tb-btn,secondary,hover,14.94,5.88,4.5,PASS
+white,0.6,black,main,.item .title,primary,normal,15.0,15.0,7.0,PASS
+white,0.6,black,main,.quick-add,primary,normal,15.09,9.89,7.0,PASS
+white,0.6,black,settings,.settings-label b,primary,normal,15.09,15.09,7.0,PASS
+white,0.6,black,main,.item .title,primary,normal,15.13,15.09,7.0,PASS
+white,0.6,black,settings,.settings-label b,primary,normal,15.21,15.09,7.0,PASS
+white,0.6,black,main,.item .title,primary,normal,15.22,15.13,7.0,PASS
+white,0.6,black,settings,.settings-label b,primary,normal,15.24,15.15,7.0,PASS
+white,0.6,black,settings,.settings-label b,primary,normal,15.37,15.37,7.0,PASS
+white,0.6,black,io,.io-card h2,primary,normal,15.37,15.34,7.0,PASS
+white,0.6,black,main,.search-input,primary,normal,15.4,15.4,7.0,PASS
+white,0.6,black,tags,.tag-view-head h2,primary,normal,15.49,15.4,7.0,PASS
+white,0.6,black,settings,.settings-head h2,primary,normal,15.49,15.4,7.0,PASS
+white,0.6,black,io,.io-btn,primary,normal,15.53,10.51,7.0,PASS
+white,0.6,black,main,.topbar .brand,primary,normal,15.65,15.65,7.0,PASS
+white,0.6,black,detail,.d-title-input,primary,normal,15.65,15.65,7.0,PASS
+white,0.6,black,settings,.settings-tab,secondary,normal,15.65,15.65,4.5,PASS
+white,0.6,black,settings,.settings-tab.active,primary,normal,15.65,15.65,7.0,PASS
+white,0.6,black,settings,.seg button,secondary,normal,15.65,15.65,4.5,PASS
+white,0.6,black,settings,.seg button.on,primary,normal,15.65,15.65,7.0,PASS
+white,0.6,black,io,.field input,primary,normal,15.65,15.65,7.0,PASS
+white,0.6,white,detail,.code-block-bar,hint,normal,4.29,4.29,3.0,PASS
+white,0.6,white,main,.item .lang,hint,normal,4.42,4.4,3.0,PASS
+white,0.6,white,main,.item .lang,hint,normal,4.73,4.73,3.0,PASS
+white,0.6,white,main,.item .lang,hint,normal,4.76,4.76,3.0,PASS
+white,0.6,white,detail,.dt-picker .dt-group-title,hint,normal,4.76,4.73,3.0,PASS
+white,0.6,white,settings,.settings-group-title,hint,normal,4.76,4.76,3.0,PASS
+white,0.6,white,detail,.dt-picker .dt-group-title,hint,normal,4.77,4.77,3.0,PASS
+white,0.6,white,main,.results-head span,hint,normal,4.8,4.8,3.0,PASS
+white,0.6,white,main,.results-head span,hint,normal,4.8,4.8,3.0,PASS
+white,0.6,white,main,.item .lang,hint,normal,4.8,4.8,3.0,PASS
+white,0.6,white,main,.sidebar-title,hint,normal,4.81,4.77,3.0,PASS
+white,0.6,white,detail,.dt-label,hint,normal,4.81,4.77,3.0,PASS
+white,0.6,white,detail,.dt-picker .dt-group-title,hint,normal,4.81,4.81,3.0,PASS
+white,0.6,white,settings,.settings-group-title,hint,normal,4.81,4.8,3.0,PASS
+white,0.6,white,main,.results-head span,hint,normal,4.84,4.84,3.0,PASS
+white,0.6,white,main,.statusbar,hint,normal,4.84,4.57,3.0,PASS
+white,0.6,white,main,#encBadge,hint,normal,4.84,4.84,3.0,PASS
+white,0.6,white,main,.settings-btn,secondary,normal,4.95,2.05,4.5,PASS
+white,0.6,white,main,.nav-ico,icon,normal,5.4,3.77,3.0,PASS
+white,0.6,white,detail,.md-body code,secondary,normal,6.38,6.26,4.5,PASS
+white,0.6,white,settings,.seg button,secondary,normal,6.49,6.49,4.5,PASS
+white,0.6,white,settings,.seg button,secondary,normal,6.5,6.49,4.5,PASS
+white,0.6,white,settings,.seg button,secondary,normal,6.54,6.54,4.5,PASS
+white,0.6,white,tags,.strip-del,icon,hover,6.54,6.54,3.0,PASS
+white,0.6,white,detail,.md-quote .md-edit,secondary,normal,6.57,6.45,4.5,PASS
+white,0.6,white,io,.secure-note,secondary,normal,6.57,6.56,4.5,PASS
+white,0.6,white,settings,.settings-tab,secondary,normal,6.86,6.76,4.5,PASS
+white,0.6,white,detail,.detail-head .icon,icon,normal,6.87,6.24,3.0,PASS
+white,0.6,white,main,.nav-item,secondary,normal,6.98,6.85,4.5,PASS
+white,0.6,white,main,.item .desc,secondary,normal,7.05,7.05,4.5,PASS
+white,0.6,white,settings,.settings-label span,secondary,normal,7.09,7.09,4.5,PASS
+white,0.6,white,main,.item .desc,secondary,normal,7.11,7.11,4.5,PASS
+white,0.6,white,main,.item .desc,secondary,normal,7.11,7.09,4.5,PASS
+white,0.6,white,main,.nav-item .nav-count,secondary,normal,7.15,7.09,4.5,PASS
+white,0.6,white,settings,.settings-label span,secondary,normal,7.15,7.09,4.5,PASS
+white,0.6,white,settings,.range-val,secondary,normal,7.15,7.15,4.5,PASS
+white,0.6,white,io,.field label,secondary,normal,7.17,7.11,4.5,PASS
+white,0.6,white,settings,.settings-label span,secondary,normal,7.18,7.17,4.5,PASS
+white,0.6,white,settings,.settings-label span,secondary,normal,7.18,7.17,4.5,PASS
+white,0.6,white,io,.io-card .sub,secondary,normal,7.18,7.16,4.5,PASS
+white,0.6,white,main,.item .desc,secondary,normal,7.21,7.15,4.5,PASS
+white,0.6,white,tags,.tag-view-head p,secondary,normal,7.28,7.24,4.5,PASS
+white,0.6,white,detail,.md-tools button,secondary,normal,7.28,7.22,4.5,PASS
+white,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,7.28,7.24,4.5,PASS
+white,0.6,white,settings,.settings-head .sub,secondary,normal,7.28,7.24,4.5,PASS
+white,0.6,white,main,.kbd,secondary,normal,7.29,7.29,4.5,PASS
+white,0.6,white,tags,.tag-view-head .add-tag,secondary,normal,7.29,6.28,4.5,PASS
+white,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,7.29,7.29,4.5,PASS
+white,0.6,white,detail,.md-tools button,secondary,normal,7.3,7.16,4.5,PASS
+white,0.6,white,detail,.md-tools button,secondary,normal,7.3,7.22,4.5,PASS
+white,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,7.3,7.24,4.5,PASS
+white,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,7.3,7.24,4.5,PASS
+white,0.6,white,detail,.md-tools button,secondary,normal,7.34,7.22,4.5,PASS
+white,0.6,white,detail,.md-tools button,secondary,normal,7.34,7.34,4.5,PASS
+white,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,7.34,7.29,4.5,PASS
+white,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,7.34,7.29,4.5,PASS
+white,0.6,white,main,.tb-btn,secondary,normal,7.36,2.76,4.5,PASS
+white,0.6,white,main,.statusbar .k,secondary,normal,7.36,7.36,4.5,PASS
+white,0.6,white,main,.statusbar .k,secondary,normal,7.36,7.36,4.5,PASS
+white,0.6,white,main,.statusbar .k,secondary,normal,7.36,7.36,4.5,PASS
+white,0.6,white,main,.statusbar .k,secondary,normal,7.36,7.36,4.5,PASS
+white,0.6,white,detail,.d-desc-input,secondary,normal,7.36,7.36,4.5,PASS
+white,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,7.36,7.29,4.5,PASS
+white,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,7.36,7.29,4.5,PASS
+white,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,7.36,7.36,4.5,PASS
+white,0.6,white,detail,.detail-copy,primary,hover,7.63,7.63,7.0,PASS
+white,0.6,white,detail,.dt-add,primary,normal,8.09,7.95,7.0,PASS
+white,0.6,white,detail,.md-tools button,secondary,normal,8.21,8.15,4.5,PASS
+white,0.6,white,detail,.cb-lang-select,primary,normal,8.21,8.21,7.0,PASS
+white,0.6,white,detail,.detail-copy,primary,normal,8.23,8.23,7.0,PASS
+white,0.6,white,detail,.detail-save,primary,normal,8.3,8.3,7.0,PASS
+white,0.6,white,io,.io-btn,primary,normal,8.3,8.18,7.0,PASS
+white,0.6,white,io,.io-btn.solid,primary,normal,8.3,8.18,7.0,PASS
+white,0.6,white,io,.io-btn,primary,hover,8.3,1.67,7.0,PASS
+white,0.6,white,tags,.strip,chip,normal,8.72,8.01,4.5,PASS
+white,0.6,white,main,.nav-ico,icon,normal,9.04,8.93,3.0,PASS
+white,0.6,white,tags,.strip,chip,normal,9.14,8.43,4.5,PASS
+white,0.6,white,tags,.strip,chip,normal,9.21,8.49,4.5,PASS
+white,0.6,white,tags,.strip,chip,normal,9.48,8.84,4.5,PASS
+white,0.6,white,tags,.strip,chip,normal,9.95,9.24,4.5,PASS
+white,0.6,white,main,.mini-tag,chip,normal,10.23,10.23,4.5,PASS
+white,0.6,white,detail,.dt-picker .dt-opt,secondary,normal,10.64,10.04,4.5,PASS
+white,0.6,white,detail,.dt-picker .dt-opt.on,chip,normal,10.64,10.04,4.5,PASS
+white,0.6,white,tags,.strip,chip,normal,10.72,10.14,4.5,PASS
+white,0.6,white,tags,.strip,chip,normal,10.73,10.07,4.5,PASS
+white,0.6,white,tags,.strip,chip,normal,10.8,10.14,4.5,PASS
+white,0.6,white,main,.mini-tag,chip,normal,10.81,10.81,4.5,PASS
+white,0.6,white,detail,.dt-chip,chip,normal,10.87,10.16,4.5,PASS
+white,0.6,white,main,.mini-tag,chip,normal,11.3,11.3,4.5,PASS
+white,0.6,white,tags,.strip,chip,normal,11.88,10.92,4.5,PASS
+white,0.6,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+white,0.6,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+white,0.6,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+white,0.6,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+white,0.6,white,detail,.md-p .md-edit,primary,normal,12.7,11.91,7.0,PASS
+white,0.6,white,detail,.md-body,primary,normal,13.34,12.25,7.0,PASS
+white,0.6,white,main,.nav-item,secondary,normal,14.21,13.47,4.5,PASS
+white,0.6,white,main,.nav-item.active,primary,normal,14.21,13.47,7.0,PASS
+white,0.6,white,tags,.tag-view-head .add-tag,secondary,hover,14.36,5.02,4.5,PASS
+white,0.6,white,main,.item .title,primary,normal,14.38,14.13,7.0,PASS
+white,0.6,white,detail,.md-tools button,secondary,hover,14.39,9.66,4.5,PASS
+white,0.6,white,detail,.close-x,secondary,hover,14.39,14.39,4.5,PASS
+white,0.6,white,settings,.settings-nav,secondary,normal,14.45,14.33,4.5,PASS
+white,0.6,white,main,.item .title,primary,normal,14.77,14.54,7.0,PASS
+white,0.6,white,main,.tb-btn,secondary,normal,14.94,2.04,4.5,PASS
+white,0.6,white,main,.tb-btn.primary,primary,normal,14.94,2.04,7.0,PASS
+white,0.6,white,main,.tb-btn,secondary,hover,14.94,9.59,4.5,PASS
+white,0.6,white,main,.item .title,primary,normal,15.0,15.0,7.0,PASS
+white,0.6,white,main,.quick-add,primary,normal,15.09,6.09,7.0,PASS
+white,0.6,white,settings,.settings-label b,primary,normal,15.09,15.09,7.0,PASS
+white,0.6,white,main,.item .title,primary,normal,15.13,15.09,7.0,PASS
+white,0.6,white,main,.item .title,primary,normal,15.22,15.13,7.0,PASS
+white,0.6,white,settings,.settings-label b,primary,normal,15.22,15.09,7.0,PASS
+white,0.6,white,settings,.settings-label b,primary,normal,15.24,15.15,7.0,PASS
+white,0.6,white,settings,.settings-label b,primary,normal,15.37,15.37,7.0,PASS
+white,0.6,white,io,.io-card h2,primary,normal,15.37,15.28,7.0,PASS
+white,0.6,white,main,.search-input,primary,normal,15.4,15.4,7.0,PASS
+white,0.6,white,tags,.tag-view-head h2,primary,normal,15.49,15.4,7.0,PASS
+white,0.6,white,settings,.settings-head h2,primary,normal,15.49,15.4,7.0,PASS
+white,0.6,white,io,.io-btn,primary,normal,15.53,15.4,7.0,PASS
+white,0.6,white,main,.topbar .brand,primary,normal,15.65,15.65,7.0,PASS
+white,0.6,white,detail,.d-title-input,primary,normal,15.65,15.65,7.0,PASS
+white,0.6,white,settings,.settings-tab,secondary,normal,15.65,15.65,4.5,PASS
+white,0.6,white,settings,.settings-tab.active,primary,normal,15.65,15.65,7.0,PASS
+white,0.6,white,settings,.seg button,secondary,normal,15.65,15.65,4.5,PASS
+white,0.6,white,settings,.seg button.on,primary,normal,15.65,15.65,7.0,PASS
+white,0.6,white,io,.field input,primary,normal,15.65,15.65,7.0,PASS
+white,0.8,black,detail,.code-block-bar,hint,normal,4.29,4.29,3.0,PASS
+white,0.8,black,main,.item .lang,hint,normal,4.42,4.38,3.0,PASS
+white,0.8,black,main,.item .lang,hint,normal,4.76,4.76,3.0,PASS
+white,0.8,black,detail,.dt-picker .dt-group-title,hint,normal,4.76,4.73,3.0,PASS
+white,0.8,black,main,.item .lang,hint,normal,4.77,4.77,3.0,PASS
+white,0.8,black,detail,.dt-picker .dt-group-title,hint,normal,4.77,4.77,3.0,PASS
+white,0.8,black,settings,.settings-group-title,hint,normal,4.77,4.73,3.0,PASS
+white,0.8,black,main,.results-head span,hint,normal,4.78,4.77,3.0,PASS
+white,0.8,black,main,.results-head span,hint,normal,4.78,4.77,3.0,PASS
+white,0.8,black,main,.item .lang,hint,normal,4.81,4.78,3.0,PASS
+white,0.8,black,main,.sidebar-title,hint,normal,4.81,4.77,3.0,PASS
+white,0.8,black,detail,.dt-label,hint,normal,4.81,4.77,3.0,PASS
+white,0.8,black,detail,.dt-picker .dt-group-title,hint,normal,4.81,4.81,3.0,PASS
+white,0.8,black,settings,.settings-group-title,hint,normal,4.81,4.81,3.0,PASS
+white,0.8,black,main,#encBadge,hint,normal,4.82,4.82,3.0,PASS
+white,0.8,black,main,.results-head span,hint,normal,4.84,4.82,3.0,PASS
+white,0.8,black,main,.statusbar,hint,normal,4.84,4.57,3.0,PASS
+white,0.8,black,main,.settings-btn,secondary,normal,4.95,2.07,4.5,PASS
+white,0.8,black,main,.nav-ico,icon,normal,5.4,3.8,3.0,PASS
+white,0.8,black,settings,.seg button,secondary,normal,6.22,5.87,4.5,PASS
+white,0.8,black,settings,.seg button,secondary,normal,6.37,5.86,4.5,PASS
+white,0.8,black,detail,.md-body code,secondary,normal,6.44,6.32,4.5,PASS
+white,0.8,black,settings,.seg button,secondary,normal,6.49,6.04,4.5,PASS
+white,0.8,black,detail,.md-quote .md-edit,secondary,normal,6.56,6.46,4.5,PASS
+white,0.8,black,io,.secure-note,secondary,normal,6.57,6.56,4.5,PASS
+white,0.8,black,settings,.settings-tab,secondary,normal,6.82,6.17,4.5,PASS
+white,0.8,black,detail,.detail-head .icon,icon,normal,6.87,6.24,3.0,PASS
+white,0.8,black,main,.nav-item,secondary,normal,6.92,6.86,4.5,PASS
+white,0.8,black,main,.item .desc,secondary,normal,7.11,7.09,4.5,PASS
+white,0.8,black,settings,.settings-label span,secondary,normal,7.11,7.09,4.5,PASS
+white,0.8,black,main,.item .desc,secondary,normal,7.15,7.11,4.5,PASS
+white,0.8,black,settings,.settings-label span,secondary,normal,7.15,7.11,4.5,PASS
+white,0.8,black,main,.item .desc,secondary,normal,7.16,7.15,4.5,PASS
+white,0.8,black,settings,.range-val,secondary,normal,7.16,7.15,4.5,PASS
+white,0.8,black,main,.nav-item .nav-count,secondary,normal,7.17,7.05,4.5,PASS
+white,0.8,black,main,.item .desc,secondary,normal,7.18,7.17,4.5,PASS
+white,0.8,black,settings,.settings-label span,secondary,normal,7.18,7.17,4.5,PASS
+white,0.8,black,settings,.settings-label span,secondary,normal,7.22,7.22,4.5,PASS
+white,0.8,black,io,.io-card .sub,secondary,normal,7.22,7.22,4.5,PASS
+white,0.8,black,io,.field label,secondary,normal,7.22,7.17,4.5,PASS
+white,0.8,black,tags,.tag-view-head p,secondary,normal,7.24,7.24,4.5,PASS
+white,0.8,black,settings,.settings-head .sub,secondary,normal,7.28,7.24,4.5,PASS
+white,0.8,black,detail,.md-tools button,secondary,normal,7.29,7.29,4.5,PASS
+white,0.8,black,detail,.md-tools button,secondary,normal,7.29,7.29,4.5,PASS
+white,0.8,black,detail,.md-tools button,secondary,normal,7.29,7.29,4.5,PASS
+white,0.8,black,detail,.md-tools button,secondary,normal,7.29,7.29,4.5,PASS
+white,0.8,black,detail,.md-tools button,secondary,normal,7.29,7.29,4.5,PASS
+white,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,7.29,7.29,4.5,PASS
+white,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,7.29,7.29,4.5,PASS
+white,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,7.29,7.29,4.5,PASS
+white,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,7.29,7.29,4.5,PASS
+white,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,7.3,7.3,4.5,PASS
+white,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,7.3,7.29,4.5,PASS
+white,0.8,black,main,.tb-btn,secondary,normal,7.36,2.78,4.5,PASS
+white,0.8,black,main,.kbd,secondary,normal,7.36,7.36,4.5,PASS
+white,0.8,black,main,.statusbar .k,secondary,normal,7.36,7.36,4.5,PASS
+white,0.8,black,main,.statusbar .k,secondary,normal,7.36,7.36,4.5,PASS
+white,0.8,black,main,.statusbar .k,secondary,normal,7.36,7.36,4.5,PASS
+white,0.8,black,main,.statusbar .k,secondary,normal,7.36,7.36,4.5,PASS
+white,0.8,black,tags,.tag-view-head .add-tag,secondary,normal,7.36,6.99,4.5,PASS
+white,0.8,black,detail,.d-desc-input,secondary,normal,7.36,7.36,4.5,PASS
+white,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,7.36,7.34,4.5,PASS
+white,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,7.36,7.29,4.5,PASS
+white,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,7.36,7.36,4.5,PASS
+white,0.8,black,detail,.dt-add,primary,normal,8.09,8.02,7.0,PASS
+white,0.8,black,detail,.md-tools button,secondary,normal,8.23,8.23,4.5,PASS
+white,0.8,black,detail,.cb-lang-select,primary,normal,8.23,8.23,7.0,PASS
+white,0.8,black,detail,.detail-copy,primary,normal,8.23,8.21,7.0,PASS
+white,0.8,black,detail,.detail-save,primary,normal,8.3,8.3,7.0,PASS
+white,0.8,black,io,.io-btn,primary,normal,8.3,8.18,7.0,PASS
+white,0.8,black,io,.io-btn.solid,primary,normal,8.3,8.18,7.0,PASS
+white,0.8,black,tags,.strip,chip,normal,8.89,8.1,4.5,PASS
+white,0.8,black,main,.nav-ico,icon,normal,9.02,8.93,3.0,PASS
+white,0.8,black,tags,.strip,chip,normal,9.21,8.44,4.5,PASS
+white,0.8,black,tags,.strip,chip,normal,9.21,8.44,4.5,PASS
+white,0.8,black,tags,.strip,chip,normal,9.46,8.78,4.5,PASS
+white,0.8,black,tags,.strip,chip,normal,10.06,9.24,4.5,PASS
+white,0.8,black,main,.mini-tag,chip,normal,10.23,10.23,4.5,PASS
+white,0.8,black,tags,.strip,chip,normal,10.64,10.03,4.5,PASS
+white,0.8,black,tags,.strip,chip,normal,10.72,10.13,4.5,PASS
+white,0.8,black,detail,.dt-picker .dt-opt,secondary,normal,10.72,10.04,4.5,PASS
+white,0.8,black,detail,.dt-picker .dt-opt.on,chip,normal,10.72,10.04,4.5,PASS
+white,0.8,black,main,.mini-tag,chip,normal,10.81,10.81,4.5,PASS
+white,0.8,black,tags,.strip,chip,normal,10.83,10.07,4.5,PASS
+white,0.8,black,detail,.dt-chip,chip,normal,10.87,10.16,4.5,PASS
+white,0.8,black,main,.mini-tag,chip,normal,11.3,11.3,4.5,PASS
+white,0.8,black,tags,.strip,chip,normal,11.68,11.15,4.5,PASS
+white,0.8,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+white,0.8,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+white,0.8,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+white,0.8,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+white,0.8,black,detail,.md-p .md-edit,primary,normal,12.78,11.93,7.0,PASS
+white,0.8,black,detail,.md-body,primary,normal,13.34,12.26,7.0,PASS
+white,0.8,black,main,.nav-item,secondary,normal,14.21,13.44,4.5,PASS
+white,0.8,black,main,.nav-item.active,primary,normal,14.21,13.44,7.0,PASS
+white,0.8,black,main,.item .title,primary,normal,14.32,14.13,7.0,PASS
+white,0.8,black,settings,.settings-nav,secondary,normal,14.48,14.35,4.5,PASS
+white,0.8,black,main,.tb-btn,secondary,normal,14.82,2.04,4.5,PASS
+white,0.8,black,main,.tb-btn.primary,primary,normal,14.82,2.04,7.0,PASS
+white,0.8,black,main,.item .title,primary,normal,14.84,14.58,7.0,PASS
+white,0.8,black,main,.quick-add,primary,normal,15.09,6.16,7.0,PASS
+white,0.8,black,main,.item .title,primary,normal,15.12,15.09,7.0,PASS
+white,0.8,black,settings,.settings-label b,primary,normal,15.12,15.12,7.0,PASS
+white,0.8,black,main,.item .title,primary,normal,15.21,15.12,7.0,PASS
+white,0.8,black,settings,.settings-label b,primary,normal,15.24,15.12,7.0,PASS
+white,0.8,black,main,.item .title,primary,normal,15.25,15.24,7.0,PASS
+white,0.8,black,settings,.settings-label b,primary,normal,15.37,15.37,7.0,PASS
+white,0.8,black,settings,.settings-label b,primary,normal,15.37,15.25,7.0,PASS
+white,0.8,black,settings,.seg button,secondary,normal,15.39,13.84,4.5,PASS
+white,0.8,black,settings,.seg button.on,primary,normal,15.39,13.84,7.0,PASS
+white,0.8,black,main,.search-input,primary,normal,15.4,15.37,7.0,PASS
+white,0.8,black,io,.io-card h2,primary,normal,15.4,15.37,7.0,PASS
+white,0.8,black,tags,.tag-view-head h2,primary,normal,15.49,15.4,7.0,PASS
+white,0.8,black,settings,.settings-head h2,primary,normal,15.49,15.4,7.0,PASS
+white,0.8,black,io,.io-btn,primary,normal,15.52,15.39,7.0,PASS
+white,0.8,black,main,.topbar .brand,primary,normal,15.65,15.65,7.0,PASS
+white,0.8,black,detail,.d-title-input,primary,normal,15.65,15.65,7.0,PASS
+white,0.8,black,settings,.settings-tab,secondary,normal,15.65,13.11,4.5,PASS
+white,0.8,black,settings,.settings-tab.active,primary,normal,15.65,13.11,7.0,PASS
+white,0.8,black,io,.field input,primary,normal,15.65,15.65,7.0,PASS
+white,0.8,white,detail,.code-block-bar,hint,normal,4.29,4.29,3.0,PASS
+white,0.8,white,main,.item .lang,hint,normal,4.42,4.38,3.0,PASS
+white,0.8,white,main,.item .lang,hint,normal,4.76,4.76,3.0,PASS
+white,0.8,white,detail,.dt-picker .dt-group-title,hint,normal,4.76,4.73,3.0,PASS
+white,0.8,white,main,.item .lang,hint,normal,4.77,4.77,3.0,PASS
+white,0.8,white,detail,.dt-picker .dt-group-title,hint,normal,4.77,4.77,3.0,PASS
+white,0.8,white,settings,.settings-group-title,hint,normal,4.77,4.73,3.0,PASS
+white,0.8,white,main,.results-head span,hint,normal,4.78,4.77,3.0,PASS
+white,0.8,white,main,.results-head span,hint,normal,4.78,4.77,3.0,PASS
+white,0.8,white,main,.item .lang,hint,normal,4.81,4.78,3.0,PASS
+white,0.8,white,main,.sidebar-title,hint,normal,4.81,4.77,3.0,PASS
+white,0.8,white,detail,.dt-label,hint,normal,4.81,4.77,3.0,PASS
+white,0.8,white,detail,.dt-picker .dt-group-title,hint,normal,4.81,4.81,3.0,PASS
+white,0.8,white,settings,.settings-group-title,hint,normal,4.81,4.81,3.0,PASS
+white,0.8,white,main,#encBadge,hint,normal,4.82,4.82,3.0,PASS
+white,0.8,white,main,.results-head span,hint,normal,4.84,4.82,3.0,PASS
+white,0.8,white,main,.statusbar,hint,normal,4.84,4.57,3.0,PASS
+white,0.8,white,main,.nav-ico,icon,normal,5.4,3.8,3.0,PASS
+white,0.8,white,main,.settings-btn,secondary,normal,6.22,4.48,4.5,PASS
+white,0.8,white,settings,.seg button,secondary,normal,6.39,6.22,4.5,PASS
+white,0.8,white,detail,.md-body code,secondary,normal,6.44,6.32,4.5,PASS
+white,0.8,white,settings,.seg button,secondary,normal,6.44,6.16,4.5,PASS
+white,0.8,white,settings,.seg button,secondary,normal,6.5,6.28,4.5,PASS
+white,0.8,white,detail,.md-quote .md-edit,secondary,normal,6.56,6.46,4.5,PASS
+white,0.8,white,io,.secure-note,secondary,normal,6.57,6.56,4.5,PASS
+white,0.8,white,settings,.settings-tab,secondary,normal,6.82,6.51,4.5,PASS
+white,0.8,white,detail,.detail-head .icon,icon,normal,6.87,6.24,3.0,PASS
+white,0.8,white,main,.nav-item,secondary,normal,6.92,6.86,4.5,PASS
+white,0.8,white,main,.item .desc,secondary,normal,7.11,7.09,4.5,PASS
+white,0.8,white,settings,.settings-label span,secondary,normal,7.11,7.09,4.5,PASS
+white,0.8,white,main,.item .desc,secondary,normal,7.15,7.11,4.5,PASS
+white,0.8,white,settings,.settings-label span,secondary,normal,7.15,7.11,4.5,PASS
+white,0.8,white,main,.item .desc,secondary,normal,7.16,7.15,4.5,PASS
+white,0.8,white,settings,.range-val,secondary,normal,7.16,7.15,4.5,PASS
+white,0.8,white,main,.nav-item .nav-count,secondary,normal,7.17,7.05,4.5,PASS
+white,0.8,white,main,.item .desc,secondary,normal,7.18,7.17,4.5,PASS
+white,0.8,white,settings,.settings-label span,secondary,normal,7.18,7.17,4.5,PASS
+white,0.8,white,settings,.settings-label span,secondary,normal,7.22,7.22,4.5,PASS
+white,0.8,white,io,.io-card .sub,secondary,normal,7.22,7.22,4.5,PASS
+white,0.8,white,io,.field label,secondary,normal,7.22,7.17,4.5,PASS
+white,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,7.23,7.23,4.5,PASS
+white,0.8,white,tags,.tag-view-head p,secondary,normal,7.24,7.24,4.5,PASS
+white,0.8,white,detail,.md-tools button,secondary,normal,7.24,7.17,4.5,PASS
+white,0.8,white,settings,.settings-head .sub,secondary,normal,7.28,7.24,4.5,PASS
+white,0.8,white,detail,.md-tools button,secondary,normal,7.29,7.17,4.5,PASS
+white,0.8,white,detail,.md-tools button,secondary,normal,7.29,7.29,4.5,PASS
+white,0.8,white,detail,.md-tools button,secondary,normal,7.29,7.11,4.5,PASS
+white,0.8,white,detail,.md-tools button,secondary,normal,7.29,7.17,4.5,PASS
+white,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,7.29,7.24,4.5,PASS
+white,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,7.29,7.24,4.5,PASS
+white,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,7.29,7.29,4.5,PASS
+white,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,7.3,7.28,4.5,PASS
+white,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,7.3,7.29,4.5,PASS
+white,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,7.34,7.29,4.5,PASS
+white,0.8,white,main,.tb-btn,secondary,normal,7.36,4.66,4.5,PASS
+white,0.8,white,main,.kbd,secondary,normal,7.36,7.36,4.5,PASS
+white,0.8,white,main,.statusbar .k,secondary,normal,7.36,7.36,4.5,PASS
+white,0.8,white,main,.statusbar .k,secondary,normal,7.36,7.36,4.5,PASS
+white,0.8,white,main,.statusbar .k,secondary,normal,7.36,7.36,4.5,PASS
+white,0.8,white,main,.statusbar .k,secondary,normal,7.36,7.36,4.5,PASS
+white,0.8,white,tags,.tag-view-head .add-tag,secondary,normal,7.36,4.24,4.5,PASS
+white,0.8,white,detail,.d-desc-input,secondary,normal,7.36,7.36,4.5,PASS
+white,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,7.36,7.29,4.5,PASS
+white,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,7.36,7.29,4.5,PASS
+white,0.8,white,detail,.dt-add,primary,normal,8.02,7.89,7.0,PASS
+white,0.8,white,detail,.md-tools button,secondary,normal,8.16,8.09,4.5,PASS
+white,0.8,white,detail,.cb-lang-select,primary,normal,8.23,8.23,7.0,PASS
+white,0.8,white,detail,.detail-copy,primary,normal,8.23,8.21,7.0,PASS
+white,0.8,white,detail,.detail-save,primary,normal,8.3,8.3,7.0,PASS
+white,0.8,white,io,.io-btn,primary,normal,8.3,8.18,7.0,PASS
+white,0.8,white,io,.io-btn.solid,primary,normal,8.3,8.18,7.0,PASS
+white,0.8,white,tags,.strip,chip,normal,8.66,8.01,4.5,PASS
+white,0.8,white,main,.nav-ico,icon,normal,9.02,8.93,3.0,PASS
+white,0.8,white,tags,.strip,chip,normal,9.14,8.43,4.5,PASS
+white,0.8,white,tags,.strip,chip,normal,9.21,8.49,4.5,PASS
+white,0.8,white,tags,.strip,chip,normal,9.48,8.84,4.5,PASS
+white,0.8,white,tags,.strip,chip,normal,9.86,9.24,4.5,PASS
+white,0.8,white,main,.mini-tag,chip,normal,10.23,10.23,4.5,PASS
+white,0.8,white,tags,.strip,chip,normal,10.55,9.86,4.5,PASS
+white,0.8,white,tags,.strip,chip,normal,10.59,9.97,4.5,PASS
+white,0.8,white,detail,.dt-picker .dt-opt,secondary,normal,10.72,10.04,4.5,PASS
+white,0.8,white,detail,.dt-picker .dt-opt.on,chip,normal,10.72,10.04,4.5,PASS
+white,0.8,white,tags,.strip,chip,normal,10.73,10.11,4.5,PASS
+white,0.8,white,main,.mini-tag,chip,normal,10.81,10.81,4.5,PASS
+white,0.8,white,detail,.dt-chip,chip,normal,10.87,10.16,4.5,PASS
+white,0.8,white,main,.mini-tag,chip,normal,11.3,11.3,4.5,PASS
+white,0.8,white,tags,.strip,chip,normal,11.79,11.25,4.5,PASS
+white,0.8,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+white,0.8,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+white,0.8,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+white,0.8,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+white,0.8,white,detail,.md-p .md-edit,primary,normal,12.78,11.93,7.0,PASS
+white,0.8,white,detail,.md-body,primary,normal,13.34,12.26,7.0,PASS
+white,0.8,white,main,.nav-item,secondary,normal,14.21,13.44,4.5,PASS
+white,0.8,white,main,.nav-item.active,primary,normal,14.21,13.44,7.0,PASS
+white,0.8,white,main,.item .title,primary,normal,14.32,14.13,7.0,PASS
+white,0.8,white,settings,.settings-nav,secondary,normal,14.48,14.35,4.5,PASS
+white,0.8,white,main,.tb-btn,secondary,normal,14.82,6.29,4.5,PASS
+white,0.8,white,main,.tb-btn.primary,primary,normal,14.82,6.29,7.0,PASS
+white,0.8,white,main,.item .title,primary,normal,14.84,14.58,7.0,PASS
+white,0.8,white,main,.quick-add,primary,normal,15.09,13.44,7.0,PASS
+white,0.8,white,main,.item .title,primary,normal,15.12,15.09,7.0,PASS
+white,0.8,white,settings,.settings-label b,primary,normal,15.12,15.12,7.0,PASS
+white,0.8,white,main,.item .title,primary,normal,15.21,15.12,7.0,PASS
+white,0.8,white,settings,.settings-label b,primary,normal,15.24,15.12,7.0,PASS
+white,0.8,white,main,.item .title,primary,normal,15.25,15.24,7.0,PASS
+white,0.8,white,settings,.settings-label b,primary,normal,15.37,15.37,7.0,PASS
+white,0.8,white,settings,.settings-label b,primary,normal,15.37,15.25,7.0,PASS
+white,0.8,white,main,.search-input,primary,normal,15.4,15.37,7.0,PASS
+white,0.8,white,io,.io-card h2,primary,normal,15.4,15.37,7.0,PASS
+white,0.8,white,tags,.tag-view-head h2,primary,normal,15.49,15.4,7.0,PASS
+white,0.8,white,settings,.settings-head h2,primary,normal,15.49,15.4,7.0,PASS
+white,0.8,white,settings,.seg button,secondary,normal,15.52,14.71,4.5,PASS
+white,0.8,white,settings,.seg button.on,primary,normal,15.52,14.71,7.0,PASS
+white,0.8,white,io,.io-btn,primary,normal,15.52,15.39,7.0,PASS
+white,0.8,white,main,.topbar .brand,primary,normal,15.65,15.65,7.0,PASS
+white,0.8,white,detail,.d-title-input,primary,normal,15.65,15.65,7.0,PASS
+white,0.8,white,settings,.settings-tab,secondary,normal,15.65,14.24,4.5,PASS
+white,0.8,white,settings,.settings-tab.active,primary,normal,15.65,14.24,7.0,PASS
+white,0.8,white,io,.field input,primary,normal,15.65,15.65,7.0,PASS
+white,1,black,detail,.code-block-bar,hint,normal,4.29,4.29,3.0,PASS
+white,1,black,main,.item .lang,hint,normal,4.42,4.38,3.0,PASS
+white,1,black,main,.item .lang,hint,normal,4.73,4.73,3.0,PASS
+white,1,black,detail,.dt-picker .dt-group-title,hint,normal,4.73,4.73,3.0,PASS
+white,1,black,settings,.settings-group-title,hint,normal,4.76,4.73,3.0,PASS
+white,1,black,main,.results-head span,hint,normal,4.77,4.77,3.0,PASS
+white,1,black,main,.results-head span,hint,normal,4.77,4.77,3.0,PASS
+white,1,black,main,.item .lang,hint,normal,4.77,4.77,3.0,PASS
+white,1,black,main,.item .lang,hint,normal,4.77,4.77,3.0,PASS
+white,1,black,detail,.dt-picker .dt-group-title,hint,normal,4.77,4.77,3.0,PASS
+white,1,black,main,.sidebar-title,hint,normal,4.8,4.77,3.0,PASS
+white,1,black,detail,.dt-label,hint,normal,4.81,4.76,3.0,PASS
+white,1,black,detail,.dt-picker .dt-group-title,hint,normal,4.81,4.81,3.0,PASS
+white,1,black,settings,.settings-group-title,hint,normal,4.81,4.81,3.0,PASS
+white,1,black,main,.results-head span,hint,normal,4.82,4.82,3.0,PASS
+white,1,black,main,#encBadge,hint,normal,4.85,4.85,3.0,PASS
+white,1,black,main,.statusbar,hint,normal,4.86,4.57,3.0,PASS
+white,1,black,main,.nav-ico,icon,normal,5.39,3.77,3.0,PASS
+white,1,black,detail,.md-body code,secondary,normal,6.46,6.38,4.5,PASS
+white,1,black,settings,.seg button,secondary,normal,6.5,6.5,4.5,PASS
+white,1,black,settings,.seg button,secondary,normal,6.5,6.5,4.5,PASS
+white,1,black,tags,.strip-del,icon,hover,6.5,6.5,3.0,PASS
+white,1,black,settings,.seg button,secondary,normal,6.51,6.5,4.5,PASS
+white,1,black,detail,.md-quote .md-edit,secondary,normal,6.57,6.51,4.5,PASS
+white,1,black,io,.secure-note,secondary,normal,6.57,6.52,4.5,PASS
+white,1,black,settings,.settings-tab,secondary,normal,6.82,6.82,4.5,PASS
+white,1,black,detail,.detail-head .icon,icon,normal,6.87,6.24,3.0,PASS
+white,1,black,main,.nav-item,secondary,normal,6.93,6.8,4.5,PASS
+white,1,black,main,.item .desc,secondary,normal,7.09,7.05,4.5,PASS
+white,1,black,main,.item .desc,secondary,normal,7.11,7.09,4.5,PASS
+white,1,black,main,.nav-item .nav-count,secondary,normal,7.11,7.09,4.5,PASS
+white,1,black,settings,.settings-label span,secondary,normal,7.11,7.09,4.5,PASS
+white,1,black,main,.item .desc,secondary,normal,7.15,7.11,4.5,PASS
+white,1,black,settings,.settings-label span,secondary,normal,7.15,7.11,4.5,PASS
+white,1,black,settings,.range-val,secondary,normal,7.15,7.11,4.5,PASS
+white,1,black,main,.item .desc,secondary,normal,7.17,7.16,4.5,PASS
+white,1,black,settings,.settings-label span,secondary,normal,7.17,7.17,4.5,PASS
+white,1,black,main,.settings-btn,secondary,normal,7.18,6.93,4.5,PASS
+white,1,black,settings,.settings-label span,secondary,normal,7.22,7.22,4.5,PASS
+white,1,black,io,.io-card .sub,secondary,normal,7.22,7.22,4.5,PASS
+white,1,black,io,.field label,secondary,normal,7.22,7.17,4.5,PASS
+white,1,black,detail,.dt-picker .dt-opt,secondary,normal,7.23,7.23,4.5,PASS
+white,1,black,tags,.tag-view-head p,secondary,normal,7.24,7.22,4.5,PASS
+white,1,black,detail,.dt-picker .dt-opt,secondary,normal,7.24,7.24,4.5,PASS
+white,1,black,settings,.settings-head .sub,secondary,normal,7.24,7.22,4.5,PASS
+white,1,black,detail,.md-tools button,secondary,normal,7.29,7.23,4.5,PASS
+white,1,black,detail,.dt-picker .dt-opt,secondary,normal,7.29,7.23,4.5,PASS
+white,1,black,detail,.dt-picker .dt-opt,secondary,normal,7.29,7.24,4.5,PASS
+white,1,black,detail,.dt-picker .dt-opt,secondary,normal,7.29,7.29,4.5,PASS
+white,1,black,detail,.dt-picker .dt-opt,secondary,normal,7.3,7.24,4.5,PASS
+white,1,black,detail,.dt-picker .dt-opt,secondary,normal,7.3,7.29,4.5,PASS
+white,1,black,detail,.dt-picker .dt-opt,secondary,normal,7.34,7.29,4.5,PASS
+white,1,black,main,.tb-btn,secondary,normal,7.36,6.8,4.5,PASS
+white,1,black,main,.kbd,secondary,normal,7.36,7.36,4.5,PASS
+white,1,black,main,.statusbar .k,secondary,normal,7.36,7.36,4.5,PASS
+white,1,black,main,.statusbar .k,secondary,normal,7.36,7.36,4.5,PASS
+white,1,black,main,.statusbar .k,secondary,normal,7.36,7.36,4.5,PASS
+white,1,black,main,.statusbar .k,secondary,normal,7.36,7.36,4.5,PASS
+white,1,black,tags,.tag-view-head .add-tag,secondary,normal,7.36,4.29,4.5,PASS
+white,1,black,detail,.d-desc-input,secondary,normal,7.36,7.36,4.5,PASS
+white,1,black,detail,.md-tools button,secondary,normal,7.36,7.23,4.5,PASS
+white,1,black,detail,.md-tools button,secondary,normal,7.36,7.36,4.5,PASS
+white,1,black,detail,.md-tools button,secondary,normal,7.36,7.18,4.5,PASS
+white,1,black,detail,.md-tools button,secondary,normal,7.36,7.23,4.5,PASS
+white,1,black,detail,.dt-picker .dt-opt,secondary,normal,7.36,7.29,4.5,PASS
+white,1,black,detail,.detail-copy,primary,hover,7.56,7.56,7.0,PASS
+white,1,black,detail,.dt-add,primary,normal,8.09,7.95,7.0,PASS
+white,1,black,detail,.md-tools button,secondary,normal,8.23,8.16,4.5,PASS
+white,1,black,detail,.detail-copy,primary,normal,8.28,8.28,7.0,PASS
+white,1,black,detail,.cb-lang-select,primary,normal,8.3,8.3,7.0,PASS
+white,1,black,detail,.detail-save,primary,normal,8.3,8.3,7.0,PASS
+white,1,black,io,.io-btn,primary,normal,8.3,7.79,7.0,PASS
+white,1,black,io,.io-btn.solid,primary,normal,8.3,7.79,7.0,PASS
+white,1,black,io,.io-btn,primary,hover,8.3,2.22,7.0,PASS
+white,1,black,tags,.strip,chip,normal,8.72,8.01,4.5,PASS
+white,1,black,main,.nav-ico,icon,normal,9.04,8.93,3.0,PASS
+white,1,black,tags,.strip,chip,normal,9.21,8.44,4.5,PASS
+white,1,black,tags,.strip,chip,normal,9.21,8.44,4.5,PASS
+white,1,black,tags,.strip,chip,normal,9.48,8.84,4.5,PASS
+white,1,black,tags,.strip,chip,normal,9.88,9.24,4.5,PASS
+white,1,black,main,.mini-tag,chip,normal,10.23,10.23,4.5,PASS
+white,1,black,tags,.strip,chip,normal,10.56,9.96,4.5,PASS
+white,1,black,tags,.strip,chip,normal,10.6,10.05,4.5,PASS
+white,1,black,detail,.dt-picker .dt-opt,secondary,normal,10.64,10.04,4.5,PASS
+white,1,black,detail,.dt-picker .dt-opt.on,chip,normal,10.64,10.04,4.5,PASS
+white,1,black,tags,.strip,chip,normal,10.73,10.14,4.5,PASS
+white,1,black,main,.mini-tag,chip,normal,10.81,10.81,4.5,PASS
+white,1,black,detail,.dt-chip,chip,normal,10.87,10.16,4.5,PASS
+white,1,black,main,.mini-tag,chip,normal,11.3,11.3,4.5,PASS
+white,1,black,tags,.strip,chip,normal,11.8,11.25,4.5,PASS
+white,1,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+white,1,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+white,1,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+white,1,black,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+white,1,black,detail,.md-p .md-edit,primary,normal,12.78,12.02,7.0,PASS
+white,1,black,detail,.md-body,primary,normal,13.34,12.36,7.0,PASS
+white,1,black,main,.nav-item,secondary,normal,14.18,13.33,4.5,PASS
+white,1,black,main,.nav-item.active,primary,normal,14.18,13.33,7.0,PASS
+white,1,black,tags,.tag-view-head .add-tag,secondary,hover,14.27,5.06,4.5,PASS
+white,1,black,detail,.md-tools button,secondary,hover,14.27,13.9,4.5,PASS
+white,1,black,detail,.close-x,secondary,hover,14.27,14.27,4.5,PASS
+white,1,black,main,.item .title,primary,normal,14.32,14.13,7.0,PASS
+white,1,black,settings,.settings-nav,secondary,normal,14.38,14.32,4.5,PASS
+white,1,black,main,.tb-btn,secondary,normal,14.85,12.74,4.5,PASS
+white,1,black,main,.tb-btn.primary,primary,normal,14.85,12.74,7.0,PASS
+white,1,black,main,.tb-btn,secondary,hover,14.85,7.52,4.5,PASS
+white,1,black,main,.item .title,primary,normal,14.86,14.58,7.0,PASS
+white,1,black,main,.quick-add,primary,normal,15.09,14.93,7.0,PASS
+white,1,black,main,.item .title,primary,normal,15.09,15.0,7.0,PASS
+white,1,black,main,.item .title,primary,normal,15.12,15.12,7.0,PASS
+white,1,black,settings,.settings-label b,primary,normal,15.12,15.09,7.0,PASS
+white,1,black,settings,.settings-label b,primary,normal,15.21,15.12,7.0,PASS
+white,1,black,main,.item .title,primary,normal,15.24,15.12,7.0,PASS
+white,1,black,settings,.settings-label b,primary,normal,15.28,15.25,7.0,PASS
+white,1,black,main,.search-input,primary,normal,15.37,15.37,7.0,PASS
+white,1,black,settings,.settings-label b,primary,normal,15.37,15.37,7.0,PASS
+white,1,black,tags,.tag-view-head h2,primary,normal,15.4,15.4,7.0,PASS
+white,1,black,io,.io-card h2,primary,normal,15.4,15.37,7.0,PASS
+white,1,black,settings,.settings-head h2,primary,normal,15.49,15.4,7.0,PASS
+white,1,black,main,.topbar .brand,primary,normal,15.65,15.65,7.0,PASS
+white,1,black,detail,.d-title-input,primary,normal,15.65,15.65,7.0,PASS
+white,1,black,settings,.settings-tab,secondary,normal,15.65,15.65,4.5,PASS
+white,1,black,settings,.settings-tab.active,primary,normal,15.65,15.65,7.0,PASS
+white,1,black,settings,.seg button,secondary,normal,15.65,15.65,4.5,PASS
+white,1,black,settings,.seg button.on,primary,normal,15.65,15.65,7.0,PASS
+white,1,black,io,.field input,primary,normal,15.65,15.65,7.0,PASS
+white,1,black,io,.io-btn,primary,normal,15.65,15.0,7.0,PASS
+white,1,white,detail,.code-block-bar,hint,normal,4.29,4.29,3.0,PASS
+white,1,white,main,.item .lang,hint,normal,4.42,4.38,3.0,PASS
+white,1,white,main,.item .lang,hint,normal,4.73,4.73,3.0,PASS
+white,1,white,detail,.dt-picker .dt-group-title,hint,normal,4.73,4.73,3.0,PASS
+white,1,white,settings,.settings-group-title,hint,normal,4.76,4.73,3.0,PASS
+white,1,white,main,.results-head span,hint,normal,4.77,4.77,3.0,PASS
+white,1,white,main,.results-head span,hint,normal,4.77,4.77,3.0,PASS
+white,1,white,main,.item .lang,hint,normal,4.77,4.77,3.0,PASS
+white,1,white,main,.item .lang,hint,normal,4.77,4.77,3.0,PASS
+white,1,white,detail,.dt-picker .dt-group-title,hint,normal,4.77,4.77,3.0,PASS
+white,1,white,main,.sidebar-title,hint,normal,4.8,4.77,3.0,PASS
+white,1,white,detail,.dt-label,hint,normal,4.81,4.76,3.0,PASS
+white,1,white,detail,.dt-picker .dt-group-title,hint,normal,4.81,4.81,3.0,PASS
+white,1,white,settings,.settings-group-title,hint,normal,4.81,4.81,3.0,PASS
+white,1,white,main,.results-head span,hint,normal,4.82,4.82,3.0,PASS
+white,1,white,main,#encBadge,hint,normal,4.85,4.85,3.0,PASS
+white,1,white,main,.statusbar,hint,normal,4.86,4.57,3.0,PASS
+white,1,white,main,.nav-ico,icon,normal,5.39,3.77,3.0,PASS
+white,1,white,detail,.md-body code,secondary,normal,6.46,6.38,4.5,PASS
+white,1,white,settings,.seg button,secondary,normal,6.5,6.5,4.5,PASS
+white,1,white,settings,.seg button,secondary,normal,6.5,6.5,4.5,PASS
+white,1,white,tags,.strip-del,icon,hover,6.5,6.5,3.0,PASS
+white,1,white,settings,.seg button,secondary,normal,6.51,6.5,4.5,PASS
+white,1,white,io,.secure-note,secondary,normal,6.56,6.52,4.5,PASS
+white,1,white,detail,.md-quote .md-edit,secondary,normal,6.57,6.51,4.5,PASS
+white,1,white,settings,.settings-tab,secondary,normal,6.82,6.82,4.5,PASS
+white,1,white,detail,.detail-head .icon,icon,normal,6.87,6.24,3.0,PASS
+white,1,white,main,.nav-item,secondary,normal,6.93,6.8,4.5,PASS
+white,1,white,main,.item .desc,secondary,normal,7.09,7.05,4.5,PASS
+white,1,white,main,.settings-btn,secondary,normal,7.1,6.67,4.5,PASS
+white,1,white,main,.item .desc,secondary,normal,7.11,7.09,4.5,PASS
+white,1,white,main,.nav-item .nav-count,secondary,normal,7.11,7.09,4.5,PASS
+white,1,white,settings,.settings-label span,secondary,normal,7.11,7.09,4.5,PASS
+white,1,white,main,.item .desc,secondary,normal,7.15,7.11,4.5,PASS
+white,1,white,settings,.settings-label span,secondary,normal,7.15,7.11,4.5,PASS
+white,1,white,settings,.range-val,secondary,normal,7.15,7.11,4.5,PASS
+white,1,white,main,.item .desc,secondary,normal,7.17,7.16,4.5,PASS
+white,1,white,settings,.settings-label span,secondary,normal,7.17,7.17,4.5,PASS
+white,1,white,settings,.settings-label span,secondary,normal,7.22,7.22,4.5,PASS
+white,1,white,io,.io-card .sub,secondary,normal,7.22,7.22,4.5,PASS
+white,1,white,io,.field label,secondary,normal,7.22,7.17,4.5,PASS
+white,1,white,tags,.tag-view-head p,secondary,normal,7.24,7.22,4.5,PASS
+white,1,white,settings,.settings-head .sub,secondary,normal,7.24,7.22,4.5,PASS
+white,1,white,detail,.dt-picker .dt-opt,secondary,normal,7.29,7.29,4.5,PASS
+white,1,white,detail,.dt-picker .dt-opt,secondary,normal,7.29,7.29,4.5,PASS
+white,1,white,detail,.dt-picker .dt-opt,secondary,normal,7.29,7.29,4.5,PASS
+white,1,white,detail,.dt-picker .dt-opt,secondary,normal,7.29,7.29,4.5,PASS
+white,1,white,detail,.dt-picker .dt-opt,secondary,normal,7.3,7.3,4.5,PASS
+white,1,white,detail,.dt-picker .dt-opt,secondary,normal,7.3,7.29,4.5,PASS
+white,1,white,main,.tb-btn,secondary,normal,7.36,6.51,4.5,PASS
+white,1,white,main,.kbd,secondary,normal,7.36,7.36,4.5,PASS
+white,1,white,main,.statusbar .k,secondary,normal,7.36,7.36,4.5,PASS
+white,1,white,main,.statusbar .k,secondary,normal,7.36,7.36,4.5,PASS
+white,1,white,main,.statusbar .k,secondary,normal,7.36,7.36,4.5,PASS
+white,1,white,main,.statusbar .k,secondary,normal,7.36,7.36,4.5,PASS
+white,1,white,tags,.tag-view-head .add-tag,secondary,normal,7.36,5.78,4.5,PASS
+white,1,white,detail,.d-desc-input,secondary,normal,7.36,7.36,4.5,PASS
+white,1,white,detail,.md-tools button,secondary,normal,7.36,7.36,4.5,PASS
+white,1,white,detail,.md-tools button,secondary,normal,7.36,7.36,4.5,PASS
+white,1,white,detail,.md-tools button,secondary,normal,7.36,7.36,4.5,PASS
+white,1,white,detail,.md-tools button,secondary,normal,7.36,7.36,4.5,PASS
+white,1,white,detail,.md-tools button,secondary,normal,7.36,7.36,4.5,PASS
+white,1,white,detail,.dt-picker .dt-opt,secondary,normal,7.36,7.34,4.5,PASS
+white,1,white,detail,.dt-picker .dt-opt,secondary,normal,7.36,7.29,4.5,PASS
+white,1,white,detail,.dt-picker .dt-opt,secondary,normal,7.36,7.36,4.5,PASS
+white,1,white,detail,.detail-copy,primary,hover,7.56,7.56,7.0,PASS
+white,1,white,detail,.dt-add,primary,normal,8.16,8.09,7.0,PASS
+white,1,white,detail,.detail-copy,primary,normal,8.28,8.28,7.0,PASS
+white,1,white,detail,.md-tools button,secondary,normal,8.3,8.3,4.5,PASS
+white,1,white,detail,.cb-lang-select,primary,normal,8.3,8.3,7.0,PASS
+white,1,white,detail,.detail-save,primary,normal,8.3,8.3,7.0,PASS
+white,1,white,io,.io-btn,primary,normal,8.3,3.88,7.0,PASS
+white,1,white,io,.io-btn.solid,primary,normal,8.3,3.88,7.0,PASS
+white,1,white,io,.io-btn,primary,hover,8.3,1.72,7.0,PASS
+white,1,white,tags,.strip,chip,normal,8.72,8.01,4.5,PASS
+white,1,white,main,.nav-ico,icon,normal,9.04,8.93,3.0,PASS
+white,1,white,tags,.strip,chip,normal,9.14,8.44,4.5,PASS
+white,1,white,tags,.strip,chip,normal,9.21,8.44,4.5,PASS
+white,1,white,tags,.strip,chip,normal,9.46,8.84,4.5,PASS
+white,1,white,tags,.strip,chip,normal,9.88,9.24,4.5,PASS
+white,1,white,main,.mini-tag,chip,normal,10.23,10.23,4.5,PASS
+white,1,white,tags,.strip,chip,normal,10.56,9.95,4.5,PASS
+white,1,white,tags,.strip,chip,normal,10.71,10.07,4.5,PASS
+white,1,white,detail,.dt-picker .dt-opt,secondary,normal,10.72,10.04,4.5,PASS
+white,1,white,detail,.dt-picker .dt-opt.on,chip,normal,10.72,10.04,4.5,PASS
+white,1,white,tags,.strip,chip,normal,10.73,10.11,4.5,PASS
+white,1,white,main,.mini-tag,chip,normal,10.81,10.81,4.5,PASS
+white,1,white,detail,.dt-chip,chip,normal,10.87,10.16,4.5,PASS
+white,1,white,main,.mini-tag,chip,normal,11.3,11.3,4.5,PASS
+white,1,white,tags,.strip,chip,normal,11.78,11.04,4.5,PASS
+white,1,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+white,1,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+white,1,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+white,1,white,main,.mini-tag,chip,normal,12.02,12.02,4.5,PASS
+white,1,white,detail,.md-p .md-edit,primary,normal,12.78,12.02,7.0,PASS
+white,1,white,detail,.md-body,primary,normal,13.34,12.36,7.0,PASS
+white,1,white,main,.nav-item,secondary,normal,14.18,13.33,4.5,PASS
+white,1,white,main,.nav-item.active,primary,normal,14.18,13.33,7.0,PASS
+white,1,white,tags,.tag-view-head .add-tag,secondary,hover,14.27,7.08,4.5,PASS
+white,1,white,detail,.md-tools button,secondary,hover,14.27,9.54,4.5,PASS
+white,1,white,detail,.close-x,secondary,hover,14.27,14.27,4.5,PASS
+white,1,white,main,.item .title,primary,normal,14.32,14.13,7.0,PASS
+white,1,white,settings,.settings-nav,secondary,normal,14.38,14.32,4.5,PASS
+white,1,white,main,.tb-btn,secondary,normal,14.85,11.85,4.5,PASS
+white,1,white,main,.tb-btn.primary,primary,normal,14.85,11.85,7.0,PASS
+white,1,white,main,.tb-btn,secondary,hover,14.85,5.81,4.5,PASS
+white,1,white,main,.item .title,primary,normal,14.86,14.58,7.0,PASS
+white,1,white,main,.quick-add,primary,normal,15.09,14.93,7.0,PASS
+white,1,white,main,.item .title,primary,normal,15.09,15.0,7.0,PASS
+white,1,white,main,.item .title,primary,normal,15.12,15.12,7.0,PASS
+white,1,white,settings,.settings-label b,primary,normal,15.12,15.09,7.0,PASS
+white,1,white,settings,.settings-label b,primary,normal,15.21,15.12,7.0,PASS
+white,1,white,main,.item .title,primary,normal,15.24,15.12,7.0,PASS
+white,1,white,settings,.settings-label b,primary,normal,15.28,15.25,7.0,PASS
+white,1,white,main,.search-input,primary,normal,15.37,15.37,7.0,PASS
+white,1,white,settings,.settings-label b,primary,normal,15.37,15.37,7.0,PASS
+white,1,white,tags,.tag-view-head h2,primary,normal,15.4,15.4,7.0,PASS
+white,1,white,io,.io-card h2,primary,normal,15.4,15.37,7.0,PASS
+white,1,white,settings,.settings-head h2,primary,normal,15.49,15.4,7.0,PASS
+white,1,white,main,.topbar .brand,primary,normal,15.65,15.65,7.0,PASS
+white,1,white,detail,.d-title-input,primary,normal,15.65,15.65,7.0,PASS
+white,1,white,settings,.settings-tab,secondary,normal,15.65,15.65,4.5,PASS
+white,1,white,settings,.settings-tab.active,primary,normal,15.65,15.65,7.0,PASS
+white,1,white,settings,.seg button,secondary,normal,15.65,15.65,4.5,PASS
+white,1,white,settings,.seg button.on,primary,normal,15.65,15.65,7.0,PASS
+white,1,white,io,.field input,primary,normal,15.65,15.65,7.0,PASS
+white,1,white,io,.io-btn,primary,normal,15.65,10.02,7.0,PASS

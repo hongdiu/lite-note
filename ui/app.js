@@ -5,22 +5,22 @@ const IN_SPOTLIGHT = new URLSearchParams(location.search).get("mode")==="spotlig
 let snippets = [], tagGroups = [];
 
 /* ---------- 设置：主题 / 玻璃透明度 / 置顶 / 开机自启，全部由 Rust 侧 config.json 持有 ---------- */
-const DEFAULT_SETTINGS={shortcut:"Ctrl+Alt+K",theme:"light",panelAlpha:1,alwaysOnTop:false,autostart:false};
+const DEFAULT_SETTINGS={shortcut:"Ctrl+Alt+K",theme:"glass",panelAlpha:1,alwaysOnTop:false,autostart:false};
 let appSettings={...DEFAULT_SETTINGS};
 const darkQuery=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
 
-/* 透明度只改背景的 alpha 系数，文字/按钮颜色不受影响（CSS 变量 --panel-a） */
+/* 透明度只改背景的 alpha 系数，文字/按钮颜色不受影响（CSS 变量 --panel-a，地板由各主题色板决定） */
 function applyPanelAlpha(alpha){
   const a=Number.isFinite(alpha)?Math.min(1,Math.max(.6,alpha)):1;
   document.documentElement.style.setProperty("--panel-a",String(a));
 }
-/* 主题：浅色 light / 深色 dark / 跟随系统 system→light|dark，深色落在 body.dark */
+/* 主题：玻璃透亮 glass / 纯白 white / 深色（纯黑） black / 跟随系统 system→white|black */
 function resolvedTheme(theme){
-  if(theme==="system")return darkQuery&&darkQuery.matches?"dark":"light";
-  return theme==="dark"?"dark":"light";
+  if(theme==="system")return darkQuery&&darkQuery.matches?"black":"white";
+  return theme==="white"||theme==="black"?theme:"glass";
 }
 function applyTheme(theme){
-  document.body.classList.toggle("dark",resolvedTheme(theme)==="dark");
+  document.body.dataset.theme=resolvedTheme(theme);
 }
 async function loadSettings(){
   try{
@@ -187,7 +187,7 @@ function renderFilterChip(){
   const chip=$("activeChip");
   if(activeTag==="全部"){chip.style.display="none";chip.innerHTML="";return}
   chip.style.display="inline-flex";
-  chip.innerHTML='<i style="background:'+(tagColors[activeTag]||"var(--accent)")+'"></i>'+esc(activeTag)+' <b>×</b>';
+  chip.innerHTML='<i style="background:'+(tagColors[activeTag]||"var(--ac)")+'"></i>'+esc(activeTag)+' <b>×</b>';
   chip.onclick=()=>{activeTag="全部";selected=0;renderFilterChip();renderResults(true)};
 }
 
@@ -352,10 +352,10 @@ function renderResults(){
     li.className="item"+(i===selected?" active":"");
     const tint=langTint[s.lang]||"#9aa2b4";
     li.innerHTML=
-      '<div class="icon" style="background:linear-gradient(135deg,'+tint+',#ffffffaa)">'+(langIcon[s.lang]||"·")+'</div>'+
+      '<div class="icon" style="--lang-tint:'+tint+'">'+(langIcon[s.lang]||"·")+'</div>'+
       '<div class="body"><div class="title">'+markText(s.title,query.trim())+'</div>'+
       '<div class="desc">'+markText(s.desc,query.trim())+'</div>'+
-      '<div class="meta">'+s.tags.map(t=>'<span class="mini-tag" style="background:'+((tagTint[t]||{}).l1||"rgba(255,255,255,.6)")+'">'+esc(t)+'</span>').join("")+
+      '<div class="meta">'+s.tags.map(t=>'<span class="mini-tag" style="background:'+((tagTint[t]||{}).l1||"var(--s-raised)")+'">'+esc(t)+'</span>').join("")+
       '<span class="lang">'+esc(s.updated)+'</span></div></div>'+
       '<span class="lang">'+esc(s.langName)+'</span><span class="enter">↵</span>';
     li.onmouseenter=()=>{selected=i;document.querySelectorAll(".item").forEach((n,j)=>n.classList.toggle("active",j===i))};
@@ -845,7 +845,7 @@ function openDetail(s,asNew){
   editingSnippet=s;isNew=!!asNew;
   const lang=inferLang(s.content||s.md||s.code||"");
   $("dIcon").textContent=langIcon[lang]||"·";
-  $("dIcon").style.background="linear-gradient(135deg,"+(langTint[lang]||"#9aa2b4")+",#ffffffaa)";
+  $("dIcon").style.setProperty("--lang-tint",langTint[lang]||"#9aa2b4");
   $("dTitleView").style.display=isNew?"none":"block";
   $("dTitleEdit").style.display=isNew?"block":"none";
   $("dTitle").textContent=s.title;$("dDesc").textContent=s.desc;
