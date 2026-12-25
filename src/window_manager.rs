@@ -493,6 +493,12 @@ pub fn setup(app: &AppHandle) {
     // 主窗口启动时还处于隐藏状态，先按主显示器可用工作区摆好初始尺寸与位置，避免首次显示越界
     fit_main_window(app, true);
     let cfg = config::load_config();
+    // 上次退出前开着置顶的，这次启动（窗口仍隐藏）就先把置顶状态设好，避免首次显示时才跳一下
+    if cfg.always_on_top {
+        if let Err(e) = apply_always_on_top(app, true) {
+            eprintln!("恢复窗口置顶失败：{}", e);
+        }
+    }
     if let Err(e) = register_shortcut(app, &cfg.shortcut) {
         eprintln!("全局快捷键注册失败（可在托盘或设置里修改）：{}", e);
     }
@@ -534,6 +540,24 @@ pub fn setup(app: &AppHandle) {
                 _ => {}
             })
             .build(app);
+    }
+}
+
+/// 主窗口与搜索窗统一置顶开关：任一窗口设置失败都返回错误，方便前端提示
+pub fn apply_always_on_top(app: &AppHandle, enabled: bool) -> Result<(), String> {
+    let mut first_err = None;
+    for label in ["main", "spotlight"] {
+        if let Some(window) = app.get_webview_window(label) {
+            if let Err(e) = window.set_always_on_top(enabled) {
+                if first_err.is_none() {
+                    first_err = Some(e.to_string());
+                }
+            }
+        }
+    }
+    match first_err {
+        Some(e) => Err(e),
+        None => Ok(()),
     }
 }
 

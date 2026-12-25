@@ -897,31 +897,116 @@ async function showSpotlightAndSearch(spot, keyword) {
     r7.settingsBtn && r7.winBtns && !r7.topShortcutBtn && r7.hint==="Ctrl+Alt+K",
     JSON.stringify(r7));
   await main.eval(`document.getElementById("settingsBtn").click()`);
-  await sleep(150);
-  const menuOpen = await main.eval(`!document.getElementById("settingsMenu").hidden`);
-  check("点击左下角设置按钮展开设置菜单", menuOpen === true, "menuOpen="+menuOpen);
-  await main.eval(`document.getElementById("settingsShortcut").click()`);
-  await sleep(150);
-  const overlayShown = await main.eval(`document.getElementById("shortcutOverlay").classList.contains("show")`);
-  check("设置菜单中的「全局快捷键」打开快捷键设置", overlayShown === true, "overlay="+overlayShown);
+  await sleep(300);
+  const panel = await main.eval(`(()=>({
+    shown:document.getElementById("settingsOverlay").classList.contains("show"),
+    tabs:[...document.querySelectorAll("#settingsNav .settings-tab")].map(b=>b.dataset.page),
+    active:(document.querySelector("#settingsNav .settings-tab.active")||{}).dataset?.page,
+    generalVisible:!document.querySelector('#settingsOverlay .settings-page[data-page="general"]').hidden,
+    shortcutHidden:document.querySelector('#settingsOverlay .settings-page[data-page="shortcut"]').hidden,
+    hasAlpha:!!document.getElementById("alphaRange"),
+    hasTopmost:!!document.getElementById("topmostToggle"),
+    hasAutostart:!!document.getElementById("autostartToggle"),
+    hasTheme:!!document.getElementById("themeSeg"),
+    noOldMenu:!document.getElementById("settingsMenu") && !document.getElementById("shortcutOverlay")
+  }))()`);
+  check("点设置一次直接打开统一面板：默认「通用」页，且透明度/置顶/自启/主题齐全、旧二级菜单已移除",
+    panel.shown && panel.tabs.join("/")==="general/shortcut" && panel.active==="general" &&
+    panel.generalVisible && panel.shortcutHidden && panel.hasAlpha && panel.hasTopmost &&
+    panel.hasAutostart && panel.hasTheme && panel.noOldMenu,
+    JSON.stringify(panel));
+  await main.eval(`document.querySelector('#settingsNav .settings-tab[data-page="shortcut"]').click()`);
+  await sleep(250);
+  const scPage = await main.eval(`(()=>({
+    visible:!document.querySelector('#settingsOverlay .settings-page[data-page="shortcut"]').hidden,
+    input:document.getElementById("shortcutInput").value
+  }))()`);
+  check("切到「快捷键」页：分页切换且输入框带当前生效的组合键",
+    scPage.visible && scPage.input==="Ctrl+Alt+K", JSON.stringify(scPage));
   await main.eval(`document.getElementById("shortcutInput").value="Ctrl+Alt+J";document.getElementById("shortcutSave").click()`);
-  await sleep(250);
-  const scSaved = await main.eval(`(async()=>({sc:await invoke("get_shortcut"),label:document.getElementById("settingsShortcutValue").textContent,hint:document.getElementById("kbdHint").textContent,closed:!document.getElementById("shortcutOverlay").classList.contains("show")}))()`);
-  check("快捷键修改后保存并同步显示（Ctrl+Alt+J）",
-    scSaved.sc==="Ctrl+Alt+J" && scSaved.label==="Ctrl+Alt+J" && scSaved.hint==="Ctrl+Alt+J" && scSaved.closed,
+  await sleep(300);
+  const scSaved = await main.eval(`(async()=>({sc:await invoke("get_shortcut"),hint:document.getElementById("kbdHint").textContent,closed:!document.getElementById("settingsOverlay").classList.contains("show")}))()`);
+  check("快捷键修改后保存并同步状态栏提示（Ctrl+Alt+J）",
+    scSaved.sc==="Ctrl+Alt+J" && scSaved.hint==="Ctrl+Alt+J" && scSaved.closed,
     JSON.stringify(scSaved));
-  await main.eval(`document.getElementById("settingsBtn").click();document.getElementById("settingsShortcut").click();document.getElementById("shortcutInput").value="Ctrl+Alt+K";document.getElementById("shortcutSave").click()`);
+  await main.eval(`document.getElementById("settingsBtn").click();document.querySelector('#settingsNav .settings-tab[data-page="shortcut"]').click()`);
   await sleep(250);
+  await main.eval(`document.getElementById("shortcutInput").value="Ctrl+Alt+K";document.getElementById("shortcutSave").click()`);
+  await sleep(300);
   const scBack = await main.eval(`invoke("get_shortcut")`);
   check("快捷键恢复默认 Ctrl+Alt+K，不污染环境", scBack === "Ctrl+Alt+K", scBack);
   await main.eval(`window.__origAlert=window.alert;window.__alertMsg="";window.alert=t=>{window.__alertMsg=t}`);
-  await main.eval(`document.getElementById("settingsBtn").click();document.getElementById("settingsShortcut").click();document.getElementById("shortcutInput").value="K";document.getElementById("shortcutSave").click()`);
+  await main.eval(`document.getElementById("settingsBtn").click();document.querySelector('#settingsNav .settings-tab[data-page="shortcut"]').click()`);
   await sleep(250);
-  const invalidRes = await main.eval(`(async()=>({sc:await invoke("get_shortcut"),msg:window.__alertMsg,open:document.getElementById("shortcutOverlay").classList.contains("show")}))()`);
+  await main.eval(`document.getElementById("shortcutInput").value="K";document.getElementById("shortcutSave").click()`);
+  await sleep(300);
+  const invalidRes = await main.eval(`(async()=>({sc:await invoke("get_shortcut"),msg:window.__alertMsg,open:document.getElementById("settingsOverlay").classList.contains("show")}))()`);
   check("非法快捷键（缺少修饰键）被拒绝且原快捷键仍生效",
     invalidRes.sc === "Ctrl+Alt+K" && invalidRes.msg.includes("快捷键设置失败") && invalidRes.open === true,
     JSON.stringify(invalidRes));
-  await main.eval(`window.alert=window.__origAlert;document.getElementById("shortcutOverlay").classList.remove("show")`);
+  await main.eval(`window.alert=window.__origAlert;document.getElementById("settingsOverlay").classList.remove("show")`);
+
+  /* 第十二轮：设置面板分页 + 窗口透明度（玻璃背景 alpha）+ 主题（浅色 / 深色 / 跟随系统） */
+  const alphaLive = await main.eval(`(()=>{
+    document.getElementById("settingsBtn").click();
+    const shell=document.querySelector(".app-shell");
+    const r=document.getElementById("alphaRange");
+    r.value="70";r.dispatchEvent(new Event("input",{bubbles:true}));
+    const cs=getComputedStyle(shell);
+    return {
+      panelA:getComputedStyle(document.documentElement).getPropertyValue("--panel-a").trim(),
+      label:document.getElementById("alphaVal").textContent,
+      bg:cs.backgroundImage,
+      shadow:cs.boxShadow
+    };
+  })()`);
+  await sleep(250);
+  const outerShadow = !alphaLive.shadow || alphaLive.shadow === "none"
+    ? [] : alphaLive.shadow.split(/,(?![^()]*\))/).map(s=>s.trim()).filter(s=>s && !/inset/.test(s));
+  check("拖动透明度滑杆实时生效：--panel-a=0.7、读数 70%、玻璃 alpha 变小、窗口级无外投影",
+    alphaLive.panelA==="0.7" && alphaLive.label==="70%" &&
+    alphaLive.bg.includes("0.435") && outerShadow.length === 0,
+    JSON.stringify(alphaLive).slice(0, 400));
+  await main.eval(`(()=>{const r=document.getElementById("alphaRange");r.dispatchEvent(new Event("change",{bubbles:true}))})()`);
+  await sleep(400);
+  const alphaSaved = await main.eval(`(async()=>({s:(await invoke("get_settings")).panelAlpha}))()`);
+  check("松手后透明度写入 config.json", Number(alphaSaved.s)===0.7, JSON.stringify(alphaSaved));
+
+  /* 决策 4：透明度同时作用于独立搜索窗（搜索窗是独立 webview，打开时重读设置后同步） */
+  await callInvoke(spot, "show_spotlight");
+  await sleep(800);
+  const spotAlpha = await spot.eval(`({
+    panelA:getComputedStyle(document.documentElement).getPropertyValue("--panel-a").trim(),
+    bg:getComputedStyle(document.querySelector(".app-shell")).backgroundImage
+  })`);
+  await callInvoke(spot, "hide_spotlight");
+  await sleep(350);
+  check("透明度同步到独立搜索窗：--panel-a=0.7 且玻璃白 alpha 降到 0.43 档",
+    spotAlpha.panelA==="0.7" && /rgba\(255, 255, 255, 0\.43/.test(spotAlpha.bg),
+    JSON.stringify(spotAlpha).slice(0,300));
+  /* 主题三档（浅色 / 深色 / 跟随系统），深色落在 body.dark */
+  const themeDark = await main.eval(`(()=>{
+    document.querySelector('#themeSeg button[data-theme="dark"]').click();
+    return {hasDark:document.body.classList.contains("dark")};
+  })()`);
+  await sleep(350);
+  const themeSaved = await main.eval(`(async()=>({theme:(await invoke("get_settings")).theme}))()`);
+  check("切深色即时生效并持久化",
+    themeDark.hasDark===true && themeSaved.theme==="dark",
+    JSON.stringify({themeDark,themeSaved}));
+  await main.eval(`document.querySelector('#themeSeg button[data-theme="light"]').click()`);
+  await sleep(250);
+  await main.eval(`(()=>{const r=document.getElementById("alphaRange");r.value="100";r.dispatchEvent(new Event("input",{bubbles:true}));r.dispatchEvent(new Event("change",{bubbles:true}))})()`);
+  await sleep(400);
+  const restoredLook = await main.eval(`(async()=>({theme:(await invoke("get_settings")).theme,alpha:(await invoke("get_settings")).panelAlpha,
+    panelA:getComputedStyle(document.documentElement).getPropertyValue("--panel-a").trim(),
+    dark:document.body.classList.contains("dark")}))()`);
+  check("主题与透明度恢复默认（light / 100%），不污染环境",
+    restoredLook.theme==="light" && Number(restoredLook.alpha)===1 && restoredLook.panelA==="1" &&
+    restoredLook.dark===false,
+    JSON.stringify(restoredLook));
+  await main.eval(`document.getElementById("settingsOverlay").classList.remove("show")`);
+  await sleep(150);
   const contentRound = await main.eval(`(()=>{
     openDetail(snippets[0]);
     const d=document.querySelector("#detailOverlay .detail"), cs=getComputedStyle(d);
@@ -999,15 +1084,17 @@ async function showSpotlightAndSearch(spot, keyword) {
   await main.eval(`(()=>{snippets=window.__r8Orig;renderResults(true);document.getElementById("results").scrollTop=0})()`);
 
   await main.eval(`document.getElementById("settingsBtn").click()`);
-  await sleep(120);
-  const r8menu = await main.eval(`(()=>{
-    const m=document.getElementById("settingsMenu"), r=m.getBoundingClientRect(), s=document.querySelector(".app-shell").getBoundingClientRect();
-    const it=document.getElementById("settingsShortcut").getBoundingClientRect();
-    return {hidden:m.hidden, insideShell:r.top>=s.top&&r.bottom<=s.bottom&&it.bottom<=s.bottom};
+  await sleep(250);
+  const r8panel = await main.eval(`(()=>{
+    const ov=document.getElementById("settingsOverlay"), c=ov.querySelector(".settings-card");
+    const r=c.getBoundingClientRect(), s=document.querySelector(".app-shell").getBoundingClientRect();
+    const nav=document.querySelector(".settings-nav").getBoundingClientRect();
+    return {shown:ov.classList.contains("show"), insideShell:r.top>=s.top&&r.bottom<=s.bottom&&r.left>=s.left&&r.right<=s.right,
+      navInside:nav.top>=r.top&&nav.bottom<=r.bottom, w:Math.round(r.width), h:Math.round(r.height)};
   })()`);
-  check("设置菜单展开后仍完整位于圆角窗口内（未被裁切）",
-    !r8menu.hidden && r8menu.insideShell, JSON.stringify(r8menu));
-  await main.eval(`document.getElementById("settingsBtn").click()`);
+  check("设置面板完整落在圆角窗口内（分页栏与内容都不被裁切）",
+    r8panel.shown && r8panel.insideShell && r8panel.navInside, JSON.stringify(r8panel));
+  await main.eval(`document.getElementById("settingsOverlay").classList.remove("show")`);
   await main.eval(`setView("tags")`);
   await sleep(150);
   await main.eval(`(()=>{

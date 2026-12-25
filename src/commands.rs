@@ -4,6 +4,8 @@ use std::time::SystemTime;
 
 use tauri::{Manager, State};
 
+use tauri_plugin_autostart::ManagerExt as _;
+
 use crate::lite_core::{
     crypto::{decrypt_library, encrypt_library},
     markdown::copy_markdown_body,
@@ -120,6 +122,70 @@ pub fn get_shortcut() -> String {
 #[tauri::command]
 pub fn set_shortcut(value: String, app: tauri::AppHandle) -> Result<String, String> {
     crate::window_manager::rebind(&app, &value)
+}
+
+/// 前端设置面板读取的全部可调项；`autostart` 以系统注册状态为准，不落进 config.json
+#[derive(Debug, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Settings {
+    pub shortcut: String,
+    pub theme: String,
+    pub panel_alpha: f64,
+    pub always_on_top: bool,
+    pub autostart: bool,
+}
+
+#[tauri::command]
+pub fn get_settings(app: tauri::AppHandle) -> Settings {
+    let cfg = crate::config::load_config();
+    Settings {
+        shortcut: cfg.shortcut,
+        theme: crate::config::normalize_theme(&cfg.theme),
+        panel_alpha: crate::config::clamp_panel_alpha(cfg.panel_alpha),
+        always_on_top: cfg.always_on_top,
+        autostart: app.autolaunch().is_enabled().unwrap_or(false),
+    }
+}
+
+#[tauri::command]
+pub fn set_theme(theme: String) -> Result<String, String> {
+    let theme = crate::config::normalize_theme(&theme);
+    let mut cfg = crate::config::load_config();
+    cfg.theme = theme.clone();
+    crate::config::save_config(&cfg)?;
+    Ok(theme)
+}
+
+#[tauri::command]
+pub fn set_panel_alpha(alpha: f64) -> Result<f64, String> {
+    let alpha = crate::config::clamp_panel_alpha(alpha);
+    let mut cfg = crate::config::load_config();
+    cfg.panel_alpha = alpha;
+    crate::config::save_config(&cfg)?;
+    Ok(alpha)
+}
+
+#[tauri::command]
+pub fn set_always_on_top(enabled: bool, app: tauri::AppHandle) -> Result<(), String> {
+    crate::window_manager::apply_always_on_top(&app, enabled)?;
+    let mut cfg = crate::config::load_config();
+    cfg.always_on_top = enabled;
+    crate::config::save_config(&cfg)
+}
+
+#[tauri::command]
+pub fn set_autostart(enabled: bool, app: tauri::AppHandle) -> Result<bool, String> {
+    let manager = app.autolaunch();
+    if enabled {
+        manager
+            .enable()
+            .map_err(|e| format!("开启开机自启失败：{}", e))?;
+    } else {
+        manager
+            .disable()
+            .map_err(|e| format!("关闭开机自启失败：{}", e))?;
+    }
+    manager.is_enabled().map_err(|e| e.to_string())
 }
 
 #[tauri::command]

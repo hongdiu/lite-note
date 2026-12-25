@@ -61,13 +61,8 @@
   </div>
 
   <div class="statusbar">
-    <div class="settings-wrap" id="settingsWrap">
+    <div class="settings-wrap">
       <button class="settings-btn" id="settingsBtn" type="button" title="设置">⚙ 设置</button>
-      <div class="settings-menu" id="settingsMenu" hidden>
-        <button class="settings-item" id="settingsShortcut" type="button">
-          <span>全局快捷键</span><span class="settings-kbd" id="settingsShortcutValue">Ctrl+Alt+K</span>
-        </button>
-      </div>
     </div>
     <span><span class="k">↑↓</span>选择</span>
     <span><span class="k">↵</span>打开</span>
@@ -137,15 +132,62 @@
   </div>
 </div>
 
-<!-- 全局快捷键设置 -->
-<div class="overlay" id="shortcutOverlay">
-  <div class="detail io-card">
-    <button class="close-x" data-close="shortcutOverlay" style="float:right">×</button>
-    <h2>全局快捷键</h2>
-    <p class="sub">程序在后台时按此组合键唤起搜索。支持 Ctrl / Alt / Shift + K / J / Space。</p>
-    <div class="field"><label>快捷键组合</label><input type="text" id="shortcutInput" placeholder="Ctrl+Alt+K"></div>
-    <div class="io-row"><button class="io-btn solid" id="shortcutSave">保存快捷键</button></div>
-    <div class="secure-note">托盘图标也可随时唤起搜索，避免快捷键被其他软件占用。</div>
+<!-- 统一设置面板：左侧分页 + 右侧内容；所有偏好即时生效并自动保存 -->
+<div class="overlay" id="settingsOverlay">
+  <div class="detail settings-card">
+    <button class="close-x" data-close="settingsOverlay">×</button>
+    <div class="settings-head">
+      <h2>设置</h2>
+      <p class="sub">改动即时生效并自动保存</p>
+    </div>
+    <div class="settings-body">
+      <nav class="settings-nav" id="settingsNav">
+        <button class="settings-tab active" type="button" data-page="general">通用</button>
+        <button class="settings-tab" type="button" data-page="shortcut">快捷键</button>
+      </nav>
+      <div class="settings-pages">
+        <section class="settings-page" data-page="general">
+          <div class="settings-group">
+            <div class="settings-group-title">外观</div>
+            <div class="settings-row">
+              <div class="settings-label"><b>主题</b><span>浅色即当前的透亮观感，可自由调到很透；深色为保证文字清晰保留较高不透明度；跟随系统会随 Windows 深浅色切换</span></div>
+              <div class="seg" id="themeSeg">
+                <button type="button" data-theme="light">浅色</button>
+                <button type="button" data-theme="dark">深色</button>
+                <button type="button" data-theme="system">跟随系统</button>
+              </div>
+            </div>
+            <div class="settings-row">
+              <div class="settings-label"><b>窗口透明度</b><span>只调背景，文字与按钮保持清晰；主页面、内容页、设置与导入导出同时生效</span></div>
+              <div class="range-wrap">
+                <input type="range" id="alphaRange" min="60" max="100" step="5" value="100" aria-label="窗口透明度">
+                <span class="range-val" id="alphaVal">100%</span>
+              </div>
+            </div>
+          </div>
+          <div class="settings-group">
+            <div class="settings-group-title">窗口与启动</div>
+            <div class="settings-row">
+              <div class="settings-label"><b>窗口置顶</b><span>主页面与搜索窗始终浮在其他程序上方</span></div>
+              <label class="switch"><input type="checkbox" id="topmostToggle"><span></span></label>
+            </div>
+            <div class="settings-row">
+              <div class="settings-label"><b>开机自启</b><span>登录 Windows 后自动待命在托盘，不弹窗打扰</span></div>
+              <label class="switch"><input type="checkbox" id="autostartToggle"><span></span></label>
+            </div>
+          </div>
+        </section>
+        <section class="settings-page" data-page="shortcut" hidden>
+          <div class="settings-group">
+            <div class="settings-group-title">全局快捷键</div>
+            <p class="settings-tip">程序在后台时按此组合键唤起搜索。支持 Ctrl / Alt / Shift + K / J / Space。</p>
+            <div class="field"><label>快捷键组合</label><input type="text" id="shortcutInput" placeholder="Ctrl+Alt+K"></div>
+            <div class="io-row"><button class="io-btn solid" id="shortcutSave">保存快捷键</button></div>
+            <div class="secure-note">托盘图标也可随时唤起搜索，避免快捷键被其他软件占用。</div>
+          </div>
+        </section>
+      </div>
+    </div>
   </div>
 </div>
 

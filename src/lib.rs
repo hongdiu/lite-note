@@ -23,6 +23,11 @@ pub fn run() {
             window_manager::show_spotlight(app);
         }))
         .plugin(tauri_plugin_global_shortcut::Builder::new().build())
+        // 开机自启：交给系统（Windows 写 HKCU 的 Run 项），开关状态以系统注册表为准
+        .plugin(tauri_plugin_autostart::init(
+            tauri_plugin_autostart::MacosLauncher::LaunchAgent,
+            None,
+        ))
         .manage(commands::AppState {
             data_path: Mutex::new(data_path),
             pending_open: Mutex::new(None),
@@ -60,6 +65,11 @@ pub fn run() {
             commands::copy_markdown_text,
             commands::get_shortcut,
             commands::set_shortcut,
+            commands::get_settings,
+            commands::set_theme,
+            commands::set_panel_alpha,
+            commands::set_always_on_top,
+            commands::set_autostart,
             commands::show_spotlight,
             commands::hide_spotlight,
             commands::open_in_main,

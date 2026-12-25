@@ -4,6 +4,48 @@ const listen = window.__TAURI__?.event?.listen || (async () => () => {});
 const IN_SPOTLIGHT = new URLSearchParams(location.search).get("mode")==="spotlight";
 let snippets = [], tagGroups = [];
 
+/* ---------- 设置：主题 / 玻璃透明度 / 置顶 / 开机自启，全部由 Rust 侧 config.json 持有 ---------- */
+const DEFAULT_SETTINGS={shortcut:"Ctrl+Alt+K",theme:"light",panelAlpha:1,alwaysOnTop:false,autostart:false};
+let appSettings={...DEFAULT_SETTINGS};
+const darkQuery=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
+
+/* 透明度只改背景的 alpha 系数，文字/按钮颜色不受影响（CSS 变量 --panel-a） */
+function applyPanelAlpha(alpha){
+  const a=Number.isFinite(alpha)?Math.min(1,Math.max(.6,alpha)):1;
+  document.documentElement.style.setProperty("--panel-a",String(a));
+}
+/* 主题：浅色 light / 深色 dark / 跟随系统 system→light|dark，深色落在 body.dark */
+function resolvedTheme(theme){
+  if(theme==="system")return darkQuery&&darkQuery.matches?"dark":"light";
+  return theme==="dark"?"dark":"light";
+}
+function applyTheme(theme){
+  document.body.classList.toggle("dark",resolvedTheme(theme)==="dark");
+}
+async function loadSettings(){
+  try{
+    const s=await invoke("get_settings");
+    if(s)appSettings={...appSettings,...s};
+  }catch(e){console.error("读取设置失败",e)}
+  applyTheme(appSettings.theme);
+  applyPanelAlpha(appSettings.panelAlpha);
+  syncSettingsUI();
+}
+/* 把当前设置写回面板控件；两个窗口共用同一份 HTML，搜索窗里这些控件虽不可见但存在，照常同步即可 */
+function syncSettingsUI(){
+  const seg=$("themeSeg");
+  if(!seg)return;
+  seg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.theme===appSettings.theme));
+  const r=$("alphaRange"), v=$("alphaVal");
+  r.value=String(Math.round(appSettings.panelAlpha*100));
+  v.textContent=r.value+"%";
+  $("topmostToggle").checked=!!appSettings.alwaysOnTop;
+  $("autostartToggle").checked=!!appSettings.autostart;
+}
+if(darkQuery&&darkQuery.addEventListener){
+  darkQuery.addEventListener("change",()=>{if(appSettings.theme==="system")applyTheme("system")});
+}
+
 function syncTagColors(){
   colorCursor=0;
   for(const k in tagColors)delete tagColors[k];
@@ -13,22 +55,19 @@ function syncTagColors(){
   snippets.forEach(s=>s.tags.forEach(add));
 }
 async function bootstrap(){
-  let sc=null;
+  // 先应用主题与透明度再渲染，避免启动瞬间先亮后透/先浅后深地闪一下
+  await loadSettings();
   try{
-    const [lib,shortcut]=await Promise.all([
-      invoke("load_data"),
-      IN_SPOTLIGHT?Promise.resolve(null):invoke("get_shortcut").catch(()=>null)
-    ]);
+    const lib=await invoke("load_data");
     if(lib&&Array.isArray(lib.snippets)){
       snippets=lib.snippets;
       tagGroups=lib.tagGroups||[];
     }
-    sc=shortcut;
   }catch(e){console.error("加载本地数据失败",e);alert("加载本地数据失败："+e)}
   syncTagColors();
   setView("snippets");
   setMode(IN_SPOTLIGHT?"spotlight":"window");
-  if(!IN_SPOTLIGHT&&sc){$("settingsShortcutValue").textContent=sc;$("kbdHint").textContent=sc}
+  if(!IN_SPOTLIGHT)$("kbdHint").textContent=appSettings.shortcut;
 }
 async function reloadLibrary(){
   try{
@@ -916,11 +955,10 @@ document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{
 });
 $("detailOverlay").onclick=e=>{if(e.target===$("detailOverlay")){closeDetail();leaveDetailView()}};
 $("ioOverlay").onclick=e=>{if(e.target===$("ioOverlay"))$("ioOverlay").classList.remove("show")};
+$("settingsOverlay").onclick=e=>{if(e.target===$("settingsOverlay"))$("settingsOverlay").classList.remove("show")};
 document.addEventListener("click",e=>{
   const editor=$("dTagEditor");
   if(editor&&!editor.contains(e.target))$("dTagPicker").hidden=true;
-  const wrap=$("settingsWrap");
-  if(wrap&&!wrap.contains(e.target))$("settingsMenu").hidden=true;
 });
 
 bindEditorScopeEvents();
@@ -945,13 +983,13 @@ document.addEventListener("keydown",e=>{
   if((e.metaKey||e.ctrlKey)&&k==="n"){e.preventDefault();handleQuickAdd();return}
   if(e.key==="Escape"){
     if(IN_SPOTLIGHT){invoke("hide_spotlight");return}
-    if(!$("settingsMenu").hidden){$("settingsMenu").hidden=true;return}
+    // 顺序：设置面板 → 详情 → 导入导出，逐级关闭，最后一层才清空搜索
+    if($("settingsOverlay").classList.contains("show")){$("settingsOverlay").classList.remove("show");return}
     if($("detailOverlay").classList.contains("show")){closeDetail();leaveDetailView();return}
     if($("ioOverlay").classList.contains("show")){$("ioOverlay").classList.remove("show");return}
-    if($("shortcutOverlay").classList.contains("show")){$("shortcutOverlay").classList.remove("show");return}
     query="";$("search").value="";renderResults(true);return;
   }
-  if(!IN_SPOTLIGHT&&($("detailOverlay").classList.contains("show")||$("ioOverlay").classList.contains("show")||$("shortcutOverlay").classList.contains("show")))return;
+  if(!IN_SPOTLIGHT&&($("detailOverlay").classList.contains("show")||$("ioOverlay").classList.contains("show")||$("settingsOverlay").classList.contains("show")))return;
   if(view!=="snippets"){if(IN_SPOTLIGHT)setView("snippets");else return}
   if(e.key==="ArrowDown"||e.key==="ArrowUp"){
     e.preventDefault();const list=filtered();if(!list.length)return;
@@ -1001,31 +1039,104 @@ $("importFile").onchange=async e=>{
   }catch(err){alert("导入失败："+err)}
 };
 
-$("settingsBtn").onclick=e=>{
-  e.stopPropagation();
-  const m=$("settingsMenu");m.hidden=!m.hidden;
+$("settingsBtn").onclick=()=>openSettings("general");
+// 分页：只切换显示，不销毁内容，来回切换保留当前输入
+function switchSettingsPage(page){
+  document.querySelectorAll("#settingsNav .settings-tab").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+  document.querySelectorAll("#settingsOverlay .settings-page").forEach(s=>{s.hidden=s.dataset.page!==page});
+}
+async function openSettings(page){
+  syncSettingsUI();
+  if(page==="shortcut")await fillShortcutField();
+  switchSettingsPage(page);
+  $("settingsOverlay").classList.add("show");
+}
+/* 打开快捷键页时把输入框填成当前生效的组合键，用户直接在上面改 */
+async function fillShortcutField(){
+  try{const sc=await invoke("get_shortcut");appSettings.shortcut=sc||appSettings.shortcut}catch(e){}
+  $("shortcutInput").value=appSettings.shortcut;
+}
+document.querySelectorAll("#settingsNav .settings-tab").forEach(b=>{
+  b.onclick=async()=>{
+    if(b.dataset.page==="shortcut")await fillShortcutField();
+    switchSettingsPage(b.dataset.page);
+  };
+});
+
+$("themeSeg").querySelectorAll("button").forEach(b=>{
+  b.onclick=async()=>{
+    const prev=appSettings.theme;
+    appSettings.theme=b.dataset.theme;
+    applyTheme(appSettings.theme);
+    syncSettingsUI();
+    try{appSettings.theme=await invoke("set_theme",{theme:appSettings.theme})}
+    catch(e){appSettings.theme=prev;applyTheme(prev);syncSettingsUI();alert("主题设置失败："+e)}
+  };
+});
+
+// 拖动时只改 CSS 变量（实时预览），松手才落盘
+$("alphaRange").oninput=e=>{
+  const pct=Number(e.target.value);
+  $("alphaVal").textContent=pct+"%";
+  applyPanelAlpha(pct/100);
 };
-$("settingsShortcut").onclick=async()=>{
-  $("settingsMenu").hidden=true;
-  try{const sc=await invoke("get_shortcut");$("shortcutInput").value=sc||"Ctrl+Alt+K"}catch(e){$("shortcutInput").value="Ctrl+Alt+K"}
-  $("shortcutOverlay").classList.add("show");
+$("alphaRange").onchange=async e=>{
+  const alpha=Number(e.target.value)/100;
+  try{
+    const saved=await invoke("set_panel_alpha",{alpha});
+    appSettings.panelAlpha=saved;
+    applyPanelAlpha(saved);
+  }catch(err){
+    appSettings.panelAlpha=DEFAULT_SETTINGS.panelAlpha;
+    applyPanelAlpha(appSettings.panelAlpha);
+    alert("透明度保存失败："+err);
+  }
+  syncSettingsUI();
 };
+
+$("topmostToggle").onchange=async e=>{
+  const enabled=e.target.checked;
+  try{
+    await invoke("set_always_on_top",{enabled});
+    appSettings.alwaysOnTop=enabled;
+  }catch(err){
+    e.target.checked=!enabled;
+    appSettings.alwaysOnTop=!enabled;
+    alert("窗口置顶设置失败："+err);
+  }
+};
+
+$("autostartToggle").onchange=async e=>{
+  const enabled=e.target.checked;
+  try{
+    appSettings.autostart=await invoke("set_autostart",{enabled});
+  }catch(err){
+    e.target.checked=!enabled;
+    appSettings.autostart=!enabled;
+    alert("开机自启设置失败："+err);
+  }
+  syncSettingsUI();
+};
+
 $("shortcutSave").onclick=async()=>{
   try{
     const sc=await invoke("set_shortcut",{value:$("shortcutInput").value.trim()});
-    $("settingsShortcutValue").textContent=sc;$("kbdHint").textContent=sc;
-    $("shortcutOverlay").classList.remove("show");
+    appSettings.shortcut=sc;$("kbdHint").textContent=sc;
+    $("settingsOverlay").classList.remove("show");
   }catch(err){alert("快捷键设置失败："+err)}
 };
 
 if(IN_SPOTLIGHT){
   listen("spotlight-opened",async()=>{
     await reloadLibrary();
+    // 主窗口里刚改过的主题/透明度要同步过来（搜索窗是独立 webview，启动时读到的是旧配置）
+    await loadSettings();
     query="";$("search").value="";selected=0;renderResults();$("search").focus();$("search").select();
   });
   /* 从内容页按 Esc 退回简洁面板：保留上次搜索词与结果，刷新数据后把焦点放回搜索框 */
   listen("spotlight-restored",async()=>{
     await reloadLibrary();
+    await loadSettings();
     selected=Math.max(0,Math.min(selected,filtered().length-1));
     renderResults();
     $("search").focus();$("search").select();
@@ -1072,8 +1183,7 @@ if(IN_SPOTLIGHT){
     contentOnly=false;
     document.body.classList.remove("content-only");
     $("ioOverlay").classList.remove("show");
-    $("shortcutOverlay").classList.remove("show");
-    $("settingsMenu").hidden=true;
+    $("settingsOverlay").classList.remove("show");
     renderResults(true);
   }
   async function drainPendingFromRust(){
