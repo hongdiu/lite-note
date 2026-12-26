@@ -16,3 +16,6 @@ AGENTS.md
 # 临时文件
 *.tmp
 *.log
+
+# docs 下的截图只在本地留存，不入库（历史中已清除）
+/docs/**/*.png
