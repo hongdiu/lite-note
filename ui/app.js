@@ -897,6 +897,8 @@ let mode="window";
 function setMode(m){
   mode=m;
   document.body.classList.toggle("spotlight",m==="spotlight");
+  // 搜索窗与主窗口共用同一份页面，<body> 默认带 safe-hidden（主窗口隐藏态底图）；搜索窗必须摘掉它，否则面板被隐藏
+  if(m==="spotlight")document.body.classList.remove("safe-hidden");
   document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("on",x.dataset.mode===m));
   if(m==="spotlight")setView("snippets");
 }

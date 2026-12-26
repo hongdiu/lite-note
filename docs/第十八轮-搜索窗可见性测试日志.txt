@@ -1,0 +1,10 @@
+PASS | 搜索窗加载完成：进入 spotlight 模式且结果已渲染 | {"bodyClass":"spotlight","safeHidden":false,"spotlight":true,"shellDisplay":"block","shellW":734,"shellH":469,"searchDisplay":"block","searchW":616,"results":2}
+PASS | 搜索窗可见：body 已移除 safe-hidden，面板与搜索框真实占据尺寸 | {"bodyClass":"spotlight","safeHidden":false,"spotlight":true,"shellDisplay":"block","shellW":734,"shellH":469,"searchDisplay":"block","searchW":616,"results":2}
+PASS | 搜索窗可用：输入关键词后结果被正确过滤 | {"results":1}
+PASS | 保险规则：搜索窗带 safe-hidden 时面板仍可见（隐藏样式不作用于 spotlight） | {"shellDisplay":"block","shellW":734}
+PASS | 反复切换模式后搜索窗仍可见，且未注册主窗口隐藏事件 | {"safeHidden":false,"hasMainHideListener":false,"hasRestoreListener":false,"shellDisplay":"block"}
+PASS | 搜索窗点记录：只请求主窗口打开，搜索窗面板保持可见 | {"opens":1,"safeHidden":false,"shellDisplay":"block"}
+PASS | 主窗口默认仍为隐藏态：带 safe-hidden 且主界面不显示 | {"bodyClass":"safe-hidden","safeHidden":true,"spotlight":false,"shellDisplay":"none","shellW":0,"shellH":0,"searchDisplay":"block","searchW":0,"results":2}
+PASS | 主窗口收到托盘打开主页面事件：移除 safe-hidden 且主界面恢复显示 | {"hasShowHome":true,"safeHidden":false,"shellDisplay":"flex","shellW":734}
+
+合计 8 项：通过 8，失败 0

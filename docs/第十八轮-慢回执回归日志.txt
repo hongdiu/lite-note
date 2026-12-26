@@ -1,0 +1,10 @@
+PASS | 正常路径：详情渲染完成后恰好回执一次 present_main | {"present":1,"opens":1,"detailShown":true,"title":"useDebounce 防抖钩子","contentOnly":true,"shellDisplay":"none","loads":1}
+PASS | 正常路径：仅内容页模式，主页面彻底隐藏 | {"present":1,"opens":1,"detailShown":true,"title":"useDebounce 防抖钩子","contentOnly":true,"shellDisplay":"none","loads":1}
+PASS | 慢路径 300ms：尚未刷新出数据时未显示主窗口 | {"present":0,"opens":0,"detailShown":false,"title":"useDebounce 防抖钩子","contentOnly":true,"shellDisplay":"none","loads":1}
+PASS | 慢路径 600ms：收到重发通知仍未提前显示主窗口 | {"present":0,"opens":0,"detailShown":false,"title":"useDebounce 防抖钩子","contentOnly":true,"shellDisplay":"none","loads":1}
+PASS | 慢路径 950ms：数据刷新后打开详情并回执一次 present_main | {"present":1,"opens":1,"detailShown":true,"title":"useDebounce 防抖钩子","contentOnly":true,"shellDisplay":"none","loads":1}
+PASS | 慢路径：只刷新一次数据、详情只打开一次 | {"present":1,"opens":1,"detailShown":true,"title":"useDebounce 防抖钩子","contentOnly":true,"shellDisplay":"none","loads":1}
+PASS | 慢路径 1200ms：后续重发只催回执、不重复渲染详情 | {"present":2,"opens":1,"detailShown":true,"title":"useDebounce 防抖钩子","contentOnly":true,"shellDisplay":"none","loads":1}
+PASS | 找不到记录时刷新后仍不回执显示主窗口 | {"present":0,"opens":0,"detailShown":false,"title":"useDebounce 防抖钩子","contentOnly":true,"shellDisplay":"none","loads":2}
+
+合计 8 项：通过 8，失败 0

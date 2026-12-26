@@ -1,0 +1,26 @@
+============================================================
+ Lite Note - One-click Windows Package
+============================================================
+[1/4] Version: 0.1.0
+[2/4] Building release binary ...
+   Compiling lite-note v0.1.0 (D:\AIPlay\workspace\code-note)
+    Finished `release` profile [optimized] target(s) in 6m 10s
+[3/4] Creating portable zip ...
+[OK] Portable zip created.
+[4/4] Building NSIS installer ...
+        Info Patching D:\AIPlay\workspace\code-note\target\release\lite-note.exe with bundle type information: nsis
+        Info Target: x64
+     Running makensis to produce D:\AIPlay\workspace\code-note\target\release\bundle\nsis\Lite Note_0.1.0_x64-setup.exe
+    Finished 1 bundle at:
+        D:\AIPlay\workspace\code-note\target\release\bundle\nsis\Lite Note_0.1.0_x64-setup.exe (2.15 MiB)
+
+============================================================
+ Deliverables in D:\AIPlay\workspace\code-note\dist
+============================================================
+D:\AIPlay\workspace\code-note\dist\Lite Note_0.1.0_x64-setup.exe  (2,258,318 bytes)
+D:\AIPlay\workspace\code-note\dist\LiteNote-0.1.0-win64.zip  (3,070,987 bytes)
+
+[OK] NSIS installer: Lite Note_0.1.0_x64-setup.exe
+[OK] Portable zip:   LiteNote-0.1.0-win64.zip
+
+Note: unpack the zip and run lite-note.exe directly, or run the setup.exe to install.

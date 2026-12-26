@@ -569,8 +569,8 @@ body.spotlight .item .desc{margin-top:2px}
 body.detail-open .app-shell{display:none}
 /* 仅内容页模式（搜索打开）：主页面永不出现；详情右上角保留唯一关闭按钮 */
 body.content-only .app-shell{display:none}
-/* 隐藏态安全底图：主窗口收起时先擦掉主页面，系统缓存的旧帧不含主界面列表 */
-body.safe-hidden .app-shell{display:none}
+/* 隐藏态安全底图：主窗口收起时先擦掉主页面，系统缓存的旧帧不含主界面列表；搜索窗永不受此规则影响 */
+body.safe-hidden:not(.spotlight) .app-shell{display:none}
 .detail-head{padding:20px 24px 16px;border-bottom:1px solid var(--bd-2);display:flex;gap:14px;align-items:flex-start}
 .detail-head .icon{width:44px;height:44px;border-radius:11px;flex:none;display:grid;place-items:center;font-family:"Cascadia Mono","Consolas",monospace;font-weight:700;color:var(--tx-icon);background:linear-gradient(135deg,var(--lang-tint,var(--s-raised)),var(--icon-sheen))}
 .detail-head h2{font-size:18px;letter-spacing:-.02em}
