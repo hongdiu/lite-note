@@ -157,6 +157,76 @@ fn with_session<T>(f: impl FnOnce(&mut SpotlightSession) -> T) -> T {
     f(&mut guard)
 }
 
+/// 主窗口隐藏/还原前，等待前端擦除或恢复画面并提交一帧的回执门闩。
+/// 回执与超时谁先到谁消费令牌，迟到的一方不会重复执行后续动作。
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+pub struct RevealGate {
+    pending: Option<GateKind>,
+    seq: u64,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum GateKind {
+    /// 主窗口即将隐藏，等待前端把主页面擦成安全底图
+    SafeHidden,
+    /// 取消搜索要还原主窗口，等待前端把主页面恢复出来
+    HomeView,
+}
+
+impl RevealGate {
+    pub const fn new() -> Self {
+        Self { pending: None, seq: 0 }
+    }
+
+    /// 开始一次等待；已有未完成的等待时返回 None，避免重复发起
+    pub fn begin(&mut self, kind: GateKind) -> Option<u64> {
+        if self.pending.is_some() {
+            return None;
+        }
+        self.seq += 1;
+        self.pending = Some(kind);
+        Some(self.seq)
+    }
+
+    /// 回执或超时消费令牌；令牌不匹配或已被消费时返回 false
+    pub fn accept(&mut self, kind: GateKind, token: u64) -> bool {
+        if self.pending == Some(kind) && self.seq == token {
+            self.pending = None;
+            true
+        } else {
+            false
+        }
+    }
+
+    /// 取消尚未完成的等待
+    pub fn cancel(&mut self, kind: GateKind) -> bool {
+        if self.pending == Some(kind) {
+            self.pending = None;
+            true
+        } else {
+            false
+        }
+    }
+
+    pub fn cancel_all(&mut self) {
+        self.pending = None;
+    }
+
+    pub fn token(&self) -> u64 {
+        self.seq
+    }
+}
+
+static GATE_REVEAL: Mutex<RevealGate> = Mutex::new(RevealGate::new());
+
+fn with_gate_reveal<T>(f: impl FnOnce(&mut RevealGate) -> T) -> T {
+    let mut guard = GATE_REVEAL.lock().unwrap_or_else(|e| e.into_inner());
+    f(&mut guard)
+}
+
+/// 等待前端提交一帧的上限；超时也继续执行，绝不卡住窗口操作
+const SAFE_HIDDEN_WAIT_MS: u64 = 150;
+
 /// 从搜索窗点中记录/快速新建时，主窗口不能先亮出来再切详情（会闪一下列表）。
 /// 这里把“显示主窗口”拆成两步：发起请求（只通知前端渲染）→ 前端渲染完调 present_main 才真正显示；
 /// 前端迟迟没有应答时，超时只重发同一条通知催促前端画内容页，绝不直接亮出主窗口；
@@ -370,7 +440,7 @@ fn fit_spotlight_window(app: &AppHandle) {
     }
 }
 
-pub fn show_spotlight(app: &AppHandle) {
+fn finish_show_spotlight(app: &AppHandle) {
     if let Some(main) = app.get_webview_window("main") {
         let visible = main.is_visible().unwrap_or(false);
         with_session(|s| s.main_hidden_for_search(visible));
@@ -386,14 +456,78 @@ pub fn show_spotlight(app: &AppHandle) {
     }
 }
 
+fn schedule_gate_timeout(app: &AppHandle, kind: GateKind, token: u64, finish: fn(&AppHandle)) {
+    let handle = app.clone();
+    std::thread::spawn(move || {
+        std::thread::sleep(std::time::Duration::from_millis(SAFE_HIDDEN_WAIT_MS));
+        let app2 = handle.clone();
+        let _ = handle.run_on_main_thread(move || {
+            if with_gate_reveal(|g| g.accept(kind, token)) {
+                finish(&app2);
+            }
+        });
+    });
+}
+
+pub fn show_spotlight(app: &AppHandle) {
+    // 等待还原期间又按了快捷键：先取消那次还原
+    with_gate_reveal(|g| g.cancel(GateKind::HomeView));
+    let visible = app
+        .get_webview_window("main")
+        .and_then(|main| main.is_visible().ok())
+        .unwrap_or(false);
+    if !visible {
+        finish_show_spotlight(app);
+        return;
+    }
+    // 主窗口可见：先让前端把主页面擦成干净背景并提交一帧，再隐藏，
+    // 这样系统缓存的旧帧不含主界面列表，点记录显示时不会先闪主界面。
+    let Some(token) = with_gate_reveal(|g| g.begin(GateKind::SafeHidden)) else {
+        return;
+    };
+    if let Some(main) = app.get_webview_window("main") {
+        let _ = main.emit("main-will-hide", token);
+    }
+    schedule_gate_timeout(app, GateKind::SafeHidden, token, finish_show_spotlight);
+}
+
+/// 前端已擦除主页面并提交一帧，可以继续隐藏主窗口并弹出搜索窗
+pub fn safe_hidden_ready(app: &AppHandle, token: u64) {
+    if with_gate_reveal(|g| g.accept(GateKind::SafeHidden, token)) {
+        finish_show_spotlight(app);
+    }
+}
+
+/// 前端已恢复主页面并提交一帧，可以继续显示主窗口
+pub fn home_view_ready(app: &AppHandle, token: u64) {
+    if with_gate_reveal(|g| g.accept(GateKind::HomeView, token)) {
+        reveal_main(app);
+    }
+}
+
 /// 取消搜索（Esc / 再按热键 / 失焦）：收起搜索窗；若主窗口是被搜索窗临时藏起来的，还原它
 pub fn hide_spotlight(app: &AppHandle) {
+    // 主窗口还在等擦除就取消了唤起：撤销等待并让前端恢复主页面，不弹搜索窗
+    if with_gate_reveal(|g| g.cancel(GateKind::SafeHidden)) {
+        if let Some(main) = app.get_webview_window("main") {
+            let _ = main.emit("restore-home-view", 0u64);
+        }
+        return;
+    }
     if let Some(spot) = app.get_webview_window("spotlight") {
         let _ = spot.hide();
     }
-    if with_session(|s| s.cancel_search()) {
-        reveal_main(app);
+    if !with_session(|s| s.cancel_search()) {
+        return;
     }
+    // 还原前先让前端把主页面画回来并提交一帧，避免先露出空白主窗口
+    let Some(token) = with_gate_reveal(|g| g.begin(GateKind::HomeView)) else {
+        return;
+    };
+    if let Some(main) = app.get_webview_window("main") {
+        let _ = main.emit("restore-home-view", token);
+    }
+    schedule_gate_timeout(app, GateKind::HomeView, token, reveal_main);
 }
 
 pub fn toggle_spotlight(app: &AppHandle) {
@@ -422,6 +556,7 @@ fn reveal_main(app: &AppHandle) {
 /// 双击托盘图标：打开主页面（列表/标签管理）。
 /// 先把前端切到主页面视图，再显示窗口；主页面是唯一会打开它的入口。
 pub fn show_home(app: &AppHandle) {
+    with_gate_reveal(|g| g.cancel_all());
     with_home(|h| h.open_home());
     with_session(|s| s.opening_main());
     if let Some(spot) = app.get_webview_window("spotlight") {
@@ -435,6 +570,7 @@ pub fn show_home(app: &AppHandle) {
 
 /// 用户点主窗口右上角 X：收进托盘、结束主页面会话，并让前端保存并收起当前编辑
 pub fn close_main_window(app: &AppHandle) {
+    with_gate_reveal(|g| g.cancel_all());
     with_home(|h| h.close_home());
     with_session(|s| s.opening_main());
     if let Some(main) = app.get_webview_window("main") {
@@ -445,6 +581,7 @@ pub fn close_main_window(app: &AppHandle) {
 
 /// 仅内容页模式下关闭内容页：直接收进托盘，绝不露出主页面
 pub fn hide_main(app: &AppHandle) {
+    with_gate_reveal(|g| g.cancel_all());
     with_home(|h| h.close_home());
     with_session(|s| s.opening_main());
     if let Some(main) = app.get_webview_window("main") {
@@ -466,6 +603,7 @@ pub fn return_to_spotlight(app: &AppHandle) {
 
 /// 显示主窗口并结束“等待前端就绪”的流程
 pub fn present_main(app: &AppHandle) {
+    with_gate_reveal(|g| g.cancel(GateKind::SafeHidden));
     with_reveal(|r| r.present());
     with_session(|s| s.opening_main());
     if let Some(spot) = app.get_webview_window("spotlight") {

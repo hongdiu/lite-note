@@ -74,6 +74,8 @@ pub fn run() {
             commands::set_autostart,
             commands::show_spotlight,
             commands::hide_spotlight,
+            commands::safe_hidden_ready,
+            commands::home_view_ready,
             commands::open_in_main,
             commands::quick_add_in_main,
             commands::present_main,

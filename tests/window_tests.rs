@@ -1,6 +1,6 @@
 use lite_note_lib::window_manager::{
-    parse_shortcut, DeferredReveal, HomeSession, OpenRequest, RevealTimeout, SpotlightSession,
-    TrayClickGate,
+    parse_shortcut, DeferredReveal, GateKind, HomeSession, OpenRequest, RevealGate, RevealTimeout,
+    SpotlightSession, TrayClickGate,
 };
 use tauri_plugin_global_shortcut::{Code, Modifiers};
 
@@ -171,4 +171,48 @@ fn tray_single_click_allowed_again_after_double_click_guard() {
     assert_eq!(g.single_release(2_100), None, "双击保护期内忽略抬起");
     let token = g.single_release(2_450).expect("保护期过后新的单击应生效");
     assert!(g.single_is_current(token));
+}
+
+#[test]
+fn reveal_gate_accepts_only_first_ack_or_timeout() {
+    let mut g = RevealGate::new();
+    let token = g.begin(GateKind::SafeHidden).expect("应开始一次等待");
+    assert_eq!(g.begin(GateKind::SafeHidden), None, "等待期间不应重复发起");
+    assert!(g.accept(GateKind::SafeHidden, token), "回执应消费令牌");
+    assert!(!g.accept(GateKind::SafeHidden, token), "迟到的超时不能重复执行");
+    assert!(!g.accept(GateKind::SafeHidden, token), "迟到的回执也不能重复执行");
+}
+
+#[test]
+fn reveal_gate_kind_mismatch_does_not_consume_token() {
+    let mut g = RevealGate::new();
+    let token = g.begin(GateKind::HomeView).expect("应开始一次等待");
+    assert!(!g.accept(GateKind::SafeHidden, token), "不同类型的回执不能互相消费");
+    let next = g.begin(GateKind::HomeView);
+    assert_eq!(next, None, "旧等待未结束前不能发起新的等待");
+    assert!(g.accept(GateKind::HomeView, token), "超时应消费当前令牌");
+    assert!(!g.accept(GateKind::HomeView, token), "超时后迟到的回执应被忽略");
+}
+
+#[test]
+fn reveal_gate_cancel_allows_new_wait_and_invalidates_old_token() {
+    let mut g = RevealGate::new();
+    let old = g.begin(GateKind::SafeHidden).expect("首次等待应成功");
+    assert!(g.cancel(GateKind::SafeHidden), "取消应成功");
+    assert!(!g.accept(GateKind::SafeHidden, old), "已取消的旧令牌不能生效");
+    let new = g.begin(GateKind::SafeHidden).expect("取消后应能重新发起");
+    assert_ne!(old, new);
+    assert!(g.accept(GateKind::SafeHidden, new));
+    assert!(!g.accept(GateKind::SafeHidden, old));
+}
+
+#[test]
+fn reveal_gate_rejects_stale_token_from_previous_wait() {
+    let mut g = RevealGate::new();
+    let old = g.begin(GateKind::SafeHidden).expect("首轮等待应成功");
+    assert!(g.accept(GateKind::SafeHidden, old), "首轮回执或超时消费令牌");
+    let new = g.begin(GateKind::SafeHidden).expect("应能发起新一轮等待");
+    assert_ne!(old, new);
+    assert!(!g.accept(GateKind::SafeHidden, old), "上一轮迟到的回执不能提前放行新一轮");
+    assert!(g.accept(GateKind::SafeHidden, new), "新一轮令牌应生效");
 }

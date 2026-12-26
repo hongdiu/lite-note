@@ -1,0 +1,5 @@
+   Compiling lite-note v0.1.0 (D:\AIPlay\workspace\code-note)
+    Finished `release` profile [optimized] target(s) in 5m 41s
+release size: 9438720 remote-debugging-port: 0
+has restore-home-view: 1 has safe-hidden: 0
+additionalBrowserArgs in conf: 0

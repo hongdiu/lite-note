@@ -887,7 +887,7 @@ function closeDetail(skipCommit){
 let contentOnly=false;
 async function leaveDetailView(){
   if(!contentOnly)return;
-  const done=()=>{contentOnly=false;document.body.classList.remove("content-only")};
+  const done=()=>{contentOnly=false;document.body.classList.remove("content-only");document.body.classList.add("safe-hidden")};
   try{await savePromise;await invoke("return_to_spotlight")}catch(e){}
   done();
 }
@@ -1145,6 +1145,19 @@ if(IN_SPOTLIGHT){
   bootstrap();
 }else{
   let lastQuickAddAt=0,pendingOpenId=null;
+  // 等新画面真正提交一帧再让 Rust 显示窗口，避免系统先贴出隐藏前的旧帧。
+  // 隐藏窗口下 requestAnimationFrame 可能被节流，120ms 兜底保证一定会回执。
+  function waitForPaint(){
+    return new Promise(resolve=>{
+      let done=false;
+      const finish=()=>{if(done)return;done=true;clearTimeout(timer);resolve()};
+      const timer=setTimeout(finish,120);
+      requestAnimationFrame(()=>{
+        void document.body.offsetHeight;
+        requestAnimationFrame(finish);
+      });
+    });
+  }
   // 从全局搜索窗点中记录：主窗口可能刚被隐藏/收起，配合 Rust 侧 pending_open 与重发通知保证详情一定弹出。
   // 幂等判断看「当前详情是否已经是这条记录」，而不是按时间窗口跳过渲染：
   // 否则短时间内再次点同一条记录时，详情还没打开却直接回执显示主窗口，会先闪一下列表。
@@ -1167,17 +1180,29 @@ if(IN_SPOTLIGHT){
     }
     if(!s)return;
     if(!($("detailOverlay").classList.contains("show")&&editingSnippet&&!isNew&&editingSnippet.id===id))openDetail(s);
-    // 详情页已经渲染好，再通知 Rust 显示主窗口：窗口出现时直接是详情页，不会先闪一下列表
+    // 主页面会话打开时（returnHome=true），关闭详情后要回到主页面，必须撤掉隐藏态底图；
+    // 此时 detail-open 仍在，主界面不会在详情显示前露出来
+    if(returnHome)document.body.classList.remove("safe-hidden");
+    // 详情页已渲染且新的一帧已提交，再通知 Rust 显示主窗口：窗口出现时直接是详情页
+    await waitForPaint();
     invoke("present_main");
   }
-  function handleExternalQuickAdd(req){
+  async function handleExternalQuickAdd(req){
     const returnHome=!!(req&&req.returnHome);
     contentOnly=!returnHome;
     document.body.classList.toggle("content-only",contentOnly);
     const now=Date.now();
-    if(now-lastQuickAddAt<800){invoke("present_main");return}
+    if(now-lastQuickAddAt<800){
+      if(!($("detailOverlay").classList.contains("show")&&isNew))startNew();
+      if(returnHome)document.body.classList.remove("safe-hidden");
+      await waitForPaint();
+      invoke("present_main");
+      return;
+    }
     lastQuickAddAt=now;
     if(!($("detailOverlay").classList.contains("show")&&isNew))startNew();
+    if(returnHome)document.body.classList.remove("safe-hidden");
+    await waitForPaint();
     invoke("present_main");
   }
   // 双击托盘图标：切到主页面（关闭正在编辑的详情；主窗口由 Rust 显示）
@@ -1187,7 +1212,7 @@ if(IN_SPOTLIGHT){
       closeDetail(true);
     }
     contentOnly=false;
-    document.body.classList.remove("content-only");
+    document.body.classList.remove("content-only","safe-hidden");
     $("ioOverlay").classList.remove("show");
     $("settingsOverlay").classList.remove("show");
     renderResults(true);
@@ -1203,6 +1228,18 @@ if(IN_SPOTLIGHT){
   listen("open-snippet",e=>{invoke("take_pending_open");handleExternalOpen(e.payload)});
   listen("quick-add",e=>{invoke("take_pending_quick_add");handleExternalQuickAdd(e.payload)});
   listen("show-home",()=>showHomeView());
+  // 主窗口隐藏前先擦掉主页面并提交一帧，避免系统缓存主界面旧帧
+  listen("main-will-hide",async e=>{
+    document.body.classList.add("safe-hidden");
+    await waitForPaint();
+    invoke("safe_hidden_ready",{token:e.payload});
+  });
+  // 取消搜索还原主窗口前先把主页面画回来，避免先露出空白窗口
+  listen("restore-home-view",async e=>{
+    document.body.classList.remove("safe-hidden");
+    await waitForPaint();
+    invoke("home_view_ready",{token:e.payload});
+  });
   // 窗口右上角 X：主窗口已被 Rust 收进托盘，这里保存并收起当前编辑（下次不会残留）
   listen("main-close-requested",()=>{
     if($("detailOverlay").classList.contains("show")){
@@ -1211,6 +1248,7 @@ if(IN_SPOTLIGHT){
     }
     contentOnly=false;
     document.body.classList.remove("content-only");
+    document.body.classList.add("safe-hidden");
   });
   // 兜底：窗口重新获得焦点或从隐藏态恢复时，主动向 Rust 取一次待打开请求
   window.addEventListener("focus",()=>{drainPendingFromRust()});

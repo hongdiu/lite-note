@@ -240,6 +240,18 @@ pub fn hide_spotlight(app: tauri::AppHandle) {
     crate::window_manager::hide_spotlight(&app);
 }
 
+/// 前端已把主页面擦成安全底图并提交一帧
+#[tauri::command]
+pub fn safe_hidden_ready(app: tauri::AppHandle, token: u64) {
+    crate::window_manager::safe_hidden_ready(&app, token);
+}
+
+/// 前端已恢复主页面并提交一帧
+#[tauri::command]
+pub fn home_view_ready(app: tauri::AppHandle, token: u64) {
+    crate::window_manager::home_view_ready(&app, token);
+}
+
 #[tauri::command]
 pub fn open_in_main(id: u64, app: tauri::AppHandle, state: State<'_, AppState>) {
     let req = crate::window_manager::OpenRequest {
