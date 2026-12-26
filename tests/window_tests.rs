@@ -1,5 +1,6 @@
 use lite_note_lib::window_manager::{
-    parse_shortcut, DeferredReveal, HomeSession, OpenRequest, SpotlightSession, TrayClickGate,
+    parse_shortcut, DeferredReveal, HomeSession, OpenRequest, RevealTimeout, SpotlightSession,
+    TrayClickGate,
 };
 use tauri_plugin_global_shortcut::{Code, Modifiers};
 
@@ -57,12 +58,14 @@ fn opening_main_clears_pending_restore() {
 }
 
 #[test]
-fn deferred_reveal_falls_back_when_frontend_never_presents() {
+fn deferred_reveal_waits_for_frontend_before_showing() {
     let mut r = DeferredReveal::new();
     let token = r.request();
-    assert!(r.should_fallback(token), "前端没有确认渲染完成时，超时应兜底显示主窗口");
+    assert!(r.should_fallback(token), "前端没有确认渲染完成时，该请求仍未结束");
+    assert_eq!(r.on_timeout(token), RevealTimeout::Retry, "首次超时只重发通知，不能直接显示主窗口");
     r.present();
     assert!(!r.should_fallback(token), "前端确认后不应再兜底显示");
+    assert_eq!(r.on_timeout(token), RevealTimeout::Done);
 }
 
 #[test]
@@ -83,6 +86,51 @@ fn deferred_reveal_new_request_waits_for_its_own_present() {
     r.present();
     let next = r.request();
     assert!(r.should_fallback(next), "前一次已确认不能当作新请求的确认");
+}
+
+#[test]
+fn deferred_reveal_retries_notification_before_forcing_window() {
+    let mut r = DeferredReveal::new();
+    let token = r.request();
+
+    // 前 3 次超时只重发通知，绝不直接显示主窗口
+    for i in 0..3 {
+        assert_eq!(r.on_timeout(token), RevealTimeout::Retry, "未回执时只应重发通知");
+        assert!(r.should_fallback(token), "仍未收到回执");
+        if i < 2 {
+            assert!(!r.should_force_show(token), "重发未到上限不能强行显示窗口");
+        }
+    }
+    assert!(r.should_force_show(token), "3 次重发机会已用尽");
+    assert_eq!(r.on_timeout(token), RevealTimeout::ForceShow, "重发 3 次仍无回执才最后兜底显示");
+}
+
+#[test]
+fn deferred_reveal_stops_retrying_after_frontend_presents() {
+    let mut r = DeferredReveal::new();
+    let token = r.request();
+    assert_eq!(r.on_timeout(token), RevealTimeout::Retry);
+    r.present();
+
+    assert!(!r.should_fallback(token), "前端确认后该请求应结束");
+    assert_eq!(r.on_timeout(token), RevealTimeout::Done, "已确认后不再重发");
+    assert!(!r.should_force_show(token), "已确认后绝不强行显示");
+}
+
+#[test]
+fn deferred_reveal_new_request_invalidates_old_token_and_resets_retries() {
+    let mut r = DeferredReveal::new();
+    let old = r.request();
+    assert_eq!(r.on_timeout(old), RevealTimeout::Retry);
+    let new = r.request();
+    assert_ne!(old, new);
+
+    assert_eq!(r.on_timeout(old), RevealTimeout::Done, "更新的请求应作废旧令牌");
+    assert!(!r.should_fallback(old));
+    for _ in 0..3 {
+        assert_eq!(r.on_timeout(new), RevealTimeout::Retry, "新请求应重新获得 3 次重发机会");
+    }
+    assert_eq!(r.on_timeout(new), RevealTimeout::ForceShow);
 }
 
 #[test]

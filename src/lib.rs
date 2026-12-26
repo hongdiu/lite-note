@@ -28,6 +28,7 @@ pub fn run() {
             tauri_plugin_autostart::MacosLauncher::LaunchAgent,
             None,
         ))
+        .plugin(tauri_plugin_dialog::init())
         .manage(commands::AppState {
             data_path: Mutex::new(data_path),
             pending_open: Mutex::new(None),
@@ -61,6 +62,7 @@ pub fn run() {
             commands::load_data,
             commands::save_data,
             commands::export_encrypted,
+            commands::export_encrypted_to_file,
             commands::import_encrypted,
             commands::copy_markdown_text,
             commands::get_shortcut,

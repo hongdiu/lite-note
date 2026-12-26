@@ -159,32 +159,72 @@ fn with_session<T>(f: impl FnOnce(&mut SpotlightSession) -> T) -> T {
 
 /// 从搜索窗点中记录/快速新建时，主窗口不能先亮出来再切详情（会闪一下列表）。
 /// 这里把“显示主窗口”拆成两步：发起请求（只通知前端渲染）→ 前端渲染完调 present_main 才真正显示；
-/// 同时记录请求序号，前端迟迟没有应答时由超时兜底重新显示，避免主窗口永远不出现。
+/// 前端迟迟没有应答时，超时只重发同一条通知催促前端画内容页，绝不直接亮出主窗口；
+/// 只有重发到上限仍无任何应答，才最后强行显示，避免窗口永远不出现。
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 pub struct DeferredReveal {
     seq: u64,
     presented: u64,
+    retries: u8,
+}
+
+/// 超时检查后要执行的动作
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum RevealTimeout {
+    /// 已有更新请求或前端已确认，什么都不做
+    Done,
+    /// 再发一次通知，让前端把内容页画好并回执
+    Retry,
+    /// 重发到上限仍无回执，最后兜底显示窗口
+    ForceShow,
 }
 
 impl DeferredReveal {
     pub const fn new() -> Self {
-        Self { seq: 0, presented: 0 }
+        Self { seq: 0, presented: 0, retries: 0 }
     }
 
     /// 发起一次“等待前端就绪后再显示”的请求，返回本次请求的令牌
     pub fn request(&mut self) -> u64 {
         self.seq += 1;
+        self.retries = 0;
         self.seq
     }
 
     /// 前端确认已渲染完成，可以显示主窗口了
     pub fn present(&mut self) {
         self.presented = self.seq;
+        self.retries = 0;
     }
 
-    /// 某个请求超时后是否还需要兜底显示：期间没有发起更新的请求，且前端没有确认过
+    /// 某个请求是否仍未被前端确认：期间没有发起更新的请求，且前端没有确认过
     pub fn should_fallback(&self, token: u64) -> bool {
         self.seq == token && self.presented < token
+    }
+
+    /// 还可以重发通知的次数：未超过上限时记一次重发并返回 true
+    pub fn next_retry(&mut self, token: u64) -> bool {
+        if !self.should_fallback(token) || self.retries >= REVEAL_MAX_RETRY {
+            return false;
+        }
+        self.retries += 1;
+        true
+    }
+
+    /// 是否已重发到上限、可以最终兜底显示窗口
+    pub fn should_force_show(&self, token: u64) -> bool {
+        self.should_fallback(token) && self.retries >= REVEAL_MAX_RETRY
+    }
+
+    /// 一次超时后的处理动作
+    pub fn on_timeout(&mut self, token: u64) -> RevealTimeout {
+        if !self.should_fallback(token) {
+            RevealTimeout::Done
+        } else if self.next_retry(token) {
+            RevealTimeout::Retry
+        } else {
+            RevealTimeout::ForceShow
+        }
     }
 }
 
@@ -195,8 +235,10 @@ fn with_reveal<T>(f: impl FnOnce(&mut DeferredReveal) -> T) -> T {
     f(&mut guard)
 }
 
-/// 前端迟迟没有确认时（例如页面还没加载好、事件丢失），最多等这么久就强行显示主窗口
-const REVEAL_FALLBACK_MS: u64 = 600;
+/// 前端迟迟没有确认时，每隔这么久重发一次通知（不显示窗口）
+const REVEAL_RETRY_MS: u64 = 300;
+/// 最多重发 3 次；第 4 次仍未确认才最后强行显示，总计约 1.2 秒
+const REVEAL_MAX_RETRY: u8 = 3;
 
 pub fn parse_shortcut(value: &str) -> Result<Shortcut, String> {
     let mut mods = Modifiers::empty();
@@ -434,32 +476,48 @@ pub fn present_main(app: &AppHandle) {
 
 /// 通知主窗口前端渲染目标内容，但先不显示主窗口；等前端调 present_main 再显示，
 /// 这样窗口出现时已经是详情页，不会先闪一下列表。
-fn request_deferred_main(app: &AppHandle, emit: impl FnOnce(&AppHandle)) {
+/// 超时兜底只重发同一条通知（notify 可在主线程安全重复调用），不直接显示窗口。
+fn request_deferred_main(
+    app: &AppHandle,
+    notify: impl Fn(&AppHandle) + Send + Sync + 'static,
+) {
     with_session(|s| s.opening_main());
     let token = with_reveal(|r| r.request());
     // 搜索窗先保留着，直到主窗口详情就绪后由 present_main 一起收起，避免中间出现“什么都不显示”的空档
-    emit(app);
-    schedule_fallback_reveal(app, token);
+    notify(app);
+    schedule_fallback_reveal(app, token, std::sync::Arc::new(notify));
 }
 
-fn schedule_fallback_reveal(app: &AppHandle, token: u64) {
+fn schedule_fallback_reveal(
+    app: &AppHandle,
+    token: u64,
+    notify: std::sync::Arc<dyn Fn(&AppHandle) + Send + Sync>,
+) {
     let handle = app.clone();
     std::thread::spawn(move || {
-        std::thread::sleep(std::time::Duration::from_millis(REVEAL_FALLBACK_MS));
-        if !with_reveal(|r| r.should_fallback(token)) {
-            return;
-        }
-        let app2 = handle.clone();
-        let _ = handle.run_on_main_thread(move || {
-            if with_reveal(|r| r.should_fallback(token)) {
-                present_main(&app2);
+        std::thread::sleep(std::time::Duration::from_millis(REVEAL_RETRY_MS));
+        match with_reveal(|r| r.on_timeout(token)) {
+            RevealTimeout::Done => return,
+            RevealTimeout::Retry => {
+                let app2 = handle.clone();
+                let notify2 = notify.clone();
+                let _ = handle.run_on_main_thread(move || notify2(&app2));
+                schedule_fallback_reveal(&handle, token, notify);
             }
-        });
+            RevealTimeout::ForceShow => {
+                let app2 = handle.clone();
+                let _ = handle.run_on_main_thread(move || {
+                    if with_reveal(|r| r.should_fallback(token)) {
+                        present_main(&app2);
+                    }
+                });
+            }
+        }
     });
 }
 
 pub fn open_in_main(app: &AppHandle, req: OpenRequest) {
-    request_deferred_main(app, |app| {
+    request_deferred_main(app, move |app| {
         if let Some(main) = app.get_webview_window("main") {
             let _ = main.emit("open-snippet", req);
         }
@@ -467,7 +525,7 @@ pub fn open_in_main(app: &AppHandle, req: OpenRequest) {
 }
 
 pub fn quick_add_in_main(app: &AppHandle, return_home: bool) {
-    request_deferred_main(app, |app| {
+    request_deferred_main(app, move |app| {
         if let Some(main) = app.get_webview_window("main") {
             let _ = main.emit("quick-add", QuickAddRequest { return_home });
         }

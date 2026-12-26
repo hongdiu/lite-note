@@ -696,6 +696,9 @@ body.content-only .app-shell{display:none}
 .io-btn{flex:1;font:inherit;font-size:13px;font-weight:700;padding:12px;border-radius:10px;cursor:pointer;border:1px solid var(--bd);background:var(--s-raised);color:var(--tx);transition:.18s}
 .io-btn:hover{background:var(--s-raised-hover)}
 .io-btn.solid{background:var(--ac-solid);color:var(--tx-on-ac);border-color:var(--ac-solid)}
+.export-path{font-size:11px;line-height:1.5;color:var(--tx-2);margin-top:12px;padding:10px 13px;background:var(--s-note-bg);border:1px solid var(--bd-note);border-radius:9px;word-break:break-all;user-select:text}
+.export-path[hidden]{display:none}
+.export-path span{color:var(--tx);font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
 .secure-note{display:flex;gap:9px;align-items:center;font-size:11px;color:var(--tx-2);margin-top:18px;padding:11px 13px;background:var(--s-note-bg);border:1px solid var(--bd-note);border-radius:9px}
 .secure-note b{color:var(--ac)}
 

@@ -1,0 +1,86 @@
+   Compiling lite-note v0.1.0 (D:\AIPlay\workspace\code-note)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 40s
+     Running unittests src\lib.rs (target\debug\deps\lite_note_lib-684f73bbdc88e2b7.exe)
+
+running 26 tests
+test config::tests::default_config_is_readable ... ok
+test commands::tests::export_encrypted_rejects_empty_password ... ok
+test config::tests::config_round_trip_keeps_all_fields ... ok
+test config::tests::panel_alpha_is_clamped_into_range ... ok
+test config::tests::legacy_config_without_new_fields_falls_back_to_defaults ... ok
+test config::tests::theme_is_normalized ... ok
+test config::tests::theme_migration_keeps_legacy_configs_usable ... ok
+test config::tests::unknown_config_fields_are_ignored ... ok
+test window_fit::tests::ensure_keeps_near_work_size_window_inside_when_partially_offscreen ... ok
+test window_fit::tests::ensure_keeps_valid_window_touching_screen_edge ... ok
+test window_fit::tests::ensure_keeps_valid_window_untouched ... ok
+test window_fit::tests::ensure_pulls_partially_offscreen_window_back_without_resizing ... ok
+test window_fit::tests::ensure_recenters_window_completely_outside_work_area ... ok
+test window_fit::tests::ensure_shrinks_oversized_window_preserving_ratio ... ok
+test window_fit::tests::ensure_uses_slack_as_margin_when_window_fills_most_of_work_area ... ok
+test window_fit::tests::initial_fits_tiny_work_area ... ok
+test window_fit::tests::ensure_within_margin_on_window_area_after_taskbar_change ... ok
+test window_fit::tests::initial_respects_work_area_offset_for_taskbar_top_and_left ... ok
+test window_fit::tests::initial_keeps_default_size_on_large_screen ... ok
+test window_fit::tests::initial_shrinks_proportionally_on_125_percent_laptop ... ok
+test window_fit::tests::initial_supports_negative_coordinates_on_secondary_monitor ... ok
+test window_fit::tests::min_size_never_exceeds_available_or_current_window ... ok
+test window_fit::tests::spotlight_keeps_default_size_then_shrinks_on_tiny_work_area ... ok
+test commands::tests::write_export_file_fails_on_missing_directory_without_success_path ... ok
+test commands::tests::write_export_file_returns_path_and_encrypted_content_is_restorable ... ok
+test commands::tests::write_export_file_overwrites_existing_backup ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.15s
+
+     Running unittests src\main.rs (target\debug\deps\lite_note-18e91a965f128147.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\core_tests.rs (target\debug\deps\core_tests-179efb6479a82857.exe)
+
+running 13 tests
+test frontend_payload_contract_matches_library ... ok
+test invalid_payload_is_rejected ... ok
+test markdown_language_inference_and_copy_body_only ... ok
+test missing_file_returns_default_library ... ok
+test missing_legacy_dir_does_not_create_new_dir ... ok
+test failed_write_keeps_previous_file ... ok
+test save_then_load_preserves_library ... ok
+test legacy_prism_data_dir_is_migrated_without_overwriting_new_data ... ok
+test new_encrypted_payload_uses_lite_note_magic ... ok
+test wrong_password_is_rejected_and_keeps_existing_data ... ok
+test export_clear_import_restores_local_library ... ok
+test encrypt_export_then_decrypt_restores_full_library ... ok
+test legacy_prism_encrypted_payload_still_decrypts ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.64s
+
+     Running tests\window_tests.rs (target\debug\deps\window_tests-81faba3ec9bbaac9.exe)
+
+running 15 tests
+test cancel_search_keeps_tray_state_when_main_already_hidden ... ok
+test deferred_reveal_ignores_stale_request_after_newer_request ... ok
+test deferred_reveal_new_request_invalidates_old_token_and_resets_retries ... ok
+test cancel_search_restores_main_only_when_it_was_visible ... ok
+test deferred_reveal_stops_retrying_after_frontend_presents ... ok
+test deferred_reveal_new_request_waits_for_its_own_present ... ok
+test deferred_reveal_retries_notification_before_forcing_window ... ok
+test deferred_reveal_waits_for_frontend_before_showing ... ok
+test home_session_starts_closed_and_only_opens_when_requested ... ok
+test opening_main_clears_pending_restore ... ok
+test parse_custom_shortcut_with_shift ... ok
+test parse_default_shortcut ... ok
+test reject_invalid_shortcuts ... ok
+test tray_single_click_allowed_again_after_double_click_guard ... ok
+test tray_single_click_waits_and_double_click_cancels_it ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lite_note_lib
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

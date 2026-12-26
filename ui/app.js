@@ -1004,20 +1004,21 @@ document.addEventListener("keydown",e=>{
     }
   }
 });
-$("ioBtn").onclick=()=>{$("pass").value="";$("ioOverlay").classList.add("show")};
+$("ioBtn").onclick=()=>{$("pass").value="";$("exportPath").hidden=true;$("exportPathText").textContent="";$("ioOverlay").classList.add("show")};
 $("exportBtn").onclick=async()=>{
   const pass=$("pass").value;
   if(!pass){alert("请先设置加密口令");$("pass").focus();return}
+  $("exportPath").hidden=true;$("exportPathText").textContent="";$("exportBtn").textContent="导出加密包";
+  const d=new Date(),pad=n=>String(n).padStart(2,"0");
+  const defaultName="lite-note-backup-"+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+".lite";
   try{
-    const payload=await invoke("export_encrypted",{password:pass});
-    const blob=new Blob([payload],{type:"text/plain;charset=utf-8"});
-    const a=document.createElement("a");
-    a.href=URL.createObjectURL(blob);
-    const d=new Date(),pad=n=>String(n).padStart(2,"0");
-    a.download="lite-note-backup-"+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+".lite";
-    a.click();URL.revokeObjectURL(a.href);
-    $("exportBtn").textContent="✓ 已导出加密包";
-    setTimeout(()=>$("exportBtn").textContent="导出加密包",1600);
+    const savedPath=await invoke("export_encrypted_to_file",{password:pass,defaultName});
+    if(savedPath){
+      $("exportPathText").textContent=savedPath;
+      $("exportPath").hidden=false;
+      $("exportBtn").textContent="✓ 已导出加密包";
+      setTimeout(()=>$("exportBtn").textContent="导出加密包",1600);
+    }
   }catch(e){alert("导出失败："+e)}
 };
 $("importBtn").onclick=()=>{
@@ -1143,24 +1144,29 @@ if(IN_SPOTLIGHT){
   });
   bootstrap();
 }else{
-  let lastExternalId=0,lastExternalAt=0,lastQuickAddAt=0;
-  // 从全局搜索窗点中记录：主窗口可能刚被隐藏/收起，事件有概率早于视图恢复到达，
-  // 这里做一次短时间去重，同时配合 Rust 侧 pending_open 兜底，保证详情一定弹出。
+  let lastQuickAddAt=0,pendingOpenId=null;
+  // 从全局搜索窗点中记录：主窗口可能刚被隐藏/收起，配合 Rust 侧 pending_open 与重发通知保证详情一定弹出。
+  // 幂等判断看「当前详情是否已经是这条记录」，而不是按时间窗口跳过渲染：
+  // 否则短时间内再次点同一条记录时，详情还没打开却直接回执显示主窗口，会先闪一下列表。
   // req: {id, returnHome}；returnHome=false 表示只显示内容页、主页面不出现
-  function handleExternalOpen(req){
+  async function handleExternalOpen(req){
     if(req==null)return;
     const id=typeof req==="object"?req.id:req;
     const returnHome=typeof req==="object"?!!req.returnHome:false;
     if(id==null)return;
-    const now=Date.now();
-    const dup=id===lastExternalId&&now-lastExternalAt<800;
-    lastExternalId=id;lastExternalAt=now;
     contentOnly=!returnHome;
     document.body.classList.toggle("content-only",contentOnly);
-    if(!dup){
-      const s=snippets.find(x=>x.id===id);
-      if(s&&!($("detailOverlay").classList.contains("show")&&editingSnippet&&!isNew&&editingSnippet.id===id))openDetail(s);
+    // 同一条记录正在等数据刷新时，重发通知直接跳过，绝不提前回执显示主窗口
+    if(pendingOpenId===id)return;
+    let s=snippets.find(x=>x.id===id);
+    if(!s){
+      pendingOpenId=id;
+      await reloadLibrary();
+      if(pendingOpenId===id)pendingOpenId=null;
+      s=snippets.find(x=>x.id===id);
     }
+    if(!s)return;
+    if(!($("detailOverlay").classList.contains("show")&&editingSnippet&&!isNew&&editingSnippet.id===id))openDetail(s);
     // 详情页已经渲染好，再通知 Rust 显示主窗口：窗口出现时直接是详情页，不会先闪一下列表
     invoke("present_main");
   }

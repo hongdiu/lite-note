@@ -5,6 +5,7 @@ use std::time::SystemTime;
 use tauri::{Manager, State};
 
 use tauri_plugin_autostart::ManagerExt as _;
+use tauri_plugin_dialog::DialogExt as _;
 
 use crate::lite_core::{
     crypto::{decrypt_library, encrypt_library},
@@ -88,6 +89,47 @@ pub fn export_encrypted(password: String, state: State<'_, AppState>) -> Result<
     let path = data_path(&state)?;
     let lib = load_cached(&path, &state)?;
     encrypt_library(&lib, &password).map_err(|e| e.to_string())
+}
+
+/// 把加密内容写入用户选定路径，返回可用于界面展示的完整路径
+fn write_export_file(path: &Path, payload: &str) -> Result<String, String> {
+    std::fs::write(path, payload.as_bytes()).map_err(|e| format!("写入文件失败：{e}"))?;
+    Ok(path.to_string_lossy().into_owned())
+}
+
+/// 加密后弹出系统「另存为」，由用户选择保存位置；取消返回 None，不写文件
+#[tauri::command]
+pub async fn export_encrypted_to_file(
+    password: String,
+    default_name: String,
+    window: tauri::Window,
+    state: State<'_, AppState>,
+) -> Result<Option<String>, String> {
+    let path = data_path(&state)?;
+    let lib = load_cached(&path, &state)?;
+    let payload = encrypt_library(&lib, &password).map_err(|e| e.to_string())?;
+
+    let builder = window
+        .dialog()
+        .file()
+        .set_title("导出加密包")
+        .add_filter("Lite Note 加密包", &["lite"])
+        .set_file_name(&default_name)
+        .set_parent(&window);
+
+    let chosen = tauri::async_runtime::spawn_blocking(move || builder.blocking_save_file())
+        .await
+        .map_err(|e| format!("保存对话框启动失败：{e}"))?;
+
+    match chosen {
+        None => Ok(None),
+        Some(file_path) => {
+            let dest = file_path
+                .into_path()
+                .map_err(|e| format!("保存路径无效：{e}"))?;
+            Ok(Some(write_export_file(&dest, &payload)?))
+        }
+    }
 }
 
 #[tauri::command]
@@ -296,5 +338,67 @@ pub fn close_main_request(app: tauri::AppHandle) {
 pub fn start_drag_main(app: tauri::AppHandle) {
     if let Some(main) = app.get_webview_window("main") {
         let _ = main.start_dragging();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn test_dir(name: &str) -> PathBuf {
+        let dir = std::env::temp_dir()
+            .join("lite_export_tests")
+            .join(format!("{}_{}", name, std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    #[test]
+    fn write_export_file_returns_path_and_encrypted_content_is_restorable() {
+        let dir = test_dir("roundtrip");
+        let dest = dir.join("lite-note-backup-20261225.lite");
+        let lib = Library::default();
+        let payload = encrypt_library(&lib, "export-pass").unwrap();
+
+        let returned = write_export_file(&dest, &payload).unwrap();
+        assert_eq!(returned, dest.to_string_lossy(), "应返回用户选定文件的完整路径");
+        assert_eq!(std::fs::read_to_string(&dest).unwrap(), payload, "文件内容应与加密包一致");
+
+        let restored = decrypt_library(&std::fs::read_to_string(&dest).unwrap(), "export-pass").unwrap();
+        assert_eq!(restored, lib, "写出的文件用同一口令应能还原完整库");
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn write_export_file_fails_on_missing_directory_without_success_path() {
+        let dir = test_dir("missing_dir");
+        let dest = dir.join("not_exists").join("backup.lite");
+        let payload = encrypt_library(&Library::default(), "export-pass").unwrap();
+
+        let err = write_export_file(&dest, &payload).unwrap_err();
+        assert!(err.contains("写入文件失败"), "应明确报出写入失败：{err}");
+        assert!(!dest.exists(), "失败时不应产生文件");
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn write_export_file_overwrites_existing_backup() {
+        let dir = test_dir("overwrite");
+        let dest = dir.join("backup.lite");
+        let first = encrypt_library(&Library::default(), "first-pass").unwrap();
+        let second = encrypt_library(&Library::default(), "second-pass").unwrap();
+
+        write_export_file(&dest, &first).unwrap();
+        let returned = write_export_file(&dest, &second).unwrap();
+        assert_eq!(returned, dest.to_string_lossy());
+        assert_eq!(std::fs::read_to_string(&dest).unwrap(), second, "覆盖写后内容应为新加密包");
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn export_encrypted_rejects_empty_password() {
+        let err = encrypt_library(&Library::default(), "").unwrap_err();
+        assert!(err.to_string().contains("密码不能为空"), "空口令应直接失败：{err}");
     }
 }
