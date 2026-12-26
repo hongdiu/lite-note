@@ -20,6 +20,7 @@
       Lite Note
     </div>
     <div class="spacer"></div>
+    <button class="tb-btn" id="linkBtn" title="关联电脑上的 Markdown 文件：原地编辑并写回原文件">关联 Markdown</button>
     <button class="tb-btn" id="ioBtn">⇄ 导入 / 导出</button>
     <button class="tb-btn primary" id="newBtn">＋ 新建片段</button>
     <div class="win-btns">
@@ -94,7 +95,8 @@
       <button class="close-x" data-close="detailOverlay">×</button>
     </div>
     <div class="editor-bar">
-      <span class="eb-label">Markdown 所见即所得</span>
+      <span class="eb-label" id="ebLabel">Markdown 所见即所得</span>
+      <span class="eb-path" id="dLinkedPath" hidden></span>
       <div class="spacer"></div>
       <div class="md-tools" id="mdTools">
         <button data-fmt="h2" title="标题">H</button>
@@ -105,7 +107,23 @@
         <button data-fmt="codeblock" class="tb-codeblock" title="插入带高亮的代码块">＋ 代码块</button>
       </div>
     </div>
-    <div id="dMd" class="md-body" spellcheck="false"></div>
+    <div class="editor-split">
+      <div class="editor-main">
+        <div id="dMd" class="md-body" spellcheck="false"></div>
+        <textarea id="dMdSource" class="md-source" wrap="off" spellcheck="false" aria-label="Markdown 原文" hidden></textarea>
+      </div>
+      <aside class="md-outline" id="mdOutline" aria-label="标题大纲">
+        <div class="mo-title">大纲</div>
+        <div class="mo-list" id="moList"></div>
+      </aside>
+    </div>
+    <div class="md-savebar" id="mdSaveBar" hidden>
+      <span class="msb-text" id="msbText"></span>
+      <div class="msb-actions" id="msbActions" hidden>
+        <button type="button" class="msb-btn" id="msbReload">重新加载（放弃我的修改）</button>
+        <button type="button" class="msb-btn primary" id="msbOverwrite">用我的版本覆盖</button>
+      </div>
+    </div>
     <div class="detail-foot">
       <span id="dFootHint">说明与代码都可直接改，即时生效</span>
       <button class="detail-delete" id="dDelete" title="删除当前记录，删除后不可恢复">删除记录</button>

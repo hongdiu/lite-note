@@ -3,8 +3,12 @@ use std::path::PathBuf;
 use base64::Engine as _;
 use lite_note_lib::lite_core::{
     crypto::{decrypt_library, encrypt_library},
+    linked::{
+        derive_linked_title, hydrate_library, is_markdown_path, read_markdown, sanitize_library,
+        save_markdown,
+    },
     markdown::{copy_markdown_body, inferred_lang},
-    model::Library,
+    model::{Library, LinkedMeta, Snippet},
     store::{load_library, migrate_legacy_dir, save_library},
     CoreError,
 };
@@ -204,5 +208,284 @@ fn export_clear_import_restores_local_library() {
     let restored = decrypt_library(&payload, "migrate-pass").unwrap();
     save_library(&path, &restored).unwrap();
     assert_eq!(load_library(&path).unwrap(), original, "清空后导入应完整恢复");
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+/* ---------- 第十九轮：关联本地 Markdown 文件（原地读写、保真、冲突、丢失、标题、水合/清洗） ---------- */
+
+fn temp_entries(dir: &std::path::Path) -> Vec<String> {
+    let mut names: Vec<String> = std::fs::read_dir(dir)
+        .unwrap()
+        .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
+        .collect();
+    names.sort();
+    names
+}
+
+fn linked_snippet(id: u64, title: &str, meta: LinkedMeta, content: &str) -> Snippet {
+    Snippet {
+        id,
+        title: title.into(),
+        desc: String::new(),
+        lang: "md".into(),
+        lang_name: "Markdown".into(),
+        tags: vec![],
+        updated: "刚刚".into(),
+        content: content.into(),
+        linked: Some(meta),
+        linked_missing: None,
+    }
+}
+
+#[test]
+fn linked_read_and_save_roundtrip_preserves_bytes_for_lf_crlf_and_bom() {
+    let dir = test_dir("linked_roundtrip");
+    let cases: [(&str, &[u8], &str, bool); 4] = [
+        ("lf.md", b"# T\n\nline\n", "lf", false),
+        ("crlf.md", b"# T\r\n\r\nline\r\n", "crlf", false),
+        ("bom.md", b"\xEF\xBB\xBF# T\r\nline\r\n", "crlf", true),
+        ("bom_lf.MD", b"\xEF\xBB\xBF# T\nline", "lf", true),
+    ];
+    for (name, original, eol, bom) in cases {
+        let path = dir.join(name);
+        std::fs::write(&path, original).unwrap();
+        let p = path.to_string_lossy().into_owned();
+
+        let read = read_markdown(&p).unwrap();
+        let expected_lf = String::from_utf8_lossy(original.strip_prefix(&[0xEF, 0xBB, 0xBF]).unwrap_or(original))
+            .replace("\r\n", "\n");
+        assert_eq!(read.content, expected_lf, "{name} 编辑区内容应归一化为 LF");
+        assert_eq!(read.eol, eol, "{name} 应识别原换行风格");
+        assert_eq!(read.bom, bom, "{name} 应识别 BOM");
+        assert_eq!(read.len, original.len() as u64);
+        assert_eq!(read.title, "T");
+
+        let saved = save_markdown(&p, &read.content, &read.eol, read.bom, read.mtime_ms, read.len, false).unwrap();
+        assert_eq!(saved.status, "saved", "{name} 应写回成功");
+        assert_eq!(std::fs::read(&path).unwrap(), original, "{name} 读入不改再写回应逐字节一致");
+        assert!(saved.mtime_ms.is_some() && saved.len == Some(original.len() as u64));
+    }
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn linked_save_changes_only_edited_spot_and_keeps_style() {
+    let dir = test_dir("linked_fidelity");
+    let path = dir.join("note.md");
+    let p = path.to_string_lossy().into_owned();
+    let original = b"\xEF\xBB\xBF\r\n\r\n# T\r\n\r\nalpha\r\nbeta\r\n\r\n";
+    std::fs::write(&path, original).unwrap();
+
+    let read = read_markdown(&p).unwrap();
+    assert!(read.content.starts_with("\n\n# T"), "读取不应裁剪开头空行");
+    assert!(read.content.ends_with("\n\n"), "读取不应裁剪结尾空行");
+    let edited = read.content.replacen("alpha", "alpha 改", 1);
+    let saved = save_markdown(&p, &edited, &read.eol, read.bom, read.mtime_ms, read.len, false).unwrap();
+    assert_eq!(saved.status, "saved");
+
+    let after = std::fs::read(&path).unwrap();
+    let expected = b"\xEF\xBB\xBF\r\n\r\n# T\r\n\r\nalpha \xE6\x94\xB9\r\nbeta\r\n\r\n";
+    assert_eq!(after, expected, "只应改变编辑处，BOM / CRLF / 首尾空行保持原样");
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn linked_save_detects_external_change_and_force_overwrites() {
+    let dir = test_dir("linked_conflict");
+    let path = dir.join("note.md");
+    let p = path.to_string_lossy().into_owned();
+    std::fs::write(&path, b"# T\nabc\n").unwrap();
+    let read = read_markdown(&p).unwrap();
+
+    std::fs::write(&path, b"# T\nexternal change from other app\n").unwrap();
+    let blocked = save_markdown(&p, "# T\nmine\n", &read.eol, read.bom, read.mtime_ms, read.len, false).unwrap();
+    assert_eq!(blocked.status, "conflict", "外部修改后非 force 必须判冲突");
+    assert!(blocked.mtime_ms.is_none() && blocked.len.is_none());
+    assert_eq!(
+        std::fs::read_to_string(&path).unwrap(),
+        "# T\nexternal change from other app\n",
+        "冲突时绝不覆盖别的软件刚写的内容"
+    );
+
+    let forced = save_markdown(&p, "# T\nmine\n", &read.eol, read.bom, read.mtime_ms, read.len, true).unwrap();
+    assert_eq!(forced.status, "saved", "用户选择覆盖后 force 应写成功");
+    assert_eq!(std::fs::read_to_string(&path).unwrap(), "# T\nmine\n");
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn linked_save_missing_file_returns_missing_and_never_recreates() {
+    let dir = test_dir("linked_missing");
+    let path = dir.join("gone.md");
+    let p = path.to_string_lossy().into_owned();
+    std::fs::write(&path, b"# T\nabc\n").unwrap();
+    let read = read_markdown(&p).unwrap();
+    std::fs::remove_file(&path).unwrap();
+
+    let res = save_markdown(&p, "# T\nmine\n", &read.eol, read.bom, read.mtime_ms, read.len, false).unwrap();
+    assert_eq!(res.status, "missing", "原文件被删除后写回应返回 missing");
+    assert!(!path.exists(), "missing 时绝不重建文件");
+
+    let forced = save_markdown(&p, "# T\nmine\n", &read.eol, read.bom, read.mtime_ms, read.len, true).unwrap();
+    assert_eq!(forced.status, "missing", "即使 force，文件不存在也不重建");
+    assert!(!path.exists());
+    assert_eq!(temp_entries(&dir), Vec::<String>::new(), "不应残留临时文件");
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn linked_save_failure_keeps_target_untouched_and_cleans_temp() {
+    // 情况一：目标路径不是普通文件（例如被同名目录占用）—— 返回错误、目录内内容不动、无临时文件残留
+    let dir = test_dir("linked_fail_dir");
+    let blocked = dir.join("blocked.md");
+    std::fs::create_dir_all(&blocked).unwrap();
+    std::fs::write(blocked.join("keep.txt"), b"keep").unwrap();
+    let err = save_markdown(
+        &blocked.to_string_lossy(),
+        "# T\nmine\n",
+        "lf",
+        false,
+        0,
+        0,
+        true,
+    )
+    .unwrap_err();
+    assert!(err.contains("无法写回"), "应明确报错：{err}");
+    assert_eq!(std::fs::read(blocked.join("keep.txt")).unwrap(), b"keep");
+    assert_eq!(temp_entries(&dir), vec!["blocked.md".to_string()], "不应残留临时文件");
+    std::fs::remove_dir_all(&dir).unwrap();
+
+    // 情况二（Windows）：只读文件替换失败 —— 返回错误、原内容不变、临时文件被清理
+    #[cfg(windows)]
+    {
+        let dir = test_dir("linked_fail_readonly");
+        let path = dir.join("readonly.md");
+        let p = path.to_string_lossy().into_owned();
+        std::fs::write(&path, b"# T\nabc\n").unwrap();
+        let mut perms = std::fs::metadata(&path).unwrap().permissions();
+        perms.set_readonly(true);
+        std::fs::set_permissions(&path, perms).unwrap();
+
+        let read = read_markdown(&p).unwrap();
+        let err = save_markdown(&p, "# T\nmine\n", &read.eol, read.bom, read.mtime_ms, read.len, false)
+            .unwrap_err();
+        assert!(err.contains("写回原文件失败"), "只读文件写回应报错：{err}");
+        assert_eq!(std::fs::read(&path).unwrap(), b"# T\nabc\n", "写回失败不得损坏原文件");
+        assert_eq!(temp_entries(&dir), vec!["readonly.md".to_string()], "失败后临时文件应被清理");
+
+        let mut perms = std::fs::metadata(&path).unwrap().permissions();
+        #[allow(clippy::permissions_set_readonly_false)]
+        perms.set_readonly(false);
+        std::fs::set_permissions(&path, perms).unwrap();
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+}
+
+#[test]
+fn linked_read_rejects_non_utf8_non_markdown_and_missing_paths() {
+    let dir = test_dir("linked_reject");
+    let bad = dir.join("gbk.md");
+    std::fs::write(&bad, [b'#', b' ', 0xFF, 0xFE, 0x80]).unwrap();
+    let err = read_markdown(&bad.to_string_lossy()).unwrap_err();
+    assert!(err.contains("UTF-8"), "非 UTF-8 文件应明确拒收：{err}");
+
+    let txt = dir.join("note.txt");
+    std::fs::write(&txt, "# T\n").unwrap();
+    assert!(read_markdown(&txt.to_string_lossy()).unwrap_err().contains(".md"));
+    assert!(save_markdown(&txt.to_string_lossy(), "x", "lf", false, 0, 0, true)
+        .unwrap_err()
+        .contains(".md"));
+    assert!(read_markdown(&dir.join("nope.md").to_string_lossy()).is_err());
+
+    assert!(is_markdown_path("a.md"));
+    assert!(is_markdown_path("A.MD"));
+    assert!(is_markdown_path("dir/b.markdown"));
+    for bad_path in ["", "a.txt", "a.md.bak", "md", "a.png"] {
+        assert!(!is_markdown_path(bad_path), "{bad_path} 不应被当作 Markdown");
+    }
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn linked_title_derivation_skips_fences_and_falls_back_to_filename() {
+    assert_eq!(derive_linked_title("```\n# 代码里的\n```\n\n# 真正标题 ###\n", "a.md"), "真正标题");
+    assert_eq!(derive_linked_title("~~~md\n# fake\n~~~\n# After", "a.md"), "After");
+    assert_eq!(derive_linked_title("## 只有二级\n正文", "dir/notes.md"), "notes");
+    assert_eq!(derive_linked_title("# C#\n", "a.md"), "C#");
+    assert_eq!(derive_linked_title("#   \n# 有效标题\n", "a.md"), "有效标题");
+    assert_eq!(derive_linked_title("", "dir/空笔记.md"), "空笔记");
+    assert_eq!(derive_linked_title("无标题正文", "/"), "未命名");
+    // 四个空格缩进的 ``` 不是围栏，后面的 `# 标题` 仍可识别
+    assert_eq!(derive_linked_title("    ```\n# 缩进标题\n", "a.md"), "缩进标题");
+    // 四个空格缩进的 `# ` 属于缩进代码，不当作标题（与前端大纲解析口径一致）
+    assert_eq!(derive_linked_title("    # 不是标题\n# 真标题\n", "a.md"), "真标题");
+    assert_eq!(derive_linked_title("    # 不是标题\n正文", "dir/缩进.md"), "缩进");
+}
+
+#[test]
+fn linked_library_sanitize_strips_body_and_hydrate_reads_disk() {
+    let dir = test_dir("linked_hydrate");
+    let src = dir.join("real.md");
+    std::fs::write(&src, "# 真实文件\r\n\r\n正文 SECRET_BODY\r\n").unwrap();
+    let real_meta = LinkedMeta { path: src.to_string_lossy().into_owned(), eol: "crlf".into(), bom: false };
+    let missing_meta = LinkedMeta { path: dir.join("missing.md").to_string_lossy().into_owned(), eol: "lf".into(), bom: false };
+
+    let mut lib = Library {
+        version: 1,
+        snippets: vec![
+            linked_snippet(10, "真实文件", real_meta, "# 真实文件\n\n正文 SECRET_BODY\n"),
+            linked_snippet(11, "丢失文件", missing_meta, "旧正文"),
+        ],
+        tag_groups: vec![],
+    };
+
+    sanitize_library(&mut lib);
+    assert_eq!(lib.snippets[0].content, "", "落盘前关联记录正文必须清空");
+    assert_eq!(lib.snippets[1].content, "");
+    let json = serde_json::to_string(&lib).unwrap();
+    assert!(!json.contains("SECRET_BODY"), "library.json 不应包含关联文件正文");
+    assert!(!json.contains("linkedMissing"), "linked_missing 不应落盘");
+    assert!(json.contains("\"linked\""), "关联元数据必须保留");
+    assert!(json.contains("\"eol\":\"crlf\""));
+
+    hydrate_library(&mut lib);
+    assert_eq!(lib.snippets[0].content, "# 真实文件\n\n正文 SECRET_BODY\n", "加载时应现读磁盘正文");
+    assert_eq!(lib.snippets[0].linked_missing, None);
+    assert_eq!(lib.snippets[1].content, "", "读不到文件的关联记录正文为空");
+    assert_eq!(lib.snippets[1].linked_missing, Some(true), "读不到文件应标记 linked_missing");
+
+    // 旧 library.json（无 linked / linkedMissing 字段）仍能直接反序列化
+    let legacy = r#"{"version":1,"snippets":[{"id":1,"title":"t","desc":"d","lang":"md","langName":"Markdown","tags":[],"updated":"刚刚","content":"plain body"}],"tagGroups":[]}"#;
+    let parsed: Library = serde_json::from_str(legacy).unwrap();
+    assert!(parsed.snippets[0].linked.is_none());
+    assert!(parsed.snippets[0].linked_missing.is_none());
+    assert_eq!(parsed.snippets[0].content, "plain body");
+
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn encrypted_export_after_sanitize_has_no_linked_body_but_keeps_meta() {
+    let dir = test_dir("linked_export");
+    let src = dir.join("doc.md");
+    std::fs::write(&src, "# 文档\n正文 SECRET_BODY 不应进加密包\n").unwrap();
+    let meta = LinkedMeta { path: src.to_string_lossy().into_owned(), eol: "lf".into(), bom: false };
+    let mut lib = Library {
+        version: 1,
+        snippets: vec![linked_snippet(
+            20,
+            "文档",
+            meta.clone(),
+            "# 文档\n正文 SECRET_BODY 不应进加密包\n",
+        )],
+        tag_groups: vec![],
+    };
+    sanitize_library(&mut lib);
+    let payload = encrypt_library(&lib, "pass-19").unwrap();
+    let restored = decrypt_library(&payload, "pass-19").unwrap();
+    assert_eq!(restored.snippets[0].content, "", "加密包只带关联记录，不带正文副本");
+    assert_eq!(restored.snippets[0].linked, Some(meta), "路径/换行/BOM 元数据应保留");
+    let json = serde_json::to_string(&restored).unwrap();
+    assert!(!json.contains("SECRET_BODY"));
     std::fs::remove_dir_all(&dir).unwrap();
 }

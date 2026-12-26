@@ -1,6 +1,6 @@
 use lite_note_lib::window_manager::{
-    parse_shortcut, DeferredReveal, GateKind, HomeSession, OpenRequest, RevealGate, RevealTimeout,
-    SpotlightSession, TrayClickGate,
+    normalize_open_query, parse_shortcut, DeferredReveal, GateKind, HomeSession, OpenRequest,
+    RevealGate, RevealTimeout, SpotlightSession, TrayClickGate,
 };
 use tauri_plugin_global_shortcut::{Code, Modifiers};
 
@@ -138,13 +138,14 @@ fn home_session_starts_closed_and_only_opens_when_requested() {
     // 启动后主页面是关闭的（驻留托盘）：搜索打开内容页不应把主页面打开
     let mut h = HomeSession::new();
     assert!(!h.is_open(), "程序启动时主页面不应处于打开状态");
-    let req = OpenRequest { id: 7, return_home: h.is_open() };
+    let req = OpenRequest { id: 7, return_home: h.is_open(), query: None };
     assert!(!req.return_home, "主页面未打开时，点中记录返回托盘而非回主页面");
+    assert!(req.query.is_none());
 
     // 只有显式打开主页面（双击托盘图标）后，后续内容页关闭才回主页面
     h.open_home();
     assert!(h.is_open());
-    let req2 = OpenRequest { id: 7, return_home: h.is_open() };
+    let req2 = OpenRequest { id: 7, return_home: h.is_open(), query: None };
     assert!(req2.return_home, "主页面已打开时，关闭内容页应回主页面");
 
     // 窗口右上角 X / 关闭内容页后主页面会话结束
@@ -215,4 +216,32 @@ fn reveal_gate_rejects_stale_token_from_previous_wait() {
     assert_ne!(old, new);
     assert!(!g.accept(GateKind::SafeHidden, old), "上一轮迟到的回执不能提前放行新一轮");
     assert!(g.accept(GateKind::SafeHidden, new), "新一轮令牌应生效");
+}
+
+#[test]
+fn open_request_carries_optional_query_for_frontend_locate() {
+    // 搜索窗点中记录时必须把搜索词一起带给主窗口，用于打开后定位到命中处
+    let with_query = OpenRequest { id: 7, return_home: false, query: Some("命中词".into()) };
+    let v = serde_json::to_value(&with_query).unwrap();
+    assert_eq!(v["id"], 7);
+    assert_eq!(v["returnHome"], false);
+    assert_eq!(v["query"], "命中词", "query 应以 camelCase 字段随 open-snippet 传给前端");
+
+    // 没有搜索词时不携带该字段，旧前端/旧逻辑不受影响
+    let plain = OpenRequest { id: 8, return_home: true, query: None };
+    let v2 = serde_json::to_value(&plain).unwrap();
+    assert!(v2.get("query").is_none(), "query 为 None 时不应序列化该字段");
+    assert_eq!(v2["returnHome"], true);
+
+    // OpenRequest 不再 Copy，需要能克隆后重复通知（延迟显示重发同一条请求）
+    let cloned = with_query.clone();
+    assert_eq!(cloned, with_query);
+}
+
+#[test]
+fn normalize_open_query_trims_and_drops_blank() {
+    assert_eq!(normalize_open_query(Some("  命中词 ".into())), Some("命中词".into()));
+    assert_eq!(normalize_open_query(Some("   ".into())), None);
+    assert_eq!(normalize_open_query(Some(String::new())), None);
+    assert_eq!(normalize_open_query(None), None);
 }

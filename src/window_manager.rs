@@ -49,12 +49,22 @@ pub fn home_is_open() -> bool {
     with_home(|h| h.is_open())
 }
 
-/// 通知主窗口前端打开一条记录；`return_home` 决定关闭详情后回主页面还是回到托盘
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+/// 通知主窗口前端打开一条记录；`return_home` 决定关闭详情后回主页面还是回到托盘；
+/// `query` 是触发打开的搜索词（来自搜索窗），主窗口打开后据此定位并高亮命中处
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct OpenRequest {
     pub id: u64,
     pub return_home: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub query: Option<String>,
+}
+
+/// 规整搜索词：去掉首尾空白，空串视作没有搜索词
+pub fn normalize_open_query(query: Option<String>) -> Option<String> {
+    query
+        .map(|q| q.trim().to_string())
+        .filter(|q| !q.is_empty())
 }
 
 /// 通知主窗口前端快速新建；`return_home` 语义同上
@@ -657,7 +667,7 @@ fn schedule_fallback_reveal(
 pub fn open_in_main(app: &AppHandle, req: OpenRequest) {
     request_deferred_main(app, move |app| {
         if let Some(main) = app.get_webview_window("main") {
-            let _ = main.emit("open-snippet", req);
+            let _ = main.emit("open-snippet", &req);
         }
     });
 }

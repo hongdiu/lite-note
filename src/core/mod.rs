@@ -1,4 +1,5 @@
 pub mod crypto;
+pub mod linked;
 pub mod markdown;
 pub mod model;
 pub mod store;

@@ -9,6 +9,9 @@ use tauri_plugin_dialog::DialogExt as _;
 
 use crate::lite_core::{
     crypto::{decrypt_library, encrypt_library},
+    linked::{
+        hydrate_library, read_markdown, sanitize_library, save_markdown, LinkedRead, LinkedSave,
+    },
     markdown::copy_markdown_body,
     model::{Library, Snippet},
     store::{load_library, save_library},
@@ -44,7 +47,9 @@ fn meta_sig(path: &Path) -> Option<(Option<SystemTime>, u64)> {
     Some((meta.modified().ok(), meta.len()))
 }
 
-fn update_cache(path: &Path, lib: Library, state: &State<'_, AppState>) {
+fn update_cache(path: &Path, mut lib: Library, state: &State<'_, AppState>) {
+    // 缓存只保存清洗后的库（关联记录不带正文副本），每次读取时再按磁盘现读水合
+    sanitize_library(&mut lib);
     if let Ok(mut guard) = state.cache.lock() {
         let sig = meta_sig(path);
         *guard = Some(DataCache {
@@ -58,15 +63,24 @@ fn update_cache(path: &Path, lib: Library, state: &State<'_, AppState>) {
 
 fn load_cached(path: &Path, state: &State<'_, AppState>) -> Result<Library, String> {
     let sig = meta_sig(path);
+    let mut lib = None;
     if let Ok(guard) = state.cache.lock() {
         if let Some(c) = guard.as_ref() {
             if c.path == path && sig == Some((c.modified, c.len)) {
-                return Ok(c.library.clone());
+                lib = Some(c.library.clone());
             }
         }
     }
-    let lib = load_library(path).map_err(|e| e.to_string())?;
-    update_cache(path, lib.clone(), state);
+    let mut lib = match lib {
+        Some(lib) => lib,
+        None => {
+            let lib = load_library(path).map_err(|e| e.to_string())?;
+            update_cache(path, lib.clone(), state);
+            lib
+        }
+    };
+    // 关联文件内容不缓存：每次返回前现读磁盘，别的软件改动后列表/搜索立即反映最新正文
+    hydrate_library(&mut lib);
     Ok(lib)
 }
 
@@ -77,8 +91,9 @@ pub fn load_data(state: State<'_, AppState>) -> Result<Library, String> {
 }
 
 #[tauri::command]
-pub fn save_data(lib: Library, state: State<'_, AppState>) -> Result<(), String> {
+pub fn save_data(mut lib: Library, state: State<'_, AppState>) -> Result<(), String> {
     let path = data_path(&state)?;
+    sanitize_library(&mut lib);
     save_library(&path, &lib).map_err(|e| e.to_string())?;
     update_cache(&path, lib, &state);
     Ok(())
@@ -87,7 +102,8 @@ pub fn save_data(lib: Library, state: State<'_, AppState>) -> Result<(), String>
 #[tauri::command]
 pub fn export_encrypted(password: String, state: State<'_, AppState>) -> Result<String, String> {
     let path = data_path(&state)?;
-    let lib = load_cached(&path, &state)?;
+    let mut lib = load_cached(&path, &state)?;
+    sanitize_library(&mut lib);
     encrypt_library(&lib, &password).map_err(|e| e.to_string())
 }
 
@@ -106,7 +122,9 @@ pub async fn export_encrypted_to_file(
     state: State<'_, AppState>,
 ) -> Result<Option<String>, String> {
     let path = data_path(&state)?;
-    let lib = load_cached(&path, &state)?;
+    let mut lib = load_cached(&path, &state)?;
+    // 加密包不含关联文件正文，只带关联记录与元数据
+    sanitize_library(&mut lib);
     let payload = encrypt_library(&lib, &password).map_err(|e| e.to_string())?;
 
     let builder = window
@@ -138,11 +156,55 @@ pub fn import_encrypted(
     password: String,
     state: State<'_, AppState>,
 ) -> Result<Library, String> {
-    let lib = decrypt_library(&payload, &password).map_err(|e| e.to_string())?;
+    let mut lib = decrypt_library(&payload, &password).map_err(|e| e.to_string())?;
+    sanitize_library(&mut lib);
     let path = data_path(&state)?;
     save_library(&path, &lib).map_err(|e| e.to_string())?;
     update_cache(&path, lib.clone(), &state);
-    Ok(lib)
+    // 与 load_data 一致：返回前按当前磁盘水合关联文件
+    let mut out = lib;
+    hydrate_library(&mut out);
+    Ok(out)
+}
+
+/// 弹出系统文件对话框，多选本地 Markdown 文件；取消返回空数组
+#[tauri::command]
+pub async fn pick_markdown_files(window: tauri::Window) -> Result<Vec<String>, String> {
+    let builder = window
+        .dialog()
+        .file()
+        .set_title("关联 Markdown 文件")
+        .add_filter("Markdown 文件", &["md", "markdown"])
+        .set_parent(&window);
+    let chosen = tauri::async_runtime::spawn_blocking(move || builder.blocking_pick_files())
+        .await
+        .map_err(|e| format!("文件选择对话框启动失败：{e}"))?;
+    Ok(chosen
+        .unwrap_or_default()
+        .into_iter()
+        .filter_map(|p| p.into_path().ok())
+        .map(|p| p.to_string_lossy().into_owned())
+        .collect())
+}
+
+/// 读取关联的 Markdown 原文件（UTF-8 校验、识别换行风格/BOM、推导默认标题）
+#[tauri::command]
+pub fn read_markdown_file(path: String) -> Result<LinkedRead, String> {
+    read_markdown(&path)
+}
+
+/// 写回关联的 Markdown 原文件；外部已修改且未 force 时返回 conflict，文件丢失返回 missing
+#[tauri::command]
+pub fn save_markdown_file(
+    path: String,
+    content: String,
+    eol: String,
+    bom: bool,
+    base_mtime_ms: u64,
+    base_len: u64,
+    force: bool,
+) -> Result<LinkedSave, String> {
+    save_markdown(&path, &content, &eol, bom, base_mtime_ms, base_len, force)
 }
 
 /// 一键复制当前记录的 Markdown 正文（不含标题、描述、标签）到系统剪贴板
@@ -253,13 +315,14 @@ pub fn home_view_ready(app: tauri::AppHandle, token: u64) {
 }
 
 #[tauri::command]
-pub fn open_in_main(id: u64, app: tauri::AppHandle, state: State<'_, AppState>) {
+pub fn open_in_main(id: u64, query: Option<String>, app: tauri::AppHandle, state: State<'_, AppState>) {
     let req = crate::window_manager::OpenRequest {
         id,
         return_home: crate::window_manager::home_is_open(),
+        query: crate::window_manager::normalize_open_query(query),
     };
     if let Ok(mut pending) = state.pending_open.lock() {
-        *pending = Some(req);
+        *pending = Some(req.clone());
     }
     crate::window_manager::open_in_main(&app, req);
 }

@@ -1,5 +1,14 @@
 use serde::{Deserialize, Serialize};
 
+/// 关联的本地 Markdown 文件元数据：原文件路径、换行风格（lf/crlf）、是否带 UTF-8 BOM
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct LinkedMeta {
+    pub path: String,
+    pub eol: String,
+    pub bom: bool,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct Snippet {
@@ -12,6 +21,12 @@ pub struct Snippet {
     pub updated: String,
     /// 一整篇 Markdown 文档：说明文字与围栏代码块混排
     pub content: String,
+    /// 关联的本地 Markdown 文件；普通片段为 None。旧 library.json 没有该字段也能直接读取
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub linked: Option<LinkedMeta>,
+    /// 仅运行时由加载流程写入：关联文件读不到时为 true，不落盘
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub linked_missing: Option<bool>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -69,6 +84,8 @@ async fn fetch_with_retry(url: &str, max: u32) -> Result<String> {
 ```
 
 调用方式：`fetch_with_retry(url, 3).await?;`"##.into(),
+                    linked: None,
+                    linked_missing: None,
                 },
                 Snippet {
                     id: 2,
@@ -100,6 +117,8 @@ export function useDebounce<T>(value: T, delay = 300): T {
   return debounced;
 }
 ```"##.into(),
+                    linked: None,
+                    linked_missing: None,
                 },
                 Snippet {
                     id: 3,
@@ -130,6 +149,8 @@ def idempotent_write(request_no: str, payload: dict):
     repo.save_result(request_no, result)
     return result
 ```"##.into(),
+                    linked: None,
+                    linked_missing: None,
                 },
                 Snippet {
                     id: 4,
@@ -156,6 +177,8 @@ FROM performance_schema.events_statements_summary_by_digest
 ORDER BY avg_wait DESC
 LIMIT 10;
 ```"##.into(),
+                    linked: None,
+                    linked_missing: None,
                 },
                 Snippet {
                     id: 5,
@@ -178,6 +201,8 @@ git branch -r --merged origin/main \
   | sed 's|origin/||' \
   | xargs -n1 git branch -d
 ```"##.into(),
+                    linked: None,
+                    linked_missing: None,
                 },
                 Snippet {
                     id: 6,
@@ -206,6 +231,8 @@ git branch -r --merged origin/main \
 ## 字段变更
 ## 兼容性与迁移
 ```"##.into(),
+                    linked: None,
+                    linked_missing: None,
                 },
             ],
             tag_groups: vec![
