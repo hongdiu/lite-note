@@ -1,0 +1,13 @@
+   Compiling lite-note v0.1.0 (D:\AIPlay\workspace\code-note)
+    Finished `release` profile [optimized] target(s) in 5m 55s
+
+=== Deliverables in dist ===
+Lite Note_0.1.0_x64-setup.exe (2,291,992 bytes)
+LiteNote-0.1.0-win64.zip (3,119,511 bytes)
+[OK] NSIS installer: Lite Note_0.1.0_x64-setup.exe (Finished 1 bundle)
+[OK] Portable zip: LiteNote-0.1.0-win64.zip
+target/release/lite-note.exe SHA-256 = c55b491550b1d0fa9982b2b30c13b850109ba393ad247521ba8893b5a4f3e809
+dist/LiteNote-0.1.0-win64.zip SHA-256 = ad6b9c34d11623e86133a6f3b9f006def5808b369c135f66efca867880a0ac10
+zip 内 lite-note.exe 与 target/release/lite-note.exe 字节一致：True
+二进制中 remote-debugging-port 出现次数：0
+前端源码核对：ui/index.html 含 mdOutline=1、dMdSource=0；ui/app.js 含 isLinkedDetail=10、isSourceMode=0；ui/style.css 含 .md-outline 右边框规则

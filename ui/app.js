@@ -4,12 +4,11 @@ const listen = window.__TAURI__?.event?.listen || (async () => () => {});
 const IN_SPOTLIGHT = new URLSearchParams(location.search).get("mode")==="spotlight";
 let snippets = [], tagGroups = [];
 
-/* ---------- 第十九轮：关联 Markdown、原文自动保存、大纲、正文命中定位 ---------- */
-let srcState=null;            // 关联文件原文编辑的保存状态机（普通片段为 null）
+/* ---------- 第十九/二十轮：关联 Markdown 所见即所得、自动写回、大纲、正文命中定位 ---------- */
+let srcState=null;            // 关联文件写回状态机（普通片段为 null）
 let detailHitQuery="";        // 打开详情时要定位的搜索词
-let outlineItems=[], outlineCurrent=-1, outlineTimer=null;
-const SRC_LINE_H=22, SRC_PAD_TOP=14;
-const SAVE_DEBOUNCE_MS=1000, OUTLINE_DEBOUNCE_MS=100;
+let outlineItems=[], outlineCurrent=-1;
+const SAVE_DEBOUNCE_MS=1000;
 
 /* ---------- 设置：主题 / 玻璃透明度 / 置顶 / 开机自启，全部由 Rust 侧 config.json 持有 ---------- */
 const DEFAULT_SETTINGS={shortcut:"Ctrl+Alt+K",theme:"glass",panelAlpha:1,alwaysOnTop:false,autostart:false};
@@ -424,25 +423,32 @@ const BLOCK_PREFIX={h1:"# ",h2:"## ",h3:"### ",ul:"- ",ol:"1. ",quote:"> "};
 
 function parseMarkdown(md){
   const lines=(md||"").replace(/\r\n?/g,"\n").split("\n");
+  const trimEol=s=>s.replace(/[ \t]+$/,"");
   const out=[];let i=0;
   while(i<lines.length){
     const line=lines[i];
     const fence=line.match(/^\s*```([\w+-]*)\s*$/);
     if(fence){
+      // 代码块内容原样保留（含缩进与行尾空格），避免破坏代码语义
       const lang=fence[1]||"text",buf=[];i++;
       while(i<lines.length&&!/^\s*```\s*$/.test(lines[i])){buf.push(lines[i]);i++}
       if(i<lines.length)i++;
       out.push({type:"code",lang,text:buf.join("\n")});
       continue;
     }
-    if(!line.trim()){i++;continue}
+    const clean=trimEol(line);
+    if(!clean.trim()){i++;continue}
     let m;
-    if((m=line.match(/^(#{1,3})\s+(.*)$/))){out.push({type:"h"+m[1].length,text:m[2]});i++;continue}
-    if((m=line.match(/^>\s?(.*)$/))){out.push({type:"quote",text:m[1]});i++;continue}
-    if((m=line.match(/^\s*[-*+]\s+(.*)$/))){out.push({type:"ul",text:m[1]});i++;continue}
-    if((m=line.match(/^\s*\d+[.)]\s+(.*)$/))){out.push({type:"ol",text:m[1]});i++;continue}
-    const buf=[line];i++;
-    while(i<lines.length&&lines[i].trim()&&!/^\s*```/.test(lines[i])&&!/^(#{1,3})\s+/.test(lines[i])&&!/^>\s?/.test(lines[i])&&!/^\s*([-*+]|\d+[.)])\s+/.test(lines[i])){buf.push(lines[i]);i++}
+    if((m=clean.match(/^(#{1,3})\s+(.*)$/))){out.push({type:"h"+m[1].length,text:m[2]});i++;continue}
+    if((m=clean.match(/^>\s?(.*)$/))){out.push({type:"quote",text:m[1]});i++;continue}
+    if((m=clean.match(/^\s*[-*+]\s+(.*)$/))){out.push({type:"ul",text:m[1]});i++;continue}
+    if((m=clean.match(/^\s*\d+[.)]\s+(.*)$/))){out.push({type:"ol",text:m[1]});i++;continue}
+    const buf=[clean];i++;
+    while(i<lines.length){
+      const nx=trimEol(lines[i]);
+      if(!nx.trim()||/^\s*```/.test(nx)||/^(#{1,3})\s+/.test(nx)||/^>\s?/.test(nx)||/^\s*([-*+]|\d+[.)])\s+/.test(nx))break;
+      buf.push(nx);i++;
+    }
     out.push({type:"p",text:buf.join("\n")});
   }
   return out;
@@ -488,7 +494,7 @@ function inlineToMd(n){
   return inlineChildren(n);
 }
 function markdownFromBlock(ed){
-  return inlineToMd(ed).replace(/\n+$/,"");
+  return inlineToMd(ed).replace(/[ \t]+$/gm,"").replace(/\n+$/,"");
 }
 function blockEditable(idx){
   return $("dMd").querySelector('.md-edit[data-idx="'+idx+'"]');
@@ -537,9 +543,10 @@ function flushActiveBlock(){
   if(ed)b.text=markdownFromBlock(ed);
 }
 function syncEditorContent(){
-  if(!editingSnippet)return;
+  if(!editingSnippet||(srcState&&srcState.loading))return;
   flushActiveBlock();
   editingSnippet.content=serializeBlocks(blocks);
+  onLinkedContentChange();
 }
 
 /* ---------- 代码块：高亮层在下撑高度，透明 textarea 叠在上面编辑 ---------- */
@@ -556,7 +563,9 @@ function buildCodeBlock(b,idx){
 
   const area=document.createElement("div");area.className="code-area";
   const pre=document.createElement("pre");pre.className="code-surface";pre.setAttribute("aria-hidden","true");
+  const locked=!!(srcState&&srcState.loading);
   const ta=document.createElement("textarea");ta.className="code-input";ta.spellcheck=false;ta.placeholder="在这里写代码…";
+  ta.readOnly=locked;
   ta.value=b.text||"";
   const paint=()=>{pre.innerHTML=highlight(b.text||"",b.lang||"text")};
   paint();
@@ -597,6 +606,7 @@ function buildCodeBlock(b,idx){
 
 /* ---------- 块事件 ---------- */
 function onBlockInput(e){
+  if(srcState&&srcState.loading)return;
   const ed=e.currentTarget,idx=+ed.dataset.idx,b=blocks[idx];
   if(!b)return;
   activeBlock=idx;
@@ -622,7 +632,7 @@ function onBlockInput(e){
     }
   }
   syncEditorContent();
-  if(!isSourceMode())refreshOutline();
+  refreshOutline();
 }
 function onBlockKeyDown(e){
   const ed=e.currentTarget,idx=+ed.dataset.idx,b=blocks[idx];
@@ -701,7 +711,7 @@ function onBlockPaste(e){
   }
   b.text=markdownFromBlock(ed);
   syncEditorContent();
-  if(!isSourceMode())refreshOutline();
+  refreshOutline();
 }
 
 /* ---------- 内容区全选（Ctrl/Cmd+A） ----------
@@ -814,37 +824,12 @@ function bindEditorScopeEvents(){
   });
 }
 
-/* ---------- 标题大纲（原文模式 / 块模式共用一套侧栏） ---------- */
-function isSourceMode(){return !!(editingSnippet&&editingSnippet.linked)}
+/* ---------- 标题大纲（编辑区左侧，关联文件与库内片段共用） ---------- */
 function outlineLabel(text){
   return String(text||"").replace(/`([^`]*)`/g,"$1").replace(/\*\*([^*]+)\*\*/g,"$1").replace(/\*([^*]+)\*/g,"$1").replace(/\s+/g," ").trim();
 }
-/* 原文模式：逐行识别 1~3 级标题，跳过 ``` / ~~~ 围栏代码块里的 # */
-function parseSourceOutline(text){
-  const out=[];let fence=null;
-  String(text||"").split("\n").forEach((raw,i)=>{
-    const lead=raw.length-raw.trimStart().length;
-    const line=lead<=3?raw.trimStart():raw;
-    const fm=lead<=3?line.match(/^(`{3,}|~{3,})/):null;
-    if(fm){
-      const ch=fm[1][0];
-      if(!fence){fence=ch;return}
-      if(fence===ch&&line.slice(fm[1].length).trim()===""){fence=null;return}
-    }
-    if(fence)return;
-    const m=line.match(/^(#{1,3})\s+(.*)$/);
-    if(!m)return;
-    let t=m[2].trim();
-    const noHash=t.replace(/#+$/,"");
-    if(noHash.length<t.length&&(noHash===""||/\s$/.test(noHash)))t=noHash.trim();
-    t=outlineLabel(t);
-    if(t)out.push({level:m[1].length,text:t,line:i});
-  });
-  return out;
-}
 function currentOutlineItems(){
   if(!editingSnippet)return [];
-  if(isSourceMode())return parseSourceOutline($("dMdSource").value);
   const out=[];
   blocks.forEach((b,i)=>{
     if((b.type==="h1"||b.type==="h2"||b.type==="h3")&&String(b.text||"").trim()){
@@ -862,23 +847,15 @@ function updateOutlineCurrent(){
   const box=$("moList");
   if(!box||!outlineItems.length){outlineCurrent=-1;return}
   let cur=0;
-  if(isSourceMode()){
-    const ta=$("dMdSource");
-    // 以视口上三分之一处为参考线：点击大纲跳转后目标标题刚好落在这条线上成为当前项，继续滚动时章节切换也自然
-    const refLine=Math.floor((ta.scrollTop+ta.clientHeight/3-SRC_PAD_TOP)/SRC_LINE_H);
-    const topLine=Math.max(0,refLine);
-    for(let i=0;i<outlineItems.length;i++){if(outlineItems[i].line<=topLine)cur=i;else break}
-  }else{
-    const host=$("dMd"),hr=host.getBoundingClientRect();
-    // 与原文模式一致以视口上三分之一为参考线：定位/点击大纲后目标标题落在这条线附近即成为当前项
-    const refLine=Math.floor(host.clientHeight/3);
-    for(let i=0;i<outlineItems.length;i++){
-      const ed=blockEditable(outlineItems[i].idx);if(!ed)continue;
-      if(ed.getBoundingClientRect().top-hr.top<=refLine)cur=i;else break;
-    }
-    // 已滚到底仍够不到参考线时（末尾章节太靠下），当前项取最后一个标题
-    if(host.scrollHeight>host.clientHeight+2&&host.scrollTop+host.clientHeight>=host.scrollHeight-2)cur=outlineItems.length-1;
+  const host=$("dMd"),hr=host.getBoundingClientRect();
+  // 以视口上三分之一为参考线：点击大纲或定位命中后目标标题落在这条线附近即成为当前项
+  const refLine=Math.floor(host.clientHeight/3);
+  for(let i=0;i<outlineItems.length;i++){
+    const ed=blockEditable(outlineItems[i].idx);if(!ed)continue;
+    if(ed.getBoundingClientRect().top-hr.top<=refLine)cur=i;else break;
   }
+  // 已滚到底仍够不到参考线时（末尾章节太靠下），当前项取最后一个标题
+  if(host.scrollHeight>host.clientHeight+2&&host.scrollTop+host.clientHeight>=host.scrollHeight-2)cur=outlineItems.length-1;
   outlineCurrent=cur;
   paintOutlineCurrent();
 }
@@ -900,23 +877,15 @@ function refreshOutline(){
 }
 function jumpToOutline(i){
   const it=outlineItems[i];if(!it||!editingSnippet)return;
-  if(isSourceMode()){
-    const ta=$("dMdSource"),lines=ta.value.split("\n");
-    let pos=0;
-    for(let n=0;n<it.line&&n<lines.length;n++)pos+=lines[n].length+1;
-    ta.focus();
-    try{ta.setSelectionRange(pos,pos)}catch(e){}
-    ta.scrollTop=Math.max(0,it.line*SRC_LINE_H+SRC_PAD_TOP-Math.floor(ta.clientHeight/3));
-    outlineCurrent=i;paintOutlineCurrent();
-  }else{
-    const ed=blockEditable(it.idx);if(!ed)return;
-    const host=$("dMd");
-    const align=()=>{const hr=host.getBoundingClientRect(),er=ed.getBoundingClientRect();host.scrollTop+=er.top-hr.top-12};
-    align();
-    focusBlock(it.idx,"start");
-    align();
-    outlineCurrent=i;paintOutlineCurrent();
-  }
+  const ed=blockEditable(it.idx);if(!ed)return;
+  const host=$("dMd");
+  // 让目标标题落在视口上三分之一参考线上方一点：随后滚动事件按同一参考线重算当前项时仍指向它
+  const ref=Math.floor(host.clientHeight/3);
+  const align=()=>{const hr=host.getBoundingClientRect(),er=ed.getBoundingClientRect();host.scrollTop+=er.top-hr.top-ref+8};
+  align();
+  focusBlock(it.idx,"start");
+  align();
+  outlineCurrent=i;paintOutlineCurrent();
 }
 
 /* ---------- 正文命中定位（打开详情后滚到命中处并选中/高亮） ---------- */
@@ -944,19 +913,6 @@ function selectTextInElement(root,q){
   const r=document.createRange();
   r.setStart(sn,so);r.setEnd(en,eo);
   sel.removeAllRanges();sel.addRange(r);
-  return true;
-}
-function locateSourceHit(q){
-  const ta=$("dMdSource");if(!ta||!q)return false;
-  const text=ta.value,low=text.toLowerCase(),ql=q.toLowerCase();
-  const k=low.indexOf(ql);if(k<0)return false;
-  let line=0;for(let i=0;i<k;i++)if(text.charCodeAt(i)===10)line++;
-  ta.focus();
-  try{ta.setSelectionRange(k,k+q.length)}catch(e){}
-  const target=Math.max(0,line*SRC_LINE_H+SRC_PAD_TOP-Math.floor(ta.clientHeight/3));
-  ta.scrollTop=target;
-  requestAnimationFrame(()=>{if(srcState&&$("dMdSource")===ta){ta.scrollTop=target;updateOutlineCurrent()}});
-  updateOutlineCurrent();
   return true;
 }
 function blockRawText(b){
@@ -998,8 +954,6 @@ function locateBlockHit(q){
 function locateHitInCurrentDetail(q){
   q=String(q||"").trim();
   if(!q||!editingSnippet)return false;
-  clearHitBlocks();
-  if(isSourceMode())return locateSourceHit(q);
   return locateBlockHit(q);
 }
 
@@ -1020,8 +974,9 @@ function renderBlocks(){
       mk.className="md-marker";mk.contentEditable="false";mk.textContent=b.type==="ul"?"•":olN+".";
       row.appendChild(mk);
     }
+    const locked=!!(srcState&&srcState.loading);
     const ed=document.createElement("div");
-    ed.className="md-edit";ed.contentEditable="true";ed.spellcheck=false;
+    ed.className="md-edit";ed.contentEditable=locked?"false":"true";ed.spellcheck=false;
     ed.dataset.idx=idx;
     if(b.type==="p")ed.dataset.ph="写点什么…";
     ed.innerHTML=b.text?inlineRender(b.text):"";
@@ -1033,13 +988,17 @@ function renderBlocks(){
     host.appendChild(row);
   });
   activeBlock=-1;
-  if(editingSnippet&&!isSourceMode())refreshOutline();
+  if(editingSnippet)refreshOutline();
+}
+/* 关联记录只认磁盘水合来的 content，绝不回退到旧记录的 md/code 字段 */
+function editorSourceText(s){
+  return s.linked?(s.content||""):(s.content||s.md||s.code||"");
 }
 function renderEditor(){
   const s=editingSnippet;
   setFootStatus(isNew?"填写后点「保存片段」加入列表":"说明与代码都可直接改，即时生效","");
   $("dSave").textContent=isNew?"保存片段":"完成";
-  blocks=parseMarkdown(s.content||s.md||s.code||"");
+  blocks=parseMarkdown(editorSourceText(s));
   renderBlocks();
   $("dMd").scrollTop=0;
 }
@@ -1068,7 +1027,7 @@ function applyInline(fmt){
   }
   blocks[idx].text=markdownFromBlock(ed);
   syncEditorContent();
-  if(!isSourceMode())refreshOutline();
+  refreshOutline();
 }
 function toggleBlockType(type){
   const{idx}=toolbarTarget();
@@ -1083,13 +1042,14 @@ function insertCodeBlock(){
   blocks.splice(idx,0,{type:"code",lang:"rust",text:""});
   renderBlocks();syncEditorContent();focusCode(idx);
 }
+function isLinkedDetail(){return !!(editingSnippet&&editingSnippet.linked)}
 function openDetail(s,asNew,hitQuery){
   editingSnippet=s;isNew=!!asNew;
   detailHitQuery=String(hitQuery||"").trim();
   resetSourceState();
   clearHitBlocks();
   const linkedMode=!isNew&&!!s.linked;
-  const lang=linkedMode?"md":inferLang(s.content||s.md||s.code||"");
+  const lang=linkedMode?"md":inferLang(editorSourceText(s));
   $("dIcon").textContent=langIcon[lang]||"·";
   $("dIcon").style.setProperty("--lang-tint",langTint[lang]||"#9aa2b4");
   $("dTitleView").style.display=isNew?"none":"block";
@@ -1099,38 +1059,25 @@ function openDetail(s,asNew,hitQuery){
   $("dTagPicker").hidden=true;
   renderTagEditor();
   $("dDelete").style.display=isNew?"none":"";
-  const src=$("dMdSource"),md=$("dMd");
-  if(linkedMode){
-    $("ebLabel").textContent="Markdown 原文";
-    $("dLinkedPath").textContent=s.linked.path||"";
-    $("dLinkedPath").hidden=false;
-    $("mdTools").hidden=true;
-    md.hidden=true;md.innerHTML="";
-    blocks=[];activeBlock=-1;
-    src.hidden=false;
-    $("dSave").textContent="完成";
-    $("dCopy").title="只复制当前编辑区的 Markdown 原文，不写回原文件";
-    $("detailOverlay").classList.add("show");
-    document.body.classList.add("detail-open");
-    const ready=initLinkedEditor(s);
-    updateOutlineCurrent();
-    return ready;
-  }
   $("ebLabel").textContent="Markdown 所见即所得";
-  $("dLinkedPath").hidden=true;$("dLinkedPath").textContent="";
+  $("dLinkedPath").hidden=!linkedMode;
+  $("dLinkedPath").textContent=linkedMode?(s.linked.path||""):"";
   $("mdTools").hidden=false;
-  src.hidden=true;src.value="";
-  md.hidden=false;
   $("dCopy").title="只复制 Markdown 正文，不含标题描述标签";
-  renderEditor();
   $("detailOverlay").classList.add("show");
   document.body.classList.add("detail-open");
+  if(linkedMode){
+    // 关联文件先读磁盘最新内容，再按所见即所得块编辑器渲染
+    return initLinkedEditor(s);
+  }
+  setEditorLoading(false);
+  renderEditor();
   updateOutlineCurrent();
   if(detailHitQuery)locateBlockHit(detailHitQuery);
   return Promise.resolve();
 }
 
-/* ---------- 关联 Markdown 原文编辑：自动保存、冲突二选一、丢失/失败提示、关闭前保存 ---------- */
+/* ---------- 关联 Markdown 所见即所得：自动写回、冲突二选一、丢失/失败提示、关闭前保存 ---------- */
 function clockNow(){
   const d=new Date(),p=n=>String(n).padStart(2,"0");
   return p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());
@@ -1155,10 +1102,8 @@ function hideSaveBar(){
 }
 function resetSourceState(){
   if(srcState&&srcState.timer){clearTimeout(srcState.timer);srcState.timer=null}
-  if(outlineTimer){clearTimeout(outlineTimer);outlineTimer=null}
   srcState=null;
   hideSaveBar();
-  const ta=$("dMdSource");if(ta)ta.readOnly=false;
 }
 /* 现读水合/写回改变「文件找不到」状态时，同步刷新后台列表上的丢失角标 */
 function setLinkedMissing(s,val){
@@ -1168,16 +1113,21 @@ function setLinkedMissing(s,val){
   s.linkedMissing=v;
   renderResults();
 }
+/* 读盘期间锁住编辑区与工具栏，避免用户输入被随后到达的磁盘内容静默覆盖 */
+function setEditorLoading(locked){
+  const host=$("dMd"),tools=$("mdTools");
+  if(host)host.classList.toggle("loading",!!locked);
+  if(tools)tools.classList.toggle("disabled",!!locked);
+}
 async function initLinkedEditor(s){
-  const ta=$("dMdSource");
   const st={timer:null,chain:Promise.resolve(),saving:false,loading:true,conflict:false,missing:false,error:"",
     savedText:"",baseMtimeMs:0,baseLen:0,eol:(s.linked&&s.linked.eol)||"lf",bom:!!(s.linked&&s.linked.bom)};
   srcState=st;
-  ta.value=s.content||"";
-  ta.readOnly=true;
+  blocks=[];activeBlock=-1;
   hideSaveBar();
+  setEditorLoading(true);
+  renderBlocks();
   setFootStatus("正在读取原文件…","saving");
-  refreshOutline();
   let r=null,err="";
   try{
     r=await invoke("read_markdown_file",{path:s.linked.path});
@@ -1185,12 +1135,13 @@ async function initLinkedEditor(s){
   }catch(e){err=String(e&&e.message?e.message:e)}
   if(srcState!==st||editingSnippet!==s||!s.linked)return;
   st.loading=false;
+  setEditorLoading(false);
   if(err){
     setLinkedMissing(s,true);st.missing=true;
-    ta.value="";ta.readOnly=true;s.content="";
+    s.content="";
     showSaveBar("文件找不到：原文件可能已被移动或删除，无法保存；记录仍在，可移除关联记录","missing");
+    renderEditor();
     setFootStatus("文件找不到","missing");
-    refreshOutline();
     return;
   }
   if(st.eol!==r.eol||st.bom!==!!r.bom){
@@ -1201,11 +1152,13 @@ async function initLinkedEditor(s){
   st.baseMtimeMs=Number(r.mtimeMs)||0;st.baseLen=Number(r.len)||0;
   st.savedText=r.content||"";
   s.content=st.savedText;setLinkedMissing(s,false);
-  ta.value=st.savedText;ta.readOnly=false;
   hideSaveBar();
+  renderEditor();
+  // 以编辑器规范化后的正文作为干净基线：避免仅打开/复制就因末尾换行等差异被判「未保存」
+  st.savedText=serializeBlocks(blocks);
+  s.content=st.savedText;
   setFootStatus("已同步原文件","saved");
-  refreshOutline();
-  if(detailHitQuery)locateSourceHit(detailHitQuery);
+  if(detailHitQuery)locateBlockHit(detailHitQuery);
 }
 /* 串行保存队列：同一时刻只有一个写回在飞；期间的新输入由防抖定时器或关闭前再补存 */
 function saveSource(force){
@@ -1213,11 +1166,16 @@ function saveSource(force){
   if(!s||!st||!s.linked)return Promise.resolve("clean");
   if(st.timer){clearTimeout(st.timer);st.timer=null}
   const run=async()=>{
-    if(srcState!==st||editingSnippet!==s||!s.linked)return "stale";
-    const ta=$("dMdSource");
-    const text=ta.value;
-    if(!force&&text===st.savedText&&!st.error&&!st.conflict&&!st.missing)return "clean";
-    if(ta.readOnly)return "stale";
+    if(srcState!==st||editingSnippet!==s||!s.linked||st.loading)return "stale";
+    // 冲突态只允许通过「用我的版本覆盖」(force=true) 写回，Ctrl+S / 防抖不得绕过冲突守卫
+    if(!force&&st.conflict){
+      showSaveBar("原文件已被其他程序修改","conflict");
+      setFootStatus("未保存（原文件已被其他程序修改）","conflict");
+      return "conflict";
+    }
+    const text=s.content;
+    // 内容与干净基线一致时不写盘（包括打开即丢失/冲突/失败态，避免把提示条改写成「修改仍在编辑区」）
+    if(!force&&text===st.savedText)return "clean";
     st.saving=true;
     setFootStatus("保存中…","saving");
     let res=null,err="";
@@ -1237,9 +1195,10 @@ function saveSource(force){
     if(status==="saved"){
       st.error="";st.conflict=false;st.missing=false;
       st.baseMtimeMs=Number(res.mtimeMs)||0;st.baseLen=Number(res.len)||0;
-      st.savedText=text;s.content=text;setLinkedMissing(s,false);
+      // 只更新基线，不覆盖 editingSnippet.content：保存期间可能有更新的块编辑
+      st.savedText=text;setLinkedMissing(s,false);
       hideSaveBar();
-      if(ta.value===text){setFootStatus("已保存 "+clockNow(),"saved");return "saved"}
+      if(s.content===text){setFootStatus("已保存 "+clockNow(),"saved");return "saved"}
       setFootStatus("未保存","dirty");
       return "saved";
     }
@@ -1264,28 +1223,34 @@ function saveSource(force){
   st.chain=p.catch(()=>{});
   return p;
 }
-function onSourceInput(){
-  const s=editingSnippet,st=srcState,ta=$("dMdSource");
+/* 块编辑器每次把块序列化回 editingSnippet.content 后，触发关联文件的防抖写回；
+   内容回到已保存基线时不制造假「未保存」也不再调度写回（例如干净态点复制正文 / 改回原文） */
+function onLinkedContentChange(){
+  const s=editingSnippet,st=srcState;
   if(!s||!st||!s.linked)return;
-  s.content=ta.value;
-  if(outlineTimer)clearTimeout(outlineTimer);
-  outlineTimer=setTimeout(()=>{outlineTimer=null;if(isSourceMode())refreshOutline()},OUTLINE_DEBOUNCE_MS);
   if(st.timer){clearTimeout(st.timer);st.timer=null}
   if(st.loading)return;
-  if(st.conflict){setFootStatus("未保存（原文件已被其他程序修改）","conflict");return}
-  if(st.missing){setFootStatus("未保存（文件找不到，无法保存）","missing");return}
+  const clean=s.content===st.savedText;
+  if(!clean){
+    if(st.conflict){setFootStatus("未保存（原文件已被其他程序修改）","conflict");return}
+    if(st.missing){setFootStatus("未保存（文件找不到，无法保存）","missing");return}
+    if(st.error){st.error="";hideSaveBar()}
+    setFootStatus("未保存","dirty");
+    st.timer=setTimeout(()=>{st.timer=null;if(srcState===st)saveSource(false)},SAVE_DEBOUNCE_MS);
+    return;
+  }
   if(st.error){st.error="";hideSaveBar()}
-  setFootStatus("未保存","dirty");
-  st.timer=setTimeout(()=>{st.timer=null;if(srcState===st)saveSource(false)},SAVE_DEBOUNCE_MS);
+  if(st.conflict){setFootStatus("未保存（原文件已被其他程序修改）","conflict");return}
+  if(st.missing){setFootStatus("文件找不到","missing");return}
+  if($("dFootHint").dataset.state!=="saved")setFootStatus("已保存 "+clockNow(),"saved");
 }
 /* 关闭前处理：干净直接关；有未保存修改先立即保存，成功才关；冲突/丢失/失败不关并保留提示条 */
 async function flushLinkedClose(explicit){
   const s=editingSnippet,st=srcState;
   if(!s||!st||!s.linked)return true;
-  const ta=$("dMdSource");
-  if(st.loading||ta.readOnly)return true;
+  if(st.loading)return true;
   if(st.timer){clearTimeout(st.timer);st.timer=null}
-  const hasUnsaved=()=>ta.value!==st.savedText;
+  const hasUnsaved=()=>s.content!==st.savedText;
   if(st.conflict){
     if(explicit)showSaveBar("原文件已被其他程序修改","conflict");
     return false;
@@ -1307,7 +1272,7 @@ async function flushLinkedClose(explicit){
 }
 async function tryCloseDetail(explicit){
   if(!editingSnippet){closeDetail(true);leaveDetailView();return true}
-  if(isSourceMode()){
+  if(isLinkedDetail()){
     if(srcState&&srcState.loading){closeDetail(true);leaveDetailView();return true}
     const ok=await flushLinkedClose(explicit);
     if(!ok)return false;
@@ -1330,10 +1295,19 @@ async function reloadLinkedFromDisk(){
   const s=editingSnippet,st=srcState;
   if(!s||!st||!s.linked)return;
   if(st.timer){clearTimeout(st.timer);st.timer=null}
+  // 等在飞的写回结束再读盘，避免旧基线保存覆盖重载结果
+  await st.chain;
+  if(srcState!==st||editingSnippet!==s||!s.linked)return;
+  st.loading=true;
+  setEditorLoading(true);
+  renderBlocks();
+  setFootStatus("正在重新读取原文件…","saving");
   try{
     const r=await invoke("read_markdown_file",{path:s.linked.path});
     if(srcState!==st||editingSnippet!==s)return;
     if(!r)throw new Error("读取失败");
+    st.loading=false;
+    setEditorLoading(false);
     st.conflict=false;st.missing=false;st.error="";
     st.baseMtimeMs=Number(r.mtimeMs)||0;st.baseLen=Number(r.len)||0;
     st.savedText=r.content||"";
@@ -1342,16 +1316,21 @@ async function reloadLinkedFromDisk(){
       s.linked.eol=st.eol;s.linked.bom=st.bom;
       persist();
     }
-    const ta=$("dMdSource");
-    ta.readOnly=false;ta.value=st.savedText;
     s.content=st.savedText;setLinkedMissing(s,false);
     hideSaveBar();
+    renderEditor();
+    st.savedText=serializeBlocks(blocks);
+    s.content=st.savedText;
     setFootStatus("已重新加载原文件","saved");
-    refreshOutline();
+    if(detailHitQuery)locateBlockHit(detailHitQuery);
   }catch(e){
     if(srcState!==st||editingSnippet!==s)return;
+    st.loading=false;
+    setEditorLoading(false);
     st.missing=true;st.conflict=false;st.error="";setLinkedMissing(s,true);
-    showSaveBar("原文件已被移动或删除，无法保存；修改仍在编辑区，可复制正文","missing");
+    st.savedText="";s.content="";
+    showSaveBar("文件找不到：原文件可能已被移动或删除，无法保存；记录仍在，可移除关联记录","missing");
+    renderEditor();
     setFootStatus("文件找不到","missing");
   }
 }
@@ -1411,6 +1390,7 @@ function closeDetail(skipCommit){
   if(!skipCommit&&editingSnippet)commitEditor();
   clearAllSelected();
   resetSourceState();
+  setEditorLoading(false);
   clearHitBlocks();
   detailHitQuery="";
   $("detailOverlay").classList.remove("show");
@@ -1446,8 +1426,8 @@ $("navSnippets").onclick=()=>setView("snippets");
 $("navTags").onclick=()=>setView("tags");
 async function handleQuickAdd(){
   if(IN_SPOTLIGHT){invoke("quick_add_in_main");return}
-  // 正在编辑关联原文时（含未保存修改/冲突/丢失）：新建前先尝试写回，不成功则留在当前内容页，不静默丢字
-  if($("detailOverlay").classList.contains("show")&&isSourceMode()){
+  // 正在编辑关联文件时（含未保存修改/冲突/丢失）：新建前先尝试写回，不成功则留在当前内容页，不静默丢字
+  if($("detailOverlay").classList.contains("show")&&isLinkedDetail()){
     if(srcState&&srcState.loading)return;
     if(!(await flushLinkedClose(false)))return;
   }
@@ -1469,7 +1449,7 @@ $("dDelete").onclick=async()=>{
     ?"确定移除关联「"+s.title+"」吗？只移除 Lite Note 里的关联记录，不会删除原文件。"
     :"确定删除记录「"+s.title+"」吗？删除后不可恢复。";
   if(!confirm(msg))return;
-  if(linked&&isSourceMode()&&srcState){
+  if(linked&&isLinkedDetail()&&srcState){
     if(srcState.loading)return;
     // 移除记录也是关闭路径：未保存的修改先尝试写回；冲突/丢失/失败时不移除记录，保留提示条
     if(!(await flushLinkedClose(true)))return;
@@ -1488,8 +1468,7 @@ $("dDelete").onclick=async()=>{
 $("dCopy").onclick=async()=>{
   if(!editingSnippet)return;
   if(isNew&&!$("dTitleInput").value.trim()){alert("请先填写标题并保存片段");return}
-  if(isSourceMode())editingSnippet.content=$("dMdSource").value;
-  else syncEditorContent();
+  syncEditorContent();
   try{
     await invoke("copy_markdown_text",{snippet:editingSnippet});
     const btn=$("dCopy");btn.textContent="✓ 已复制正文";
@@ -1498,6 +1477,7 @@ $("dCopy").onclick=async()=>{
 };
 $("search").addEventListener("input",e=>{query=e.target.value;selected=0;renderResults(true)});
 document.querySelectorAll(".md-tools button").forEach(b=>b.onclick=()=>{
+  if(srcState&&srcState.loading)return;
   const f=b.dataset.fmt;
   if(f==="codeblock"){insertCodeBlock();return}
   if(f==="h2"){toggleBlockType("h2");return}
@@ -1518,17 +1498,15 @@ document.addEventListener("click",e=>{
 });
 
 bindEditorScopeEvents();
-/* 原文编辑、大纲点击与滚动、冲突二选一按钮 */
-$("dMdSource").addEventListener("input",onSourceInput);
-$("dMdSource").addEventListener("scroll",()=>{if(isSourceMode())updateOutlineCurrent()});
-$("dMd").addEventListener("scroll",()=>{if(editingSnippet&&!isSourceMode())updateOutlineCurrent()});
+/* 大纲点击与滚动、冲突二选一按钮 */
+$("dMd").addEventListener("scroll",()=>{if(editingSnippet)updateOutlineCurrent()});
 $("moList").addEventListener("click",e=>{
   const b=e.target&&e.target.closest?e.target.closest(".mo-item"):null;
   if(!b)return;
   jumpToOutline(+b.dataset.idx);
 });
 $("msbReload").onclick=()=>{reloadLinkedFromDisk()};
-$("msbOverwrite").onclick=()=>{if(isSourceMode())saveSource(true)};
+$("msbOverwrite").onclick=()=>{if(isLinkedDetail())saveSource(true)};
 
 $("winMin").onclick=()=>invoke("minimize_main");
 $("winMax").onclick=()=>invoke("toggle_maximize_main");
@@ -1548,9 +1526,9 @@ document.addEventListener("keydown",e=>{
     return;
   }
   if((e.metaKey||e.ctrlKey)&&k==="n"){e.preventDefault();handleQuickAdd();return}
-  // 关联文件原文编辑：Ctrl+S 立即写回（不等 1 秒防抖）
+  // 关联文件编辑：Ctrl+S 立即写回（不等 1 秒防抖）
   if((e.metaKey||e.ctrlKey)&&k==="s"&&!IN_SPOTLIGHT){
-    if($("detailOverlay").classList.contains("show")&&isSourceMode()){
+    if($("detailOverlay").classList.contains("show")&&isLinkedDetail()){
       e.preventDefault();
       saveSource(false);
       return;
@@ -1755,8 +1733,8 @@ if(IN_SPOTLIGHT){
     if(!s)return;
     const sameOpen=$("detailOverlay").classList.contains("show")&&editingSnippet&&!isNew&&editingSnippet.id===id;
     if(!sameOpen){
-      // 正在编辑另一条关联原文且有未保存修改：先尝试保存；冲突/丢失/失败时不替换当前内容页，保留提示条
-      if($("detailOverlay").classList.contains("show")&&isSourceMode()&&!(srcState&&srcState.loading)){
+      // 正在编辑另一条关联文件且有未保存修改：先尝试保存；冲突/丢失/失败时不替换当前内容页，保留提示条
+      if($("detailOverlay").classList.contains("show")&&isLinkedDetail()&&!(srcState&&srcState.loading)){
         if(!(await flushLinkedClose(false))){
           if(returnHome)document.body.classList.remove("safe-hidden");
           await waitForPaint();
@@ -1778,9 +1756,9 @@ if(IN_SPOTLIGHT){
     await waitForPaint();
     invoke("present_main");
   }
-  // 将被新的快速新建替换前：关联文件原文有未保存修改先尝试保存，冲突/丢失/失败则保留当前编辑页
+  // 将被新的快速新建替换前：关联文件有未保存修改先尝试保存，冲突/丢失/失败则保留当前编辑页
   async function canReplaceDetail(){
-    if($("detailOverlay").classList.contains("show")&&isSourceMode()){
+    if($("detailOverlay").classList.contains("show")&&isLinkedDetail()){
       if(srcState&&srcState.loading)return true;
       return flushLinkedClose(false);
     }
@@ -1814,7 +1792,7 @@ if(IN_SPOTLIGHT){
   // 关联文件有未保存修改且保存不成功（冲突/丢失/失败）时不关闭内容页，保留提示条等用户处理。
   async function showHomeView(){
     if($("detailOverlay").classList.contains("show")){
-      if(isSourceMode()){
+      if(isLinkedDetail()){
         if(!(srcState&&srcState.loading)&&!(await flushLinkedClose(false))){
           document.body.classList.remove("safe-hidden");
           return;
@@ -1858,7 +1836,7 @@ if(IN_SPOTLIGHT){
   // 关联文件保存不成功（冲突/丢失/失败）时不关闭内容页并保留提示条，下次打开主窗口仍在原处。
   listen("main-close-requested",async()=>{
     if($("detailOverlay").classList.contains("show")){
-      if(isSourceMode()){
+      if(isLinkedDetail()){
         if(srcState&&srcState.loading){closeDetail(true)}
         else if(await flushLinkedClose(false)){closeDetail(true)}
       }else{

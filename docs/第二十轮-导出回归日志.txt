@@ -1,0 +1,12 @@
+PASS | 打开导入导出面板时路径提示隐藏 | {"shown":true,"pathHidden":true}
+PASS | 成功时显示完整路径 | "D:\\备份\\lite-note 加密包\\lite-note-backup-20261225.lite"
+PASS | 调用 export_encrypted_to_file 且传入口令与默认文件名 | {"cmd":"export_encrypted_to_file","args":{"password":"test-pass","defaultName":"lite-note-backup-20261228.lite"}}
+PASS | 成功时按钮给出反馈且无弹窗报错 | ✓ 已导出加密包 / 
+PASS | 取消时不显示路径、不报错 | {"hidden":true,"text":"","btn":"导出加密包","alerts":[]}
+PASS | 取消时按钮保持默认文案 | 导出加密包
+PASS | 写入失败时弹失败提示且不显示路径 | {"hidden":true,"alerts":["导出失败：Error: 写入文件失败：拒绝访问"]}
+PASS | 含特殊字符路径按纯文本原样显示且无注入 | {"text":"D:\\测试<em>路径\\\"&\\backup.lite","injected":0}
+PASS | 重开导入导出面板时清空旧路径 | {"hidden":true,"text":""}
+PASS | 空口令不调用导出命令 | {"calls":0,"alerts":["导出失败：Error: 写入文件失败：拒绝访问","请先设置加密口令"]}
+
+合计 10 项：通过 10，失败 0

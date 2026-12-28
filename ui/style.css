@@ -583,6 +583,7 @@ body.safe-hidden:not(.spotlight) .app-shell{display:none}
 .editor-bar .spacer{flex:1}
 .md-tools{display:flex;gap:4px}
 .md-tools[hidden]{display:none}
+.md-tools.disabled,.md-body.loading{pointer-events:none;opacity:.55}
 .md-tools button{font:inherit;font-size:11px;font-weight:700;color:var(--tx-2);background:var(--s-raised);border:1px solid var(--bd-2);padding:4px 9px;border-radius:6px;cursor:pointer;transition:.15s;white-space:nowrap}
 .md-tools button:hover{color:var(--tx);background:var(--s-raised-hover)}
 .md-tools button.tb-codeblock{color:var(--ac)}
@@ -630,24 +631,12 @@ body.safe-hidden:not(.spotlight) .app-shell{display:none}
 .dt-opt.on{color:var(--tx-chip);background:linear-gradient(135deg,var(--l1,var(--s-inset)),var(--l2,var(--s-raised)));border-color:var(--bd-hi);box-shadow:inset 0 1px 0 var(--shine),var(--shadow-btn)}
 .dt-opt.on::before{content:"✓";font-size:10px;font-weight:800}
 .dt-picker-empty{font-size:11px;color:var(--tx-3);padding:4px 0}
-/* 第十九轮：原文编辑区 + 大纲侧栏 + 保存提示条（只引用主题 token） */
+/* 第二十轮：左侧大纲侧栏 + 保存提示条（只引用主题 token） */
 .editor-split{flex:1;min-height:0;display:flex}
 .editor-main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;position:relative}
-#detailOverlay .md-body[hidden]{display:none}
-textarea.md-source{
-  flex:1;min-height:0;width:100%;resize:none;border:none;outline:none;display:block;
-  padding:14px 16px;background:transparent;color:var(--tx-body);
-  font-family:"Cascadia Mono","Consolas",monospace;font-size:13px;line-height:22px;letter-spacing:0;
-  white-space:pre;overflow:auto;tab-size:2;scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) transparent;
-}
-textarea.md-source[hidden]{display:none}
-textarea.md-source:read-only{color:var(--tx-2)}
-textarea.md-source::selection{background:var(--cd-sel);color:var(--tx-strong)}
-textarea.md-source::-webkit-scrollbar{width:6px;height:6px}
-textarea.md-source::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border-radius:6px}
 .editor-bar .eb-path{margin-left:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:"Cascadia Mono","Consolas",monospace;font-size:10.5px;color:var(--tx-3);user-select:text}
 .editor-bar .eb-path[hidden]{display:none}
-.md-outline{width:188px;flex:none;min-height:0;display:flex;flex-direction:column;border-left:1px solid var(--bd-2);background:var(--s-side-bg)}
+.md-outline{width:188px;flex:none;min-height:0;display:flex;flex-direction:column;border-right:1px solid var(--bd-2);background:var(--s-side-bg)}
 .mo-title{padding:12px 14px 8px;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--tx-3);flex:none}
 .mo-list{flex:1;min-height:0;overflow-y:auto;padding:0 8px 12px;display:flex;flex-direction:column;gap:2px;scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) transparent}
 .mo-list::-webkit-scrollbar{width:6px}
