@@ -584,14 +584,11 @@ body.safe-hidden:not(.spotlight) .app-shell{display:none}
 .detail-head p{font-size:12px;color:var(--tx-2);margin-top:5px}
 .close-x{margin-left:auto;background:var(--s-raised);border:1px solid var(--bd-2);color:var(--tx-2);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:16px;line-height:1}
 .close-x:hover{color:var(--tx);background:var(--s-raised-hover)}
-/* 内容页右上角：全屏按钮与关闭按钮并列 */
+/* 内容页右上角：最大化/还原按钮与关闭按钮并列 */
 .detail-head-actions{display:flex;gap:8px;align-items:center;margin-left:auto;flex:none}
 .detail-head-actions .close-x{margin-left:0}
-.detail-fs{background:var(--s-raised);border:1px solid var(--bd-2);color:var(--tx-2);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:15px;line-height:1}
-.detail-fs:hover{color:var(--tx);background:var(--s-raised-hover)}
-/* Windows 系统级全屏时贴满屏幕，避免无边框透明窗口留下一圈边距 */
-body.main-fullscreen #detailOverlay{padding:0}
-body.main-fullscreen #detailOverlay .detail{border-radius:0;border:none}
+.detail-max{background:var(--s-raised);border:1px solid var(--bd-2);color:var(--tx-2);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:15px;line-height:1}
+.detail-max:hover{color:var(--tx);background:var(--s-raised-hover)}
 /* 统一编辑区：一整篇 Markdown 所见即所得，说明与高亮代码块混排 */
 .editor-bar{display:flex;align-items:center;gap:9px;padding:10px 24px;border-bottom:1px solid var(--bd-2);font-size:11px;color:var(--tx-3);white-space:nowrap}
 .editor-bar .eb-label{font-weight:700;color:var(--tx);letter-spacing:.01em;flex:none}

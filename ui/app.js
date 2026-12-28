@@ -7,7 +7,7 @@ let snippets = [], tagGroups = [];
 /* ---------- 第十九/二十轮：关联 Markdown 所见即所得、自动写回、大纲、正文命中定位 ---------- */
 let srcState=null;            // 关联文件写回状态机（普通片段为 null）
 let detailHitQuery="";        // 打开详情时要定位的搜索词
-let mainFullscreen=false;     // 主窗口是否处于 Windows 系统级全屏
+let mainMaximized=false;      // 主窗口是否最大化（内容页右上角最大化/还原按钮状态）
 let outlineItems=[], outlineCurrent=-1;
 const SAVE_DEBOUNCE_MS=1000;
 
@@ -1139,6 +1139,7 @@ function openDetail(s,asNew,hitQuery){
   $("dCopy").title="只复制 Markdown 正文，不含标题描述标签";
   $("detailOverlay").classList.add("show");
   document.body.classList.add("detail-open");
+  syncMaximizedState();
   if(linkedMode){
     // 关联文件先读磁盘最新内容，再按所见即所得块编辑器渲染
     return initLinkedEditor(s);
@@ -1581,26 +1582,28 @@ $("moList").addEventListener("click",e=>{
 $("msbReload").onclick=()=>{reloadLinkedFromDisk()};
 $("msbOverwrite").onclick=()=>{if(isLinkedDetail())saveSource(true)};
 
-function setMainFullscreen(on){
-  mainFullscreen=!!on;
-  document.body.classList.toggle("main-fullscreen",mainFullscreen);
-  const b=$("dFullscreen");
-  if(b){b.textContent=mainFullscreen?"⤢":"⛶";b.title=mainFullscreen?"退出全屏":"全屏";b.setAttribute("aria-label",b.title)}
+function setMainMaximized(on){
+  mainMaximized=!!on;
+  const b=$("dMaximize");
+  if(b){b.textContent=mainMaximized?"⤢":"⛶";b.title=mainMaximized?"还原窗口":"最大化窗口";b.setAttribute("aria-label",b.title)}
 }
-async function toggleMainFullscreen(){
-  const on=await invoke("toggle_fullscreen_main");
-  setMainFullscreen(on);
+async function toggleMainMaximize(){
+  const on=await invoke("toggle_maximize_main");
+  setMainMaximized(!!on);
 }
-$("dFullscreen").onclick=()=>toggleMainFullscreen();
+async function syncMaximizedState(){
+  try{setMainMaximized(!!(await invoke("is_main_maximized")))}catch(e){}
+}
+$("dMaximize").onclick=()=>toggleMainMaximize();
 $("winMin").onclick=()=>invoke("minimize_main");
-$("winMax").onclick=()=>{if(mainFullscreen)toggleMainFullscreen();else invoke("toggle_maximize_main")};
+$("winMax").onclick=()=>{toggleMainMaximize()};
 $("winClose").onclick=()=>invoke("close_main_request");
 document.querySelector(".topbar").addEventListener("mousedown",e=>{
   if(e.button===0&&!e.target.closest("button"))invoke("start_drag_main");
 });
 document.querySelector(".topbar").addEventListener("dblclick",e=>{
   if(e.target.closest("button"))return;
-  if(mainFullscreen)toggleMainFullscreen();else invoke("toggle_maximize_main");
+  toggleMainMaximize();
 });
 
 document.addEventListener("keydown",e=>{
@@ -1611,7 +1614,6 @@ document.addEventListener("keydown",e=>{
     return;
   }
   if((e.metaKey||e.ctrlKey)&&k==="n"){e.preventDefault();handleQuickAdd();return}
-  if(!IN_SPOTLIGHT&&e.key==="F11"){e.preventDefault();toggleMainFullscreen();return}
   // 关联文件编辑：Ctrl+S 立即写回（不等 1 秒防抖）
   if((e.metaKey||e.ctrlKey)&&k==="s"&&!IN_SPOTLIGHT){
     if($("detailOverlay").classList.contains("show")&&isLinkedDetail()){
@@ -1622,7 +1624,6 @@ document.addEventListener("keydown",e=>{
   }
   if(e.key==="Escape"){
     if(IN_SPOTLIGHT){invoke("hide_spotlight");return}
-    if(mainFullscreen){e.preventDefault();toggleMainFullscreen();return}
     // 顺序：设置面板 → 详情 → 导入导出，逐级关闭，最后一层才清空搜索
     if($("settingsOverlay").classList.contains("show")){$("settingsOverlay").classList.remove("show");return}
     if($("detailOverlay").classList.contains("show")){tryCloseDetail(true);return}

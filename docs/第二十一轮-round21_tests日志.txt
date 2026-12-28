@@ -28,13 +28,14 @@ PASS | B14 行内改名失焦取消不改动数据也不写盘 | {"tags":[["标�
 PASS | B15 分组空名与重名均被拒绝 | {"grpEmpty":"分组名不能为空","grpDup":{"toast":"分组「分组乙」已存在","names":["分组甲","分组乙"]}}
 PASS | B16 标签与分组同名一律拒绝，与当前筛选状态无关 | {"toast":"标签「分组甲」已存在","tags":[["标签甲","标签乙"],["标签乙"]]}
 PASS | B17 新建标签/分组按 Esc 取消不触发全局 Esc | {"query":"保留关键词","search":"保留关键词","tags":["标签甲","标签乙","标签丙"],"groups":2}
-PASS | C1 全屏按钮位于内容页右上角、在 × 左侧且可见 | {"fsRight":687,"fsLeft":657,"xLeft":695,"xRight":725,"headRight":741,"visible":true}
-PASS | C2 点击全屏按钮调用系统级全屏命令并切换为退出全屏态 | {"on":true,"body":true,"title":"退出全屏","text":"⤢","calls":1}
-PASS | C3 全屏态内容页贴满屏幕，无边距无圆角 | {"pad":"0px","radius":"0px"}
-PASS | C4 全屏态按 Esc 只退出全屏，不关闭内容页 | {"on":false,"detailShown":true,"calls":2}
-PASS | C5 再点一次全屏按钮退出全屏并恢复按钮状态 | {"on":false,"body":false,"title":"全屏","calls":4}
-PASS | C6 F11 可切换全屏 | {"on":true,"calls":5}
-PASS | C7 全屏态点顶栏最大化先退出全屏，不叠加最大化 | {"on":false,"maximizeCalls":0,"fullCalls":6}
-PASS | C8 非全屏态按 Esc 仍按原逻辑关闭内容页 | {"on":false,"detailShown":false}
-PASS | C9 全屏态行内改名按 Esc 取消不会退出全屏 | {"on":true,"fullCalls":1}
-合计 33 项：通过 33，失败 0
+PASS | C1 最大化按钮位于内容页右上角、在 × 左侧且可见 | {"fsRight":687,"fsLeft":657,"xLeft":695,"xRight":725,"headRight":741,"visible":true,"title":"最大化窗口"}
+PASS | C2 点击内容页按钮只调用窗口最大化命令，切换为还原态 | {"on":true,"title":"还原窗口","text":"⤢","calls":["toggle_maximize_main"],"maximized":true}
+PASS | C3 最大化后内容页保持窗口内正常边距与圆角，不铺满屏幕 | {"pad":"8px","radius":"20px"}
+PASS | C4 最大化后编辑工具栏、大纲与保存按钮仍然可见，不被盖住 | {"tools":true,"outline":true,"save":true}
+PASS | C5 最大化态按 Esc 只关闭内容页，窗口保持最大化 | {"on":true,"maximized":true,"detailShown":false,"maxCalls":1}
+PASS | C6 重新打开内容页时按钮与窗口当前最大化状态同步 | {"on":true,"title":"还原窗口","text":"⤢","maxCalls":1}
+PASS | C7 再点一次最大化按钮还原窗口并恢复按钮状态 | {"on":false,"maximized":false,"title":"最大化窗口","text":"⛶","maxCalls":2}
+PASS | C8 顶栏最大化按钮与内容页按钮共用同一最大化命令并同步按钮状态 | {"fs4":{"on":true,"title":"还原窗口","maxCalls":3},"fs5":{"on":false,"title":"最大化窗口","maxCalls":4}}
+PASS | C9 按 F11 不再触发系统全屏或最大化 | {"on":false,"calls":[]}
+PASS | C10 最大化态行内改名按 Esc 取消不会还原窗口，也不关闭内容页 | {"on":true,"detailShown":true,"maxCalls":1}
+合计 34 项：通过 34，失败 0

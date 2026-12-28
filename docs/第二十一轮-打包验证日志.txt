@@ -1,8 +1,11 @@
    Compiling lite-note v0.1.0 (D:\AIPlay\workspace\code-note)
-    Finished `release` profile [optimized] target(s) in 4m 37s
-=== Deliverables ===
-dist\LiteNote-0.1.0-win64.zip (3,115,032 bytes)
-dist\Lite Note_0.1.0_x64-setup.exe (2,284,894 bytes)
-[OK] zip inner exe == target/release/lite-note.exe
-[OK] NSIS: Finished 1 bundle
-remote-debugging-port count: 0
+    Finished `release` profile [optimized] target(s) in 7m 01s
+
+=== 用户纠正后重建（全屏改为窗口最大化） ===
+[OK] cargo build --release (exit 0)
+[OK] Portable zip: dist\LiteNote-0.1.0-win64.zip (3,114,334 bytes)
+[OK] NSIS: Finished 1 bundle -> dist\Lite Note_0.1.0_x64-setup.exe (2,285,851 bytes)
+[OK] zip inner lite-note.exe == target/release/lite-note.exe
+[OK] remote-debugging-port count: 0
+[OK] binary tokens: is_main_maximized=1, toggle_fullscreen_main=0, toggle_maximize_main=1
+[NOTE] dist\lite-note.exe 为正在运行的旧实例文件（PID 9112 占用），未覆盖；本轮交付为 zip 与安装包。

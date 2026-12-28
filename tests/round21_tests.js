@@ -1,4 +1,4 @@
-// 第二十一轮：内容页系统级全屏、标签与分组改名、清空示例数据、透明度全页统一生效。
+// 第二十一轮：内容页窗口最大化/还原、标签与分组改名、清空示例数据、透明度全页统一生效。
 // 用系统 Edge headless 加载真实 ui/index.html + ui/app.js，注入 __TAURI__ 桩模拟窗口命令与本地数据。
 // 用法：node tests/round21_tests.js
 const os = require("os");
@@ -70,14 +70,15 @@ const DATA = {
 
 function stubSource(data) {
   return `
-    window.__calls=[]; window.__listeners={}; window.__alerts=[]; window.__toasts=[]; window.__fullscreen=false; window.__settings={theme:"glass",panelAlpha:1,shortcut:"Ctrl+Alt+K",alwaysOnTop:false,autostart:false};
+    window.__calls=[]; window.__listeners={}; window.__alerts=[]; window.__toasts=[]; window.__maximized=false; window.__settings={theme:"glass",panelAlpha:1,shortcut:"Ctrl+Alt+K",alwaysOnTop:false,autostart:false};
     window.alert=m=>window.__alerts.push(String(m));
     window.__TAURI__={
       core:{invoke:async(cmd,args)=>{
         window.__calls.push({cmd,args});
         if(cmd==="get_settings")return window.__settings;
         if(cmd==="set_panel_alpha"){window.__settings.panelAlpha=args.alpha;return args.alpha}
-        if(cmd==="toggle_fullscreen_main"){window.__fullscreen=!window.__fullscreen;return window.__fullscreen}
+        if(cmd==="toggle_maximize_main"){window.__maximized=!window.__maximized;return window.__maximized}
+        if(cmd==="is_main_maximized")return window.__maximized;
         if(cmd==="load_data")return JSON.parse(JSON.stringify(window.__data));
         if(cmd==="save_data"){window.__lastSaved=args&&args.lib;return null}
         return null;
@@ -112,7 +113,7 @@ async function openPage(port) {
   await cdp.send("Page.reload", { ignoreCache: true });
   let ready = false;
   for (let i = 0; i < 50; i++) {
-    ready = await cdp.eval(`typeof snippets!=="undefined"&&snippets.length===2&&!!document.getElementById("dFullscreen")`);
+    ready = await cdp.eval(`typeof snippets!=="undefined"&&snippets.length===2&&!!document.getElementById("dMaximize")`);
     if (ready) break;
     await sleep(100);
   }
@@ -380,72 +381,101 @@ async function run() {
       addEsc.query === "保留关键词" && addEsc.search === "保留关键词" &&
       addEsc.tags.length === 3 && addEsc.groups === 2, JSONS(addEsc));
 
-    /* ---------- C 内容页右上角 Windows 系统级全屏 ---------- */
+    /* ---------- C 内容页右上角最大化 / 还原（Windows 窗口最大化，保留任务栏） ---------- */
+    await cdp.eval(`(()=>{window.__maximized=false;window.__calls=[];openDetail(snippets[0],false,"")})()`);
+    await sleep(60);
     const geom = await cdp.eval(`(()=>{
       const o=document.getElementById("detailOverlay");o.classList.add("show");
-      const fs=document.getElementById("dFullscreen"),x=document.querySelector("#detailOverlay .close-x");
+      const fs=document.getElementById("dMaximize"),x=document.querySelector("#detailOverlay .close-x");
       const fr=fs.getBoundingClientRect(),xr=x.getBoundingClientRect(),hr=document.querySelector("#detailOverlay .detail-head").getBoundingClientRect();
-      return {fsRight:fr.right,fsLeft:fr.left,xLeft:xr.left,xRight:xr.right,headRight:hr.right,visible:getComputedStyle(fs).display!=="none"&&fr.width>0};
+      return {fsRight:fr.right,fsLeft:fr.left,xLeft:xr.left,xRight:xr.right,headRight:hr.right,visible:getComputedStyle(fs).display!=="none"&&fr.width>0,title:fs.title};
     })()`);
-    check("C1 全屏按钮位于内容页右上角、在 × 左侧且可见",
-      geom.visible && geom.fsRight <= geom.xLeft + 1 && geom.fsLeft > geom.headRight - 100,
+    check("C1 最大化按钮位于内容页右上角、在 × 左侧且可见",
+      geom.visible && geom.fsRight <= geom.xLeft + 1 && geom.fsLeft > geom.headRight - 100 && geom.title === "最大化窗口",
       JSONS(geom));
 
-    await cdp.eval(`document.getElementById("dFullscreen").click()`);
+    await cdp.eval(`(()=>{window.__calls=[];document.getElementById("dMaximize").click()})()`);
     await sleep(60);
-    const fs1 = await cdp.eval(`({on:mainFullscreen,body:document.body.classList.contains("main-fullscreen"),title:document.getElementById("dFullscreen").title,text:document.getElementById("dFullscreen").textContent,calls:window.__calls.filter(c=>c.cmd==="toggle_fullscreen_main").length})`);
-    check("C2 点击全屏按钮调用系统级全屏命令并切换为退出全屏态",
-      fs1.on && fs1.body && fs1.title === "退出全屏" && fs1.text === "⤢" && fs1.calls === 1,
+    const fs1 = await cdp.eval(`({
+      on:mainMaximized,title:document.getElementById("dMaximize").title,text:document.getElementById("dMaximize").textContent,
+      calls:window.__calls.map(c=>c.cmd),maximized:window.__maximized
+    })`);
+    check("C2 点击内容页按钮只调用窗口最大化命令，切换为还原态",
+      fs1.on && fs1.maximized && fs1.title === "还原窗口" && fs1.text === "⤢" &&
+      JSONS(fs1.calls) === JSONS(["toggle_maximize_main"]),
       JSONS(fs1));
 
-    const fullStyle = await cdp.eval(`({pad:getComputedStyle(document.getElementById("detailOverlay")).padding,radius:getComputedStyle(document.querySelector("#detailOverlay .detail")).borderRadius})`);
-    check("C3 全屏态内容页贴满屏幕，无边距无圆角",
-      fullStyle.pad === "0px" && fullStyle.radius === "0px", JSONS(fullStyle));
+    const maxStyle = await cdp.eval(`({
+      pad:getComputedStyle(document.getElementById("detailOverlay")).padding,
+      radius:getComputedStyle(document.querySelector("#detailOverlay .detail")).borderRadius
+    })`);
+    check("C3 最大化后内容页保持窗口内正常边距与圆角，不铺满屏幕",
+      maxStyle.pad === "8px" && maxStyle.radius === "20px", JSONS(maxStyle));
+
+    const toolsVisible = await cdp.eval(`(()=>{
+      const tools=document.getElementById("mdTools"),outline=document.getElementById("mdOutline"),save=document.getElementById("dSave");
+      const r=el=>{const b=el.getBoundingClientRect();return b.width>0&&b.height>0};
+      return {tools:r(tools)&&getComputedStyle(tools).display!=="none",outline:r(outline),save:r(save)&&getComputedStyle(save).display!=="none"};
+    })()`);
+    check("C4 最大化后编辑工具栏、大纲与保存按钮仍然可见，不被盖住",
+      toolsVisible.tools && toolsVisible.outline && toolsVisible.save, JSONS(toolsVisible));
 
     await cdp.eval(`document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}))`);
     await sleep(60);
-    const fs2 = await cdp.eval(`({on:mainFullscreen,detailShown:document.getElementById("detailOverlay").classList.contains("show"),calls:window.__calls.filter(c=>c.cmd==="toggle_fullscreen_main").length})`);
-    check("C4 全屏态按 Esc 只退出全屏，不关闭内容页",
-      fs2.on === false && fs2.detailShown && fs2.calls === 2, JSONS(fs2));
+    const fs2 = await cdp.eval(`({
+      on:mainMaximized,maximized:window.__maximized,
+      detailShown:document.getElementById("detailOverlay").classList.contains("show"),
+      maxCalls:window.__calls.filter(c=>c.cmd==="toggle_maximize_main").length
+    })`);
+    check("C5 最大化态按 Esc 只关闭内容页，窗口保持最大化",
+      fs2.on === true && fs2.maximized === true && !fs2.detailShown && fs2.maxCalls === 1, JSONS(fs2));
 
-    await cdp.eval(`document.getElementById("dFullscreen").click()`);
+    // 故意先把前端状态置为未最大化，验证 openDetail 会按后端实际状态重新同步
+    await cdp.eval(`mainMaximized=false`);
+    await cdp.eval(`openDetail(snippets[0],false,"")`);
     await sleep(60);
-    await cdp.eval(`document.getElementById("dFullscreen").click()`);
-    await sleep(60);
-    const fs3 = await cdp.eval(`({on:mainFullscreen,body:document.body.classList.contains("main-fullscreen"),title:document.getElementById("dFullscreen").title,calls:window.__calls.filter(c=>c.cmd==="toggle_fullscreen_main").length})`);
-    check("C5 再点一次全屏按钮退出全屏并恢复按钮状态",
-      fs3.on === false && !fs3.body && fs3.title === "全屏" && fs3.calls === 4, JSONS(fs3));
+    const fsSync = await cdp.eval(`({
+      on:mainMaximized,title:document.getElementById("dMaximize").title,text:document.getElementById("dMaximize").textContent,
+      maxCalls:window.__calls.filter(c=>c.cmd==="toggle_maximize_main").length
+    })`);
+    check("C6 重新打开内容页时按钮与窗口当前最大化状态同步",
+      fsSync.on === true && fsSync.title === "还原窗口" && fsSync.text === "⤢" && fsSync.maxCalls === 1, JSONS(fsSync));
 
-    await cdp.eval(`document.dispatchEvent(new KeyboardEvent("keydown",{key:"F11",bubbles:true}))`);
+    await cdp.eval(`document.getElementById("dMaximize").click()`);
     await sleep(60);
-    const fs4 = await cdp.eval(`({on:mainFullscreen,calls:window.__calls.filter(c=>c.cmd==="toggle_fullscreen_main").length})`);
-    check("C6 F11 可切换全屏", fs4.on === true && fs4.calls === 5, JSONS(fs4));
+    const fs3 = await cdp.eval(`({
+      on:mainMaximized,maximized:window.__maximized,title:document.getElementById("dMaximize").title,text:document.getElementById("dMaximize").textContent,
+      maxCalls:window.__calls.filter(c=>c.cmd==="toggle_maximize_main").length
+    })`);
+    check("C7 再点一次最大化按钮还原窗口并恢复按钮状态",
+      fs3.on === false && fs3.maximized === false && fs3.title === "最大化窗口" && fs3.text === "⛶" && fs3.maxCalls === 2, JSONS(fs3));
 
     await cdp.eval(`document.getElementById("winMax").click()`);
     await sleep(60);
-    const fs5 = await cdp.eval(`({on:mainFullscreen,maximizeCalls:window.__calls.filter(c=>c.cmd==="toggle_maximize_main").length,fullCalls:window.__calls.filter(c=>c.cmd==="toggle_fullscreen_main").length})`);
-    check("C7 全屏态点顶栏最大化先退出全屏，不叠加最大化",
-      fs5.on === false && fs5.maximizeCalls === 0 && fs5.fullCalls === 6, JSONS(fs5));
-
-    await cdp.eval(`document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}))`);
+    const fs4 = await cdp.eval(`({on:mainMaximized,title:document.getElementById("dMaximize").title,maxCalls:window.__calls.filter(c=>c.cmd==="toggle_maximize_main").length})`);
+    await cdp.eval(`document.getElementById("winMax").click()`);
     await sleep(60);
-    const fs6 = await cdp.eval(`({on:mainFullscreen,detailShown:document.getElementById("detailOverlay").classList.contains("show")})`);
-    check("C8 非全屏态按 Esc 仍按原逻辑关闭内容页",
-      fs6.on === false && !fs6.detailShown, JSONS(fs6));
+    const fs5 = await cdp.eval(`({on:mainMaximized,title:document.getElementById("dMaximize").title,maxCalls:window.__calls.filter(c=>c.cmd==="toggle_maximize_main").length})`);
+    check("C8 顶栏最大化按钮与内容页按钮共用同一最大化命令并同步按钮状态",
+      fs4.on === true && fs4.title === "还原窗口" && fs4.maxCalls === 3 &&
+      fs5.on === false && fs5.title === "最大化窗口" && fs5.maxCalls === 4, JSONS({ fs4, fs5 }));
 
-    await cdp.eval(`(()=>{
-      document.getElementById("detailOverlay").classList.add("show");
-      window.__calls=[];
-      document.getElementById("dFullscreen").click();
-    })()`);
-    await sleep(80);
+    await cdp.eval(`window.__calls=[]`);
+    await cdp.eval(`document.dispatchEvent(new KeyboardEvent("keydown",{key:"F11",bubbles:true}))`);
+    await sleep(60);
+    const fs6 = await cdp.eval(`({on:mainMaximized,calls:window.__calls.map(c=>c.cmd)})`);
+    check("C9 按 F11 不再触发系统全屏或最大化",
+      fs6.on === false && fs6.calls.length === 0, JSONS(fs6));
+
+    await cdp.eval(`(()=>{document.getElementById("dMaximize").click()})()`);
+    await sleep(60);
     await cdp.eval(`setView("tags")`);
     await renameViaUI(cdp, ".strip-edit", "标签乙", "不改", "Escape");
     await sleep(60);
-    const fs7 = await cdp.eval(`({on:mainFullscreen,fullCalls:window.__calls.filter(c=>c.cmd==="toggle_fullscreen_main").length})`);
-    check("C9 全屏态行内改名按 Esc 取消不会退出全屏",
-      fs7.on === true && fs7.fullCalls === 1, JSONS(fs7));
-    await cdp.eval(`document.getElementById("dFullscreen").click()`);
+    const fs7 = await cdp.eval(`({on:mainMaximized,detailShown:document.getElementById("detailOverlay").classList.contains("show"),maxCalls:window.__calls.filter(c=>c.cmd==="toggle_maximize_main").length})`);
+    check("C10 最大化态行内改名按 Esc 取消不会还原窗口，也不关闭内容页",
+      fs7.on === true && fs7.detailShown === true && fs7.maxCalls === 1, JSONS(fs7));
+    await cdp.eval(`(()=>{document.getElementById("dMaximize").click();window.__calls=[]})()`);
     await sleep(60);
   } finally {
     main.close();

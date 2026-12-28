@@ -390,27 +390,26 @@ pub fn minimize_main(app: tauri::AppHandle) {
     }
 }
 
-/// 自绘标题栏：最大化 / 还原主窗口
+/// 自绘标题栏 / 内容页右上角：最大化 / 还原主窗口（Windows 窗口最大化，保留任务栏），返回切换后的状态
 #[tauri::command]
-pub fn toggle_maximize_main(app: tauri::AppHandle) {
+pub fn toggle_maximize_main(app: tauri::AppHandle) -> bool {
     if let Some(main) = app.get_webview_window("main") {
         if main.is_maximized().unwrap_or(false) {
             let _ = main.unmaximize();
         } else {
             let _ = main.maximize();
         }
-    }
-}
-
-/// 内容页右上角：主窗口 Windows 系统级全屏 / 退出全屏，返回切换后的状态
-#[tauri::command]
-pub fn toggle_fullscreen_main(app: tauri::AppHandle) -> bool {
-    if let Some(main) = app.get_webview_window("main") {
-        let next = !main.is_fullscreen().unwrap_or(false);
-        let _ = main.set_fullscreen(next);
-        return main.is_fullscreen().unwrap_or(next);
+        return main.is_maximized().unwrap_or(false);
     }
     false
+}
+
+/// 内容页右上角：查询主窗口当前是否最大化
+#[tauri::command]
+pub fn is_main_maximized(app: tauri::AppHandle) -> bool {
+    app.get_webview_window("main")
+        .and_then(|main| main.is_maximized().ok())
+        .unwrap_or(false)
 }
 
 /// 自绘标题栏：关闭主窗口（收进托盘，与原生右上角 X 行为一致）

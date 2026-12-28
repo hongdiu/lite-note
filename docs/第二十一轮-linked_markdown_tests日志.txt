@@ -15,10 +15,10 @@ PASS | 删除关联记录：只移除库记录并关闭详情，原文件保留 
 PASS | 打开关联记录：先读磁盘并渲染为标题/段落块（不是源码文本框） | {"title":"新关联文档","foot":"已同步原文件","types":["h1","h2","p"],"outline":["新关联文档","小节甲"]}
 PASS | 块编辑后立即标记「未保存」，防抖期间尚未写回 | {"foot":"未保存","saves":0}
 PASS | 停止输入约 1 秒后自动写回：只保存一次，参数带原换行符/BOM 与基线 | [{"path":"D:/notes/new.md","eol":"lf","bom":false,"force":false,"base":[200,29]}]
-PASS | 自动写回成功后原文件更新、提示条隐藏、底栏显示「已保存 HH:MM:SS」并回到干净态 | {"foot":"已保存 12:11:57","bar":true}
-PASS | Ctrl+S 立即写回（不等待防抖），仍停留在详情页 | {"prevented":true,"saves":1,"foot":"已保存 12:11:58"}
+PASS | 自动写回成功后原文件更新、提示条隐藏、底栏显示「已保存 HH:MM:SS」并回到干净态 | {"foot":"已保存 14:10:20","bar":true}
+PASS | Ctrl+S 立即写回（不等待防抖），仍停留在详情页 | {"prevented":true,"saves":1,"foot":"已保存 14:10:20"}
 PASS | 保存在飞时继续编辑：不并发写、内容暂为上一版并标回「未保存」 | {"mid":{"foot":"未保存","saves":1},"diskIsEdited3":true}
-PASS | 保存在飞结束后自动补存最新输入并回到已保存 | {"saves":2,"lastOk":true,"foot":"已保存 12:12:00"}
+PASS | 保存在飞结束后自动补存最新输入并回到已保存 | {"saves":2,"lastOk":true,"foot":"已保存 14:10:23"}
 PASS | 复制正文：关联记录复制编辑区当前文本（未写回内容也算） | {"copied":49}
 PASS | 关闭路径·完成：有未保存修改时先立即写回，成功后关闭 | {"open":false,"saved":true,"saves":1}
 PASS | 关闭路径·Esc：先写回再关闭 | {"open":false,"saved":true}
@@ -81,7 +81,7 @@ PASS | 读盘完成后：按磁盘内容渲染且锁解除，加载期误输入�
 PASS | 文件丢失（旧记录带 md/code 字段）：仍显示空编辑区，不回退旧正文 | {"content":"","blocks":[{"type":"p","text":""}],"bar":"文件找不到：原文件可能已被移动或删除，无法保存；记录仍在，可移除关联记录","foot":"missing"}
 PASS | 干净态点复制正文：底栏保持已保存且不会触发写回 | {"foot":"已同步原文件","state":"saved","saves":0}
 PASS | 改回原文前：编辑标记未保存
-PASS | 改回原文后：恢复已保存态，不残留假「未保存」也不写盘 | {"foot":"已保存 12:12:21","state":"saved","content":"# 加载中标题\n\n正文。","saves":0}
+PASS | 改回原文后：恢复已保存态，不残留假「未保存」也不写盘 | {"foot":"已保存 14:10:44","state":"saved","content":"# 加载中标题\n\n正文。","saves":0}
 PASS | 行尾空格：解析时清除正文行尾空格，代码块内容保持原样 | [{"type":"h1","text":"标题尾空格"},{"type":"p","text":"段落第一行\n段落第二行"},{"type":"ul","text":"列表项"},{"type":"quote","text":"引用行"},{"type":"code","text":"code trailing  ","lang":"text"}]
 PASS | 行尾空格：写回后正文（含新输入）无行尾空格、代码块内行尾空格保留，与方案 §3.4 一致 | {"disk":"# 标题尾空格\n\n段落第一行\n段落第二行\n\n- 列表项\n\n> 引用行\n\n```text\ncode trailing  \n```\n\n末尾追加"}
 PASS | 格式规整：连续多空行压成一个空行（硬编码期望） | {"disk":"# 标题\n\n第一段\n\n第二段\n\n收尾"}
