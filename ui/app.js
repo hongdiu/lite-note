@@ -2,7 +2,7 @@
 const invoke = window.__TAURI__?.core?.invoke || (async () => null);
 const listen = window.__TAURI__?.event?.listen || (async () => () => {});
 const IN_SPOTLIGHT = new URLSearchParams(location.search).get("mode")==="spotlight";
-let snippets = [], tagGroups = [];
+let snippets = [], tags = [];
 
 /* ---------- 第十九/二十轮：关联 Markdown 所见即所得、自动写回、大纲、正文命中定位 ---------- */
 let srcState=null;            // 关联文件写回状态机（普通片段为 null）
@@ -58,7 +58,7 @@ function syncTagColors(){
   for(const k in tagColors)delete tagColors[k];
   for(const k in tagTint)delete tagTint[k];
   const add=t=>{if(!tagColors[t]){const c=rainbow[colorCursor++%rainbow.length];tagColors[t]=c.l2;tagTint[t]=c}};
-  tagGroups.forEach(g=>g.tags.forEach(add));
+  tags.forEach(add);
   snippets.forEach(s=>s.tags.forEach(add));
 }
 async function bootstrap(){
@@ -68,7 +68,7 @@ async function bootstrap(){
     const lib=await invoke("load_data");
     if(lib&&Array.isArray(lib.snippets)){
       snippets=lib.snippets;
-      tagGroups=lib.tagGroups||[];
+      tags=lib.tags||[];
     }
   }catch(e){console.error("加载本地数据失败",e);alert("加载本地数据失败："+e)}
   syncTagColors();
@@ -79,14 +79,14 @@ async function bootstrap(){
 async function reloadLibrary(){
   try{
     const lib=await invoke("load_data");
-    if(lib&&Array.isArray(lib.snippets)){snippets=lib.snippets;tagGroups=lib.tagGroups||[];syncTagColors()}
+    if(lib&&Array.isArray(lib.snippets)){snippets=lib.snippets;tags=lib.tags||[];syncTagColors()}
   }catch(e){console.error("刷新本地数据失败",e)}
 }
 let savePromise=Promise.resolve();
 function persist(){
   savePromise=(async()=>{
     try{
-      await invoke("save_data",{lib:{version:1,snippets,tagGroups}});
+      await invoke("save_data",{lib:{version:1,snippets,tags}});
     }catch(e){console.error("保存本地数据失败",e);alert("保存失败："+e)}
   })();
   return savePromise;
@@ -140,7 +140,7 @@ function inlineRender(s){
 /* ---------- 状态 ---------- */
 let activeTag="全部", query="", selected=0, view="snippets";
 const $=id=>document.getElementById(id);
-const allTagNames=()=>tagGroups.reduce((a,g)=>a.concat(g.tags),[]);
+const allTagNames=()=>tags;
 const tagCountOf=t=>snippets.filter(s=>s.tags.includes(t)).length;
 /* 轻提示：不打断编辑流程，用于标签删除被拒等反馈 */
 let toastTimer=null;
@@ -155,7 +155,7 @@ function showToast(text,kind){
 function deleteTag(name){
   const used=tagCountOf(name);
   if(used>0){showToast("标签「"+name+"」已关联 "+used+" 条记录，无法删除","error");return false}
-  tagGroups.forEach(g=>{g.tags=g.tags.filter(t=>t!==name)});
+  tags=tags.filter(t=>t!==name);
   delete tagColors[name];delete tagTint[name];
   if(activeTag===name)activeTag="全部";
   persist();
@@ -163,15 +163,14 @@ function deleteTag(name){
   showToast("已删除标签「"+name+"」");
   return true;
 }
-/* 标签改名：同步标签组、所有关联片段、当前筛选与词条颜色（顺序不变，颜色保持） */
+/* 标签改名：同步所有关联片段、当前筛选与词条颜色（顺序不变，颜色保持） */
 function renameTag(oldName,newName){
   const to=(newName||"").trim();
   if(!to){showToast("标签名不能为空","error");return false}
-  if(to===oldName)return true;
-  if(allTagNames().includes(to)||tagGroups.some(g=>g.name===to)){showToast("标签「"+to+"」已存在","error");return false}
-  const g=tagGroups.find(x=>x.tags.includes(oldName));
-  if(!g){showToast("找不到标签「"+oldName+"」","error");return false}
-  g.tags=g.tags.map(t=>t===oldName?to:t);
+  if(to===oldName)return false;
+  if(tags.includes(to)){showToast("标签「"+to+"」已存在","error");return false}
+  if(!tags.includes(oldName)){showToast("找不到标签「"+oldName+"」","error");return false}
+  tags=tags.map(t=>t===oldName?to:t);
   let changed=0;
   snippets.forEach(s=>{
     if(Array.isArray(s.tags)&&s.tags.includes(oldName)){
@@ -187,21 +186,6 @@ function renameTag(oldName,newName){
   if(editingSnippet)renderTagEditor();
   persist();
   showToast("已把标签「"+oldName+"」改名为「"+to+"」"+(changed?"，同步 "+changed+" 条记录":""));
-  return true;
-}
-/* 分组改名：标签归属不变，同步当前组筛选与持久化 */
-function renameGroup(oldName,newName){
-  const to=(newName||"").trim();
-  if(!to){showToast("分组名不能为空","error");return false}
-  if(to===oldName)return true;
-  if(tagGroups.some(x=>x.name===to)||allTagNames().includes(to)){showToast("分组「"+to+"」已存在","error");return false}
-  const g=tagGroups.find(x=>x.name===oldName);
-  if(!g){showToast("找不到分组「"+oldName+"」","error");return false}
-  g.name=to;
-  if(activeTag==="组:"+oldName)activeTag="组:"+to;
-  renderTagWall();renderFilterChip();renderResults(true);
-  persist();
-  showToast("已把分组「"+oldName+"」改名为「"+to+"」");
   return true;
 }
 /* 行内改名编辑态：回车确认、Esc/失焦取消；校验失败保持提示并恢复原显示 */
@@ -224,12 +208,9 @@ function startInlineRename(host,current,onCommit,cls){
   inp.onblur=()=>finish(false);
 }
 
-/* 当前筛选涉及的标签集合（组筛选 = 该组下所有标签） */
+/* 当前筛选涉及的标签集合：选中某个标签即只看该标签关联的片段 */
 function activeTagSet(){
-  if(activeTag==="全部")return null;
-  const g=tagGroups.find(x=>"组:"+x.name===activeTag);
-  if(g)return g.tags;
-  return [activeTag];
+  return activeTag==="全部"?null:[activeTag];
 }
 
 /* 切换右侧主页面：片段搜索 / 标签管理 */
@@ -258,24 +239,24 @@ function renderFilterChip(){
   chip.onclick=()=>{activeTag="全部";selected=0;renderFilterChip();renderResults(true)};
 }
 
-/* 标签管理主页面：各色条形标签聚成一簇、边缘紧挨但互不压字（按文字宽度与容器尺寸人工编排） */
-const pileVar=[
-  {x:"19%", y:"26%", rot:-2.2, h:40, px:20, fs:16, r:"999px", ang:"105deg"}, /* Rust */
-  {x:"35%", y:"18%", rot:1.8,  h:48, px:26, fs:19, r:"10px",  ang:"118deg"}, /* Python */
-  {x:"33%", y:"40%", rot:-1.4, h:36, px:16, fs:14, r:"6px",   ang:"95deg"},  /* SQL */
-  {x:"61%", y:"24%", rot:2.2,  h:42, px:22, fs:17, r:"999px", ang:"132deg"}, /* 前端 */
-  {x:"17%", y:"46%", rot:-1.8, h:44, px:24, fs:17, r:"8px",   ang:"100deg"}, /* 幂等 */
-  {x:"31%", y:"63%", rot:1.5,  h:50, px:28, fs:20, r:"12px",  ang:"125deg"}, /* 数据库 */
-  {x:"51%", y:"41%", rot:-2.0, h:46, px:24, fs:17, r:"5px",   ang:"85deg"},  /* DevOps */
-  {x:"53%", y:"64%", rot:1.9,  h:38, px:20, fs:16, r:"999px", ang:"110deg"}, /* 工具 */
-  {x:"67%", y:"61%", rot:-1.2, h:42, px:20, fs:16, r:"10px",  ang:"140deg"}  /* 文档 */
-];
+/* 标签管理主页面：搜索框 + 平铺七彩标签（自动换行，数量再多也完整显示） */
+let tagQuery="";
+function tagMatches(t){const q=tagQuery.trim().toLowerCase();return !q||t.toLowerCase().includes(q)}
 function renderTagWall(){
   const wall=$("tagWall");wall.innerHTML="";
-  const names=allTagNames();
-  $("tagCount").textContent=names.length;
+  $("tagCount").textContent=tags.length;
   const head=document.createElement("div");head.className="tag-view-head";
-  head.innerHTML='<div><h2>标签管理</h2><p>共 '+names.length+' 个标签，点标签查看片段；点 ✎ 可改名，点右上角 × 可删除未关联记录的标签</p></div><div class="spacer"></div>';
+  head.innerHTML='<div><h2>标签管理</h2><p id="tagSummary"></p></div><div class="spacer"></div>';
+  const searchWrap=document.createElement("div");searchWrap.className="tag-search";
+  const searchIco=document.createElement("span");searchIco.className="tag-search-ico";
+  searchIco.innerHTML='<svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  const search=document.createElement("input");search.id="tagSearch";search.className="tag-search-input";
+  search.placeholder="搜索标签…";search.autocomplete="off";search.spellcheck=false;search.value=tagQuery;
+  search.oninput=()=>{tagQuery=search.value;renderTagPileOnly()};
+  search.onkeydown=e=>{
+    if(e.key==="Escape"&&search.value){e.stopPropagation();search.value="";tagQuery="";renderTagPileOnly()}
+  };
+  searchWrap.append(searchIco,search);
   const addTag=document.createElement("button");addTag.className="add-tag";addTag.textContent="＋ 新建标签";
   addTag.onclick=()=>{
     const inp=document.createElement("input");inp.className="lex-input";inp.placeholder="标签名";
@@ -283,68 +264,47 @@ function renderTagWall(){
     inp.onkeydown=e=>{
       if(e.key==="Enter"&&inp.value.trim()){
         const name=inp.value.trim();
-        if(!tagColors[name]){
-          let g=tagGroups[0];
-          if(!g){g={name:"默认分组",color:"#5c6675",tags:[]};tagGroups.push(g)}
-          g.tags.push(name);assignColor(name);
-        }
+        if(!tags.includes(name)){tags.push(name);assignColor(name)}
         renderTagWall();persist();
       }
       if(e.key==="Enter"&&inp.value.trim())e.stopPropagation();
       if(e.key==="Escape"){e.stopPropagation();renderTagWall()}
     };
   };
-  const addGroup=document.createElement("button");addGroup.className="add-group";addGroup.textContent="＋ 新建分组";
-  addGroup.onclick=()=>{
-    const inp=document.createElement("input");inp.className="group-input";inp.placeholder="组名";
-    addGroup.replaceWith(inp);inp.focus();
-    const palette=["#5c6675","#8691a1","#aab3c0","#6f7b8b","#99a4b2","#7d8897"];
-    inp.onkeydown=e=>{
-      if(e.key==="Enter"&&inp.value.trim()){
-        const name=inp.value.trim();
-        if(!tagGroups.some(x=>x.name===name))tagGroups.push({name,color:palette[tagGroups.length%palette.length],tags:[]});
-        renderTagWall();persist();
-      }
-      if(e.key==="Enter"&&inp.value.trim())e.stopPropagation();
-      if(e.key==="Escape"){e.stopPropagation();renderTagWall()}
-    };
-  };
-  head.append(addTag,addGroup);
+  head.append(searchWrap,addTag);
   wall.appendChild(head);
 
-  /* 分组只用于这里梳理关联，点任一分组即可在搜索中按该组筛选 */
-  const filters=document.createElement("div");filters.className="group-filters";
-  tagGroups.forEach(g=>{
-    const b=document.createElement("button");
-    b.textContent="按组筛选 · "+g.name;
-    b.onclick=()=>{activeTag="组:"+g.name;selected=0;setView("snippets");renderFilterChip()};
-    const e=document.createElement("button");
-    e.className="group-edit";e.type="button";e.textContent="✎";e.title="重命名分组「"+g.name+"」";
-    e.onclick=ev=>{ev.stopPropagation();startInlineRename(e,g.name,v=>renameGroup(g.name,v),"group-input")};
-    filters.append(b,e);
-  });
-  wall.appendChild(filters);
-
+  const body=document.createElement("div");body.id="tagWallBody";
+  wall.appendChild(body);
+  renderTagPileOnly();
+}
+/* 只重绘标签区（搜索输入时不重建搜索框，避免丢焦点） */
+function renderTagPileOnly(){
+  const body=$("tagWallBody");if(!body)return;
+  body.innerHTML="";
+  const summary=$("tagSummary");
+  const shown=tags.filter(tagMatches);
+  const q=tagQuery.trim();
+  if(summary){
+    summary.textContent=q&&tags.length
+      ? "找到 "+shown.length+" 个标签（共 "+tags.length+" 个）；点标签查看片段；点 ✎ 可改名，点 × 可删除未关联记录的标签"
+      : "共 "+tags.length+" 个标签，点标签查看片段；点 ✎ 可改名，点右上角 × 可删除未关联记录的标签";
+  }
+  if(!tags.length){
+    const empty=document.createElement("div");empty.className="tag-empty";empty.textContent="还没有标签，点右上角「＋ 新建标签」添加";
+    body.appendChild(empty);return;
+  }
+  if(!shown.length){
+    const none=document.createElement("div");none.className="tag-empty";none.textContent="没有匹配“"+q+"”的标签";
+    body.appendChild(none);return;
+  }
   const pile=document.createElement("div");pile.className="tag-pile";
-  const total=allTagNames().length;
-  if(total>pileVar.length)pile.style.height=Math.max(356,Math.ceil(total/3)*106+40)+"px";
-  let i=0;
-  tagGroups.forEach(g=>g.tags.forEach(t=>{
-    const c=tagTint[t]||rainbow[i%rainbow.length];
-    const v=pileVar[i%pileVar.length];
-    /* 前 9 枚按人工编排的方位；新增标签依次放到下方新行，同样不重叠 */
-    const extra=i>=pileVar.length?i-pileVar.length:-1;
-    const x=extra<0?v.x:([10,38,68][extra%3])+"%";
-    const y=extra<0?v.y:(Math.floor(extra/3)*29+106+(extra%3?4:0))+"%";
+  shown.forEach((t,idx)=>{
+    const c=tagTint[t]||rainbow[tags.indexOf(t)%rainbow.length];
     const el=document.createElement("div");el.className="strip";
     el.style.setProperty("--l1",c.l1);el.style.setProperty("--l2",c.l2);el.style.setProperty("--ls",c.s);
-    el.style.setProperty("--x",x);el.style.setProperty("--y",y);
-    el.style.setProperty("--h",v.h+"px");el.style.setProperty("--px",v.px+"px");
-    el.style.setProperty("--fs",v.fs+"px");el.style.setProperty("--r",v.r);
-    el.style.setProperty("--ang",v.ang);el.style.setProperty("--rot",v.rot+"deg");
-    el.style.setProperty("--z",10+i);
-    el.style.animationDelay=(i*36)+"ms";
-    el.title=g.name+" · "+tagCountOf(t)+" 条片段";
+    el.style.animationDelay=(idx*24)+"ms";
+    el.title=tagCountOf(t)+" 条片段";
     const label=document.createElement("span");label.className="strip-label";label.textContent=t;
     const edit=document.createElement("button");edit.type="button";edit.className="strip-edit";edit.title="重命名标签「"+t+"」";edit.textContent="✎";
     const beginRename=ev=>{ev.stopPropagation();startInlineRename(label,t,v=>renameTag(t,v),"lex-input")};
@@ -353,12 +313,12 @@ function renderTagWall(){
     del.onclick=ev=>{ev.stopPropagation();deleteTag(t)};
     el.append(label,edit,del);
     el.onclick=()=>{activeTag=t;selected=0;setView("snippets");renderFilterChip()};
-    pile.appendChild(el);i++;
-  }));
-  wall.appendChild(pile);
+    pile.appendChild(el);
+  });
+  body.appendChild(pile);
 }
 
-/* ---------- 详情：关联标签（按标签分组挑选，可添加/移除当前记录的标签） ---------- */
+/* ---------- 详情：关联标签（平铺全部标签，可添加/移除当前记录的标签） ---------- */
 function renderTagEditor(){
   if(!editingSnippet)return;
   if(!Array.isArray(editingSnippet.tags))editingSnippet.tags=[];
@@ -376,26 +336,21 @@ function renderTagEditor(){
     chip.append(label,x);chips.appendChild(chip);
   });
   const picker=$("dTagPicker");picker.innerHTML="";
-  const groups=tagGroups.filter(g=>g.tags.length);
-  if(!groups.length){
+  if(!tags.length){
     const tip=document.createElement("div");tip.className="dt-picker-empty";tip.textContent="还没有标签，可先在「标签管理」中新建标签";
     picker.appendChild(tip);return;
   }
-  groups.forEach(g=>{
-    const box=document.createElement("div");box.className="dt-group";
-    const title=document.createElement("div");title.className="dt-group-title";title.textContent=g.name+" · "+g.tags.length+" 个标签";
-    const opts=document.createElement("div");opts.className="dt-opts";
-    g.tags.forEach(t=>{
-      const on=editingSnippet.tags.includes(t);
-      const b=document.createElement("button");b.type="button";b.className="dt-opt"+(on?" on":"");
-      const tint=tagTint[t];
-      if(on&&tint){b.style.setProperty("--l1",tint.l1);b.style.setProperty("--l2",tint.l2)}
-      b.textContent=t;b.title="点击"+(on?"取消关联":"关联")+"标签「"+t+"」";
-      b.onclick=e=>{e.stopPropagation();toggleSnippetTag(t)};
-      opts.appendChild(b);
-    });
-    box.append(title,opts);picker.appendChild(box);
+  const opts=document.createElement("div");opts.className="dt-opts";
+  tags.forEach(t=>{
+    const on=editingSnippet.tags.includes(t);
+    const b=document.createElement("button");b.type="button";b.className="dt-opt"+(on?" on":"");
+    const tint=tagTint[t];
+    if(on&&tint){b.style.setProperty("--l1",tint.l1);b.style.setProperty("--l2",tint.l2)}
+    b.textContent=t;b.title="点击"+(on?"取消关联":"关联")+"标签「"+t+"」";
+    b.onclick=e=>{e.stopPropagation();toggleSnippetTag(t)};
+    opts.appendChild(b);
   });
+  picker.appendChild(opts);
 }
 function toggleSnippetTag(name){
   if(!editingSnippet)return;
@@ -460,7 +415,7 @@ function openListedRecord(s){
 function renderResults(){
   const list=filtered(),box=$("results");box.innerHTML="";
   const q=query.trim();
-  const label=activeTag==="全部"?"全部片段":activeTag.startsWith("组:")?"分组「"+activeTag.slice(2)+"」":activeTag;
+  const label=activeTag==="全部"?"全部片段":activeTag;
   $("countLabel").textContent=label+" · "+list.length+" 条";
   if(!list.length){
     box.innerHTML='<li style="padding:36px 12px;text-align:center;color:var(--dim);font-size:13px">没有命中的片段，换个词试试 ✦</li>';return;
@@ -1670,7 +1625,7 @@ $("importFile").onchange=async e=>{
   try{
     const payload=await file.text();
     const lib=await invoke("import_encrypted",{payload,password:$("pass").value});
-    snippets=lib.snippets;tagGroups=lib.tagGroups||[];
+    snippets=lib.snippets;tags=lib.tags||[];
     syncTagColors();activeTag="全部";selected=0;query="";$("search").value="";
     $("ioOverlay").classList.remove("show");
     setView("snippets");

@@ -51,11 +51,7 @@ fn sample_library() -> Library {
                 linked_missing: None,
             },
         ],
-        tag_groups: vec![lite_note_lib::lite_core::model::TagGroup {
-            name: "技术主题".into(),
-            color: "#5c6675".into(),
-            tags: vec!["Rust".into(), "Python".into()],
-        }],
+        tags: vec!["Rust".into(), "Python".into(), "工具".into(), "幂等".into()],
     }
 }
 
@@ -85,7 +81,7 @@ fn missing_file_returns_default_library() {
     let path = dir.join("not_exists.json");
     let lib = load_library(&path).unwrap();
     assert_eq!(lib, Library::default(), "文件不存在时返回空库");
-    assert!(lib.snippets.is_empty() && lib.tag_groups.is_empty(), "默认库不含任何示例片段或标签");
+    assert!(lib.snippets.is_empty() && lib.tags.is_empty(), "默认库不含任何示例片段或标签");
     std::fs::remove_dir_all(&dir).unwrap();
 }
 
@@ -144,6 +140,52 @@ fn legacy_prism_encrypted_payload_still_decrypts() {
     assert_eq!(restored, lib, "旧版加密包应仍可用原密码导入");
     let err = decrypt_library(&legacy_payload, "wrong").unwrap_err();
     assert!(matches!(err, CoreError::WrongPassword), "旧包密码错误仍应被拒绝");
+}
+
+#[test]
+fn legacy_encrypted_payload_with_tag_groups_decrypts_to_flat_tags() {
+    use aes_gcm::{
+        aead::{Aead, KeyInit},
+        Aes256Gcm, Nonce,
+    };
+    use argon2::{
+        password_hash::SaltString,
+        Argon2, PasswordHasher,
+    };
+
+    // 旧版加密包里的明文：标签按 tagGroups 保存，没有 tags 字段
+    let legacy_json = r####"{
+        "version": 1,
+        "snippets": [
+            {"id": 1, "title": "旧备份记录", "desc": "d", "lang": "rust", "langName": "Rust",
+             "tags": ["Rust"], "updated": "刚刚", "content": "## 旧备份"}
+        ],
+        "tagGroups": [
+            {"name": "编程语言", "color": "#5c6675", "tags": ["Rust", "Python"]},
+            {"name": "用途分类", "color": "#aab3c0", "tags": ["工具", "Python"]}
+        ]
+    }"####;
+    let password = "old-pass";
+    let salt = [7u8; 16];
+    let nonce_bytes = [9u8; 12];
+    let salt_string = SaltString::encode_b64(&salt).unwrap();
+    let hash = Argon2::default().hash_password(password.as_bytes(), &salt_string).unwrap();
+    let digest = hash.hash.unwrap();
+    let cipher = Aes256Gcm::new_from_slice(&digest.as_bytes()[..32]).unwrap();
+    let ciphertext = cipher
+        .encrypt(Nonce::from_slice(&nonce_bytes), legacy_json.as_bytes())
+        .unwrap();
+    let mut blob = b"PRISMENC1".to_vec();
+    blob.extend_from_slice(&salt);
+    blob.extend_from_slice(&nonce_bytes);
+    blob.extend_from_slice(&ciphertext);
+    let payload = base64::engine::general_purpose::STANDARD.encode(blob);
+
+    let restored = decrypt_library(&payload, password).expect("旧加密包应能解密");
+    assert_eq!(restored.tags, vec!["Rust", "Python", "工具"], "解密后旧分组拍平为平铺标签");
+    assert_eq!(restored.snippets[0].tags, vec!["Rust"], "片段标签保持原样");
+    let err = decrypt_library(&payload, "wrong").unwrap_err();
+    assert!(matches!(err, CoreError::WrongPassword), "旧包密码错误仍被拒绝");
 }
 
 #[test]
@@ -218,16 +260,76 @@ fn frontend_payload_contract_matches_library() {
             "id": 1, "title": "t", "desc": "d", "lang": "rust", "langName": "Rust",
             "tags": ["Rust"], "updated": "刚刚", "content": "## t\n```rust\nfn main(){}\n```"
         }],
-        "tagGroups": [{ "name": "编程语言", "color": "#5c6675", "tags": ["Rust"] }]
+        "tags": ["Rust", "工具"]
     }).to_string();
     let lib: Library = serde_json::from_str(&payload).expect("前端保存载荷必须能反序列化");
     assert_eq!(lib.snippets[0].lang_name, "Rust");
-    assert_eq!(lib.tag_groups[0].name, "编程语言");
+    assert_eq!(lib.tags, vec!["Rust".to_string(), "工具".to_string()]);
 
     // Rust 返回给前端的 JSON 必须使用前端读取的 camelCase 字段
     let out = serde_json::to_value(&lib).unwrap();
-    assert!(out.get("tagGroups").is_some(), "前端读取 tagGroups");
+    assert!(out.get("tags").is_some(), "前端读取平铺 tags");
+    assert!(out.get("tagGroups").is_none(), "保存与返回都不再带 tagGroups");
     assert!(out["snippets"][0].get("langName").is_some(), "前端读取 langName");
+}
+
+#[test]
+fn legacy_tag_groups_are_flattened_into_tags() {
+    // 旧数据：标签按分组存放；tags 字段不存在
+    let legacy = r##"{
+        "version": 1,
+        "snippets": [
+            {"id": 1, "title": "t", "desc": "d", "lang": "md", "langName": "Markdown",
+             "tags": ["Rust", "片段独有"], "updated": "刚刚", "content": "正文"}
+        ],
+        "tagGroups": [
+            {"name": "编程语言", "color": "#5c6675", "tags": ["Rust", "Python"]},
+            {"name": "用途分类", "color": "#aab3c0", "tags": ["工具", "Python"]}
+        ]
+    }"##;
+    let lib: Library = serde_json::from_str(legacy).expect("旧 library.json 必须能直接读取");
+    assert_eq!(
+        lib.tags,
+        vec!["Rust", "Python", "工具", "片段独有"],
+        "按旧分组顺序拍平去重，并补上片段里出现但不在分组里的标签"
+    );
+    assert_eq!(lib.snippets[0].tags, vec!["Rust", "片段独有"], "片段标签保持原样");
+
+    // 再保存只写新结构，不再写 tagGroups
+    let saved = serde_json::to_string(&lib).unwrap();
+    assert!(!saved.contains("tagGroups"), "保存后不再输出 tagGroups：{saved}");
+    let reloaded: Library = serde_json::from_str(&saved).unwrap();
+    assert_eq!(reloaded, lib, "新结构可无损往返");
+}
+
+#[test]
+fn legacy_library_file_loads_flat_tags_and_saves_without_groups() {
+    let dir = test_dir("legacy_tags_file");
+    let path = dir.join("library.json");
+    let legacy = r####"{
+        "version": 1,
+        "snippets": [
+            {"id": 1, "title": "t", "desc": "d", "lang": "rust", "langName": "Rust",
+             "tags": ["Rust"], "updated": "刚刚", "content": "## t"}
+        ],
+        "tagGroups": [
+            {"name": "编程语言", "color": "#5c6675", "tags": ["Rust", "Python"]},
+            {"name": "用途分类", "color": "#aab3c0", "tags": ["工具"]}
+        ]
+    }"####;
+    std::fs::write(&path, legacy).unwrap();
+    let loaded = load_library(&path).unwrap();
+    assert_eq!(loaded.tags, vec!["Rust", "Python", "工具"], "旧文件加载时按组顺序拍平去重");
+    assert_eq!(loaded.snippets[0].tags, vec!["Rust"], "片段标签保持原样");
+
+    save_library(&path, &loaded).unwrap();
+    let saved = std::fs::read_to_string(&path).unwrap();
+    assert!(!saved.contains("tagGroups"), "保存后文件只写平铺 tags：{saved}");
+    assert!(saved.contains("\"tags\""), "新结构带 tags 字段");
+    let again = load_library(&path).unwrap();
+    assert_eq!(again, loaded, "迁移后的文件可无损往返");
+
+    std::fs::remove_dir_all(&dir).unwrap();
 }
 
 #[test]
@@ -239,7 +341,7 @@ fn export_clear_import_restores_local_library() {
 
     let payload = encrypt_library(&original, "migrate-pass").unwrap();
     // 模拟换到新设备后本地为空库
-    save_library(&path, &Library { version: 1, snippets: vec![], tag_groups: vec![] }).unwrap();
+    save_library(&path, &Library { version: 1, snippets: vec![], tags: vec![] }).unwrap();
     assert!(load_library(&path).unwrap().snippets.is_empty());
 
     // 导入：解密并写回本地
@@ -474,7 +576,7 @@ fn linked_library_sanitize_strips_body_and_hydrate_reads_disk() {
             linked_snippet(10, "真实文件", real_meta, "# 真实文件\n\n正文 SECRET_BODY\n"),
             linked_snippet(11, "丢失文件", missing_meta, "旧正文"),
         ],
-        tag_groups: vec![],
+        tags: vec![],
     };
 
     sanitize_library(&mut lib);
@@ -516,7 +618,7 @@ fn encrypted_export_after_sanitize_has_no_linked_body_but_keeps_meta() {
             meta.clone(),
             "# 文档\n正文 SECRET_BODY 不应进加密包\n",
         )],
-        tag_groups: vec![],
+        tags: vec![],
     };
     sanitize_library(&mut lib);
     let payload = encrypt_library(&lib, "pass-19").unwrap();

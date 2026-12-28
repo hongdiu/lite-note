@@ -454,7 +454,7 @@ mod tests {
                 linked: None,
                 linked_missing: None,
             }],
-            tag_groups: vec![],
+            tags: vec!["样本".into()],
         }
     }
 

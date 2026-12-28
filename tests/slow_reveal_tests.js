@@ -75,7 +75,7 @@ const SAMPLE = {
     id: 42, title: "useDebounce 防抖钩子", desc: "延迟执行", lang: "rust", langName: "Rust",
     tags: ["Rust"], updated: "刚刚", content: "## 防抖\n```rust\nfn main(){}\n```"
   }],
-  tagGroups: []
+  tags: ["Rust"]
 };
 
 (async () => {
@@ -186,7 +186,7 @@ const SAMPLE = {
     // 3. 刷新后仍找不到记录：不回执显示主窗口
     await cdp.eval(`(() => {
       closeDetail(true); contentOnly = false; document.body.classList.remove("content-only");
-      window.__data = { version: 1, snippets: [], tagGroups: [] };
+      window.__data = { version: 1, snippets: [], tags: [] };
       window.__loadDelayMs = 50;
       snippets = [];
       window.__presentCalls = []; window.__detailOpenCount = 0;

@@ -1,4 +1,5 @@
-// 第二十一轮：内容页窗口最大化/还原、标签与分组改名、清空示例数据、透明度全页统一生效。
+// 第二十一轮：内容页窗口最大化/还原、标签改名、清空示例数据、透明度全页统一生效。
+// 第二十二轮去掉分组后，本文件的分组改名/按组筛选用例已移除，数据与断言改为平铺 tags。
 // 用系统 Edge headless 加载真实 ui/index.html + ui/app.js，注入 __TAURI__ 桩模拟窗口命令与本地数据。
 // 用法：node tests/round21_tests.js
 const os = require("os");
@@ -62,10 +63,7 @@ const DATA = {
     { id: 1, title: "片段甲", desc: "说明甲", lang: "md", langName: "Markdown", tags: ["标签甲", "标签乙"], updated: "刚刚", content: "## 甲\n\n内容甲" },
     { id: 2, title: "片段乙", desc: "", lang: "md", langName: "Markdown", tags: ["标签乙"], updated: "昨天", content: "## 乙\n\n内容乙" }
   ],
-  tagGroups: [
-    { name: "分组甲", color: "#5c6675", tags: ["标签甲", "标签乙"] },
-    { name: "分组乙", color: "#8691a1", tags: ["标签丙"] }
-  ]
+  tags: ["标签甲", "标签乙", "标签丙"]
 };
 
 function stubSource(data) {
@@ -131,7 +129,7 @@ async function openPage(port) {
 async function resetData(cdp) {
   await cdp.eval(`(()=>{
     const d=${JSONS(DATA)};
-    snippets=JSON.parse(JSON.stringify(d.snippets));tagGroups=JSON.parse(JSON.stringify(d.tagGroups));
+    snippets=JSON.parse(JSON.stringify(d.snippets));tags=JSON.parse(JSON.stringify(d.tags));
     activeTag="全部";query="";selected=0;syncTagColors();
     renderTagWall();renderFilterChip();renderResults(true);
     window.__lastSaved=null;
@@ -142,7 +140,7 @@ async function renameViaUI(cdp, sel, oldName, newName, key) {
     const btn=Array.from(document.querySelectorAll(${JSONS(sel)})).find(b=>b.title.includes(${JSONS(oldName)}));
     if(!btn)throw new Error("rename button not found: "+${JSONS(oldName)});
     btn.click();
-    const inp=document.querySelector(".tag-pile input, .group-filters input");
+    const inp=document.querySelector(".tag-pile input");
     if(!inp)throw new Error("inline input not found; active="+document.activeElement.tagName+" pile="+document.querySelector(".tag-pile").innerHTML.slice(0,300));
     inp.value=${JSONS(newName)};
     inp.dispatchEvent(new KeyboardEvent("keydown",{key:${JSONS(key||"Enter")},bubbles:true}));
@@ -218,25 +216,27 @@ async function run() {
     check("A7 透明度变化不改变按钮文字与底色",
       btnColors.hi === btnColors.lo, JSONS(btnColors));
 
-    /* ---------- B 标签与分组改名 ---------- */
+    /* ---------- B 标签改名（第二十二轮起不再有分组） ---------- */
     await cdp.eval(`setView("tags")`);
     await sleep(80);
-    const entries = await cdp.eval(`({tags:document.querySelectorAll(".strip-edit").length,groups:document.querySelectorAll(".group-edit").length})`);
-    check("B1 标签管理页为每个标签与分组提供改名入口",
-      entries.tags === 3 && entries.groups === 2, JSONS(entries));
+    const entries = await cdp.eval(`({tags:document.querySelectorAll(".strip-edit").length,groups:document.querySelectorAll(".group-edit,.add-group").length})`);
+    check("B1 标签管理页为每个标签提供改名入口，不再有分组入口",
+      entries.tags === 3 && entries.groups === 0, JSONS(entries));
 
     const oldTint = await cdp.eval(`JSON.stringify(tagTint["标签乙"])`);
     await renameViaUI(cdp, ".strip-edit", "标签乙", "标签B");
     await sleep(80);
     const afterTag = await cdp.eval(`({
-      tags:snippets.map(s=>s.tags),groupTags:tagGroups[0].tags,
+      tags:snippets.map(s=>s.tags),flat:tags,
       tint:JSON.stringify(tagTint["标签B"]),saved:window.__lastSaved&&window.__lastSaved.snippets.map(s=>s.tags),
+      savedTags:window.__lastSaved&&window.__lastSaved.tags,
       toast:document.getElementById("toast").textContent
     })`);
-    check("B2 标签改名同步所有关联片段与标签组并持久化",
+    check("B2 标签改名同步所有关联片段与平铺标签并持久化",
       JSONS(afterTag.tags) === JSONS([["标签甲","标签B"],["标签B"]]) &&
-      JSONS(afterTag.groupTags) === JSONS(["标签甲","标签B"]) &&
-      JSONS(afterTag.saved) === JSONS(afterTag.tags), JSONS(afterTag));
+      JSONS(afterTag.flat) === JSONS(["标签甲","标签B","标签丙"]) &&
+      JSONS(afterTag.saved) === JSONS(afterTag.tags) &&
+      JSONS(afterTag.savedTags) === JSONS(afterTag.flat), JSONS(afterTag));
     check("B3 标签改名后词条颜色保持不变",
       afterTag.tint === oldTint, JSONS({ oldTint, newTint: afterTag.tint }));
 
@@ -266,55 +266,33 @@ async function run() {
       empty.toast.includes("不能为空") && JSONS(empty.tags) === JSONS(DATA.snippets.map(s => s.tags)), JSONS(empty));
 
     await resetData(cdp);
-    await cdp.eval(`setView("tags")`);
-    await renameViaUI(cdp, ".group-edit", "分组甲", "新的分组");
-    await sleep(80);
-    const afterGroup = await cdp.eval(`({
-      names:tagGroups.map(g=>g.name),groupTags:tagGroups[0].tags,
-      saved:window.__lastSaved&&window.__lastSaved.tagGroups.map(g=>g.name),
-      toast:document.getElementById("toast").textContent
-    })`);
-    check("B7 分组改名同步标签组并持久化，标签归属不变",
-      JSONS(afterGroup.names) === JSONS(["新的分组","分组乙"]) &&
-      JSONS(afterGroup.groupTags) === JSONS(["标签甲","标签乙"]) &&
-      JSONS(afterGroup.saved) === JSONS(afterGroup.names), JSONS(afterGroup));
-
-    const groupFilter = await cdp.eval(`(()=>{
-      activeTag="组:新的分组";selected=0;setView("snippets");renderFilterChip();renderResults(true);
-      return {chip:document.getElementById("activeChip").textContent,count:document.querySelectorAll("#results .item").length};
-    })()`);
-    check("B8 分组改名后按新组名筛选仍生效",
-      groupFilter.chip.includes("新的分组") && groupFilter.count === 2, JSONS(groupFilter));
-
-    await resetData(cdp);
     const detailTagSync = await cdp.eval(`(()=>{
       openDetail(snippets[0],false,"");
       const before=editingSnippet.tags.slice();
       const ok=renameTag("标签乙","标签B");
       return {ok,before,after:editingSnippet.tags,chips:document.getElementById("dTagChips").textContent};
     })()`);
-    check("B9 详情打开时标签改名同步当前详情标签",
+    check("B7 详情打开时标签改名同步当前详情标签",
       detailTagSync.ok === true && JSONS(detailTagSync.after) === JSONS(["标签甲","标签B"]) &&
       detailTagSync.chips.includes("标签B"), JSONS(detailTagSync));
 
-    await cdp.eval(`(()=>{window.__lastSaved=null;snippets=[];tagGroups=[];activeTag="全部";syncTagColors();renderTagWall();setView("tags")})()`);
+    await cdp.eval(`(()=>{window.__lastSaved=null;snippets=[];tags=[];activeTag="全部";syncTagColors();renderTagWall();setView("tags")})()`);
     await cdp.eval(`(()=>{
       document.querySelector(".add-tag").click();
-      const inp=document.querySelector(".tag-view-head input");inp.value="新标签";
+      const inp=document.querySelector(".tag-view-head > input");inp.value="新标签";
       inp.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",bubbles:true}));
     })()`);
     await sleep(60);
-    const freshTag = await cdp.eval(`({tags:allTagNames(),groups:tagGroups.map(g=>g.name),saved:window.__lastSaved&&window.__lastSaved.tagGroups.map(g=>g.name)})`);
-    check("B10 空库下新建标签自动建默认分组并持久化，不再静默失败",
-      JSONS(freshTag.tags) === JSONS(["新标签"]) && JSONS(freshTag.groups) === JSONS(["默认分组"]) &&
-      JSONS(freshTag.saved) === JSONS(["默认分组"]), JSONS(freshTag));
+    const freshTag = await cdp.eval(`({tags:allTagNames(),saved:window.__lastSaved&&window.__lastSaved.tags})`);
+    check("B8 空库下新建标签直接写入平铺标签并持久化，不再依赖分组",
+      JSONS(freshTag.tags) === JSONS(["新标签"]) && JSONS(freshTag.saved) === JSONS(["新标签"]), JSONS(freshTag));
 
     await resetData(cdp);
     await cdp.eval(`setView("tags");query="保留关键词";document.getElementById("search").value="保留关键词"`);
     await renameViaUI(cdp, ".strip-edit", "标签乙", "不改", "Escape");
     await sleep(60);
     const escKeep = await cdp.eval(`({query,search:document.getElementById("search").value,tags:snippets.map(s=>s.tags)})`);
-    check("B11 行内改名按 Esc 取消不触发全局 Esc 清空搜索",
+    check("B9 行内改名按 Esc 取消不触发全局 Esc 清空搜索",
       escKeep.query === "保留关键词" && escKeep.search === "保留关键词" &&
       JSONS(escKeep.tags) === JSONS(DATA.snippets.map(s => s.tags)), JSONS(escKeep));
 
@@ -323,12 +301,12 @@ async function run() {
     await renameViaUI(cdp, ".strip-edit", "标签乙", "标签B");
     await sleep(60);
     const chipSync = await cdp.eval(`({activeTag,chip:document.getElementById("activeChip").textContent,count:document.querySelectorAll("#results .item").length})`);
-    check("B12 当前筛选中的标签改名同步筛选标签与结果",
+    check("B10 当前筛选中的标签改名同步筛选标签与结果",
       chipSync.activeTag === "标签B" && chipSync.chip.includes("标签B") && chipSync.count === 2, JSONS(chipSync));
 
-    await cdp.eval(`(()=>{const d=window.__lastSaved;snippets=d.snippets;tagGroups=d.tagGroups;syncTagColors();renderTagWall();renderFilterChip();renderResults(true)})()`);
+    await cdp.eval(`(()=>{const d=window.__lastSaved;snippets=d.snippets;tags=d.tags;syncTagColors();renderTagWall();renderFilterChip();renderResults(true)})()`);
     const reloaded = await cdp.eval(`({tags:allTagNames(),snippets:snippets.map(s=>s.tags)})`);
-    check("B13 按已保存数据重新加载后改名结果仍在",
+    check("B11 按已保存数据重新加载后改名结果仍在",
       JSONS(reloaded.tags) === JSONS(["标签甲","标签B","标签丙"]) &&
       JSONS(reloaded.snippets) === JSONS([["标签甲","标签B"],["标签B"]]), JSONS(reloaded));
 
@@ -340,46 +318,20 @@ async function run() {
     })()`);
     await sleep(60);
     const blurCancel = await cdp.eval(`({tags:snippets.map(s=>s.tags),saved:window.__lastSaved})`);
-    check("B14 行内改名失焦取消不改动数据也不写盘",
+    check("B12 行内改名失焦取消不改动数据也不写盘",
       JSONS(blurCancel.tags) === JSONS(DATA.snippets.map(s => s.tags)) && blurCancel.saved === null, JSONS(blurCancel));
-
-    await resetData(cdp);
-    await cdp.eval(`setView("tags")`);
-    await renameViaUI(cdp, ".group-edit", "分组甲", "   ");
-    await sleep(60);
-    const grpEmpty = await cdp.eval(`document.getElementById("toast").textContent`);
-    await renameViaUI(cdp, ".group-edit", "分组甲", "分组乙");
-    await sleep(60);
-    const grpDup = await cdp.eval(`({toast:document.getElementById("toast").textContent,names:tagGroups.map(g=>g.name)})`);
-    check("B15 分组空名与重名均被拒绝",
-      grpEmpty.includes("分组名不能为空") && grpDup.toast.includes("已存在") &&
-      JSONS(grpDup.names) === JSONS(["分组甲","分组乙"]), JSONS({ grpEmpty, grpDup }));
-
-    await resetData(cdp);
-    await cdp.eval(`setView("tags")`);
-    await renameViaUI(cdp, ".strip-edit", "标签乙", "分组甲");
-    await sleep(60);
-    const crossName = await cdp.eval(`({toast:document.getElementById("toast").textContent,tags:snippets.map(s=>s.tags)})`);
-    check("B16 标签与分组同名一律拒绝，与当前筛选状态无关",
-      crossName.toast.includes("已存在") && JSONS(crossName.tags) === JSONS(DATA.snippets.map(s => s.tags)), JSONS(crossName));
 
     await resetData(cdp);
     await cdp.eval(`setView("tags");query="保留关键词";document.getElementById("search").value="保留关键词"`);
     await cdp.eval(`(()=>{
       document.querySelector(".add-tag").click();
-      const inp=document.querySelector(".tag-view-head input");inp.value="临时标签";
-      inp.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}));
-    })()`);
-    await cdp.eval(`(()=>{
-      document.querySelector(".add-group").click();
-      const inp=document.querySelector(".tag-view-head input");inp.value="临时分组";
+      const inp=document.querySelector(".tag-view-head > input");inp.value="临时标签";
       inp.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}));
     })()`);
     await sleep(60);
-    const addEsc = await cdp.eval(`({query,search:document.getElementById("search").value,tags:allTagNames(),groups:tagGroups.length})`);
-    check("B17 新建标签/分组按 Esc 取消不触发全局 Esc",
-      addEsc.query === "保留关键词" && addEsc.search === "保留关键词" &&
-      addEsc.tags.length === 3 && addEsc.groups === 2, JSONS(addEsc));
+    const addEsc = await cdp.eval(`({query,search:document.getElementById("search").value,tags:allTagNames()})`);
+    check("B13 新建标签按 Esc 取消不触发全局 Esc",
+      addEsc.query === "保留关键词" && addEsc.search === "保留关键词" && addEsc.tags.length === 3, JSONS(addEsc));
 
     /* ---------- C 内容页右上角最大化 / 还原（Windows 窗口最大化，保留任务栏） ---------- */
     await cdp.eval(`(()=>{window.__maximized=false;window.__calls=[];openDetail(snippets[0],false,"")})()`);

@@ -609,7 +609,7 @@ async function showSpotlightAndSearch(spot, keyword) {
     groups: document.querySelectorAll("#dTagPicker .dt-group").length,
     opts: document.querySelectorAll("#dTagPicker .dt-opt").length
   }))()`);
-  check("标签选择面板按分组列出可选标签", !pickerState.hidden && pickerState.groups >= 1 && pickerState.opts >= 2, JSON.stringify(pickerState));
+  check("标签选择面板平铺列出可选标签，不再按分组加小标题", !pickerState.hidden && pickerState.groups === 0 && pickerState.opts >= 2, JSON.stringify(pickerState));
   const picked = await main.eval(`(() => {
     const names = [...document.querySelectorAll("#dTagPicker .dt-opt")].filter(b => !b.classList.contains("on")).slice(0,2).map(b => b.textContent);
     for (const n of names) {
@@ -689,7 +689,7 @@ async function showSpotlightAndSearch(spot, keyword) {
     const lib = await window.__TAURI__.core.invoke("load_data");
     return {
       stillDom: [...document.querySelectorAll("#tagWall .strip .strip-label")].some(x => x.textContent === ${JSON.stringify(tmpTag)}),
-      stillData: lib.tagGroups.some(g => g.tags.includes(${JSON.stringify(tmpTag)})),
+      stillData: lib.tags.includes(${JSON.stringify(tmpTag)}),
       toast: document.getElementById("toast").textContent
     };
   })()`);
@@ -1123,8 +1123,8 @@ async function showSpotlightAndSearch(spot, keyword) {
   await main.eval(`setView("tags")`);
   await sleep(150);
   await main.eval(`(()=>{
-    window.__r8OrigGroups=tagGroups.map(g=>({...g,tags:g.tags.slice()}));
-    for(let i=0;i<60;i++) tagGroups[0].tags.push("滚动临时标签"+i);
+    window.__r8OrigTags=tags.slice();
+    for(let i=0;i<60;i++) tags.push("滚动临时标签"+i);
     renderTagWall();
   })()`);
   await sleep(150);
@@ -1136,7 +1136,7 @@ async function showSpotlightAndSearch(spot, keyword) {
   check("标签管理页溢出时仍可正常滚动",
     r8tags.overflowY === "auto" && r8tags.scrollH > r8tags.clientH && r8tagsTop > 0,
     JSON.stringify({...r8tags, scrollTop:r8tagsTop}));
-  await main.eval(`(()=>{tagGroups=window.__r8OrigGroups;renderTagWall();setView("snippets")})()`);
+  await main.eval(`(()=>{tags=window.__r8OrigTags;renderTagWall();setView("snippets")})()`);
 
   await spot.eval(`(()=>{
     window.__r8SpotOrig=snippets.slice();
@@ -1277,7 +1277,7 @@ async function showSpotlightAndSearch(spot, keyword) {
     tiny.searchW > 150 && tiny.searchLeft >= 0 &&
     tiny.resultsClientH > 120 && tiny.resultsScrollH >= tiny.resultsClientH &&
     tiny.sidebarW <= 180 &&
-    tiny.tagView.overflowY === "auto" && tiny.tagView.pileH >= 240 &&
+    tiny.tagView.overflowY === "auto" && tiny.tagView.pileH >= 120 &&
     (tiny.tagView.pileH <= tiny.tagView.clientH || tiny.tagView.scrollH > tiny.tagView.clientH),
     JSON.stringify(tiny));
 

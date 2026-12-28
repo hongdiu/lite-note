@@ -1,0 +1,23 @@
+PASS | A1 标签管理页只有搜索框与新建标签，不再有分组按钮/按组筛选 | {"search":true,"placeholder":"搜索标签…","addTag":true,"addGroup":false,"groupEdit":0,"groupFilters":0,"text":"标签管理共 12 个标签，点标签查看片段；点 ✎ 可改名，点右上角 × 可删除未关联记录的标签＋ 新建标签"}
+PASS | A2 全部 12 个标签原地平铺显示（顺序与数据一致），保留改名与删除入口 | {"count":12,"edits":12,"dels":12}
+PASS | A3 第 10 个及之后的标签完整可见、不被裁切，标签改为流式排布而非绝对定位 | {"clipped":[],"pos":"relative","pileH":196,"pileScrollH":196,"lastText":"Extra Long Tag Name"}
+PASS | A4 编辑片段挑标签弹层直接平铺全部标签，不再按分组加小标题 | {"opts":12,"groups":0,"titles":[],"hasTag":true}
+PASS | B1 搜索大小写不敏感即时过滤，显示命中数与总数，输入框不被重建且保持焦点 | {"r1":{"shown":["Rust","rust笔记"],"summary":"找到 2 个标签（共 12 个）；点标签查看片段；点 ✎ 可改名，点 × 可删除未关联记录的标签","query":"rust"},"focus":{"same":true,"focused":true}}
+PASS | B2 搜索词首尾空格被忽略，按中文子串命中 | ["数据库"]
+PASS | B3 无匹配时显示「没有匹配“xx”的标签」提示，不显示任何标签 | {"strips":0,"empty":"没有匹配“不存在的标签”的标签","summary":"找到 0 个标签（共 12 个）；点标签查看片段；点 ✎ 可改名，点 × 可删除未关联记录的标签"}
+PASS | B4 清空搜索词后恢复显示全部标签，提示消失 | {"count":12,"empty":false}
+PASS | B5 搜索框按 Esc 只清空标签搜索并恢复全部标签，不影响顶部片段搜索 | {"tagQuery":"","tagSearch":"","search":"保留关键词","query":"保留关键词","count":12}
+PASS | B6 点击过滤后的标签仍可进入片段筛选并查看关联片段 | {"view":"snippets","activeTag":"数据库","chip":"数据库 ×","count":1}
+PASS | B7 搜索态下改名：搜索词保留、过滤结果实时更新并持久化 | {"tagQuery":"rust","tagSearch":"rust","shown":["Rust","rust进阶"],"tags":["Rust","rust进阶","Python","SQL","前端","幂等","数据库","DevOps","工具","文档","编程语言","Extra Long Tag Name"],"saved":["Rust","rust进阶","Python","SQL","前端","幂等","数据库","DevOps","工具","文档","编程语言","Extra Long Tag Name"],"focus":false}
+PASS | B8 搜索态下改名后不再匹配搜索词：搜索词保留，该标签从结果中消失 | {"tagQuery":"rust","shown":["Rust"],"tags":["Rust","笔记","Python","SQL","前端","幂等","数据库","DevOps","工具","文档","编程语言","Extra Long Tag Name"],"toast":"已把标签「rust笔记」改名为「笔记」，同步 1 条记录"}
+PASS | B9 搜索态下新建标签：搜索词保留，新标签命中时立即显示并持久化 | {"tagQuery":"rust","tagSearch":"rust","shown":["Rust","rust笔记","rustacean"],"saved":["Rust","rust笔记","Python","SQL","前端","幂等","数据库","DevOps","工具","文档","编程语言","Extra Long Tag Name","rustacean"]}
+PASS | B10 搜索态下删除未关联标签：搜索词保留、显示无匹配提示并持久化 | {"tagQuery":"工具","empty":"没有匹配“工具”的标签","strips":0,"tags":["Rust","rust笔记","Python","SQL","前端","幂等","数据库","DevOps","文档","编程语言","Extra Long Tag Name"],"saved":["Rust","rust笔记","Python","SQL","前端","幂等","数据库","DevOps","文档","编程语言","Extra Long Tag Name"],"toast":"已删除标签「工具」"}
+PASS | B11 删除仍被片段引用的标签被拒绝并提示，数据不变 | {"tags":["Rust","rust笔记","Python","SQL","前端","幂等","数据库","DevOps","工具","文档","编程语言","Extra Long Tag Name"],"saved":null,"toast":"标签「数据库」已关联 1 条记录，无法删除"}
+PASS | B12 搜索态下改名失焦取消：搜索词与过滤结果保留，数据不变 | {"tagQuery":"rust","tagSearch":"rust","shown":["Rust","rust笔记"],"tags":["Rust","rust笔记","Python","SQL","前端","幂等","数据库","DevOps","工具","文档","编程语言","Extra Long Tag Name"],"saved":null}
+PASS | B13 新建标签输入时不重建搜索框、不丢搜索词，提交后保留过滤状态 | {"addFocus":{"searchStill":true,"same":true,"focus":true},"r13":{"tagQuery":"rust","tagSearch":"rust","shown":["Rust","rust笔记","rustacean"]}}
+PASS | B14 新建重名标签不重复添加 | {"count":1,"shown":12}
+PASS | B15 没有任何标签时提示去新建标签，搜索框仍在且说明不出现“找到” | {"empty":"还没有标签，点右上角「＋ 新建标签」添加","search":true,"summary":"共 0 个标签，点标签查看片段；点 ✎ 可改名，点右上角 × 可删除未关联记录的标签"}
+PASS | B16 搜索只影响显示，不改动标签数据本身 | {"same":true}
+PASS | B17 行内改名直接回车提交同名：输入框收起，不写盘也不误报改名 | {"inputLeft":0,"strips":12,"saved":null,"toast":""}
+PASS | B18 空标签库残留搜索词时仍显示空库提示，摘要不出现“找到 0 个标签” | {"summary":"共 0 个标签，点标签查看片段；点 ✎ 可改名，点右上角 × 可删除未关联记录的标签","empty":"还没有标签，点右上角「＋ 新建标签」添加","search":"遗留搜索词"}
+合计 22 项：通过 22，失败 0

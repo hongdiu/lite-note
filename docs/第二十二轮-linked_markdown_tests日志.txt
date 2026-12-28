@@ -1,0 +1,100 @@
+PASS | 初始列表：丢失文件的关联记录显示「文件找不到」角标 | {"title":"丢失文档","icon":"MD","badge":"文件找不到","missing":true}
+PASS | 初始列表：普通关联记录用 MD 图标且没有丢失角标 | {"title":"长文档笔记","icon":"MD","badge":"","missing":false}
+PASS | 初始列表：库内普通片段不显示丢失角标 | {"title":"转义测试","icon":"MD","badge":"","missing":false}
+PASS | 关联：读取新文件与失败文件共 4 次，已关联的同路径（忽略大小写与斜杠）不重复读取 | ["D:/notes/new.md","D:/notes/noh1.md","D:/notes/bad.txt","D:/notes/missing.md"]
+PASS | 关联：成功记录进入片段列表并位于最前（无一级标题时标题取文件名） | [{"title":"noh1","lang":"md","langName":"Markdown","path":"D:/notes/noh1.md","eol":"lf","bom":false},{"title":"新关联文档","lang":"md","langName":"Markdown","path":"D:/notes/new.md","eol":"lf","bom":false}]
+PASS | 关联：提示汇总包含成功、跳过与失败原因 | 已关联 2 个 Markdown 文件；已跳过已关联文件：LONG.MD；未关联：bad.txt（找不到原文件或无法读取：文件不存在）、missing.md（找不到原文件或无法读取：文件不存在）
+PASS | 关联：成功后持久化记录与 linked 元数据 | {"path":"D:/notes/new.md","eol":"lf","bom":false}
+PASS | 关联：取消选择文件时不做任何改动 | {"total":8,"reads":0}
+PASS | 大纲栏在编辑区左边（DOM 顺序 + 右边框），而非右边 | {"outlineLeft":true,"tools":"flex"}
+PASS | 关联文件所见即所得：直接显示块编辑器与块工具、无源码框，编辑条显示路径 | {"open":true,"label":"Markdown 所见即所得","path":"D:/notes/noh1.md","blocks":[{"type":"p","text":"只有正文，没有任何标题。"}]}
+PASS | 无标题文件：同步完成状态且大纲显示「暂无标题」 | {"foot":"已同步原文件","empty":true}
+PASS | 干净的关联记录点完成直接关闭
+PASS | 删除关联记录：确认文案为「只移除关联记录，不会删除原文件」 | ["确定移除关联「noh1」吗？只移除 Lite Note 里的关联记录，不会删除原文件。"]
+PASS | 删除关联记录：只移除库记录并关闭详情，原文件保留 | {"open":false,"msgs":["确定移除关联「noh1」吗？只移除 Lite Note 里的关联记录，不会删除原文件。"],"hasNoh1":false,"fileExists":true,"alerts":[]}
+PASS | 打开关联记录：先读磁盘并渲染为标题/段落块（不是源码文本框） | {"title":"新关联文档","foot":"已同步原文件","types":["h1","h2","p"],"outline":["新关联文档","小节甲"]}
+PASS | 块编辑后立即标记「未保存」，防抖期间尚未写回 | {"foot":"未保存","saves":0}
+PASS | 停止输入约 1 秒后自动写回：只保存一次，参数带原换行符/BOM 与基线 | [{"path":"D:/notes/new.md","eol":"lf","bom":false,"force":false,"base":[200,29]}]
+PASS | 自动写回成功后原文件更新、提示条隐藏、底栏显示「已保存 HH:MM:SS」并回到干净态 | {"foot":"已保存 20:02:40","bar":true}
+PASS | Ctrl+S 立即写回（不等待防抖），仍停留在详情页 | {"prevented":true,"saves":1,"foot":"已保存 20:02:40"}
+PASS | 保存在飞时继续编辑：不并发写、内容暂为上一版并标回「未保存」 | {"mid":{"foot":"未保存","saves":1},"diskIsEdited3":true}
+PASS | 保存在飞结束后自动补存最新输入并回到已保存 | {"saves":2,"lastOk":true,"foot":"已保存 20:02:43"}
+PASS | 复制正文：关联记录复制编辑区当前文本（未写回内容也算） | {"copied":49}
+PASS | 关闭路径·完成：有未保存修改时先立即写回，成功后关闭 | {"open":false,"saved":true,"saves":1}
+PASS | 关闭路径·Esc：先写回再关闭 | {"open":false,"saved":true}
+PASS | 关闭路径·右上 ×：先写回再关闭 | {"open":false,"saved":true}
+PASS | 关闭路径·点遮罩：先写回再关闭 | {"open":false,"saved":true}
+PASS | 关闭路径·托盘收窗：先写回再收起内容页，并回到隐藏态底图 | {"open":false,"saved":true,"safeHidden":true}
+PASS | 模拟收窗后再打开主页面：安全底图隐藏态被撤掉
+PASS | 删除关联记录：先写回未保存修改，再移除库记录（确认文案正确、磁盘原文件保留改动） | {"open":false,"still":false,"saves":1,"diskSaved":true,"msg":"确定移除关联「新关联文档」吗？只移除 Lite Note 里的关联记录，不会删除原文件。"}
+PASS | 大纲（左侧）：按级别列出一~三级标题，代码块里的 # 不收录 | [{"t":"长文档笔记","c":"mo-item lv1"},{"t":"第一节 背景","c":"mo-item lv2 current"},{"t":"第二节 方案","c":"mo-item lv2"},{"t":"目标章节","c":"mo-item lv2"},{"t":"目标小节","c":"mo-item lv3"}]
+PASS | 大纲：打开后有一个当前项且不是目标章节 | 第一节 背景
+PASS | 大纲：点击条目后聚焦该标题块、滚到视口上部并高亮该项 | {"active":"md-edit","text":"目标章节","scrollTop":1168,"current":"目标章节"}
+PASS | 大纲：滚回顶部后当前章节随之切换 | 第一节 背景
+PASS | 大纲：编辑正文时实时更新（新标题立即出现并带二级缩进） | ["长文档笔记","第一节 背景","第二节 方案","目标章节","目标小节","新加章节"]
+PASS | 关联关闭：新增标题后点完成立即写回原文件（保留 CRLF/BOM 参数）并关闭 | {"open":false,"saved":true,"saves":1}
+PASS | 关联写回：调用保存时沿用记录的 crlf 与 bom=true | [{"eol":"crlf","bom":true}]
+PASS | 搜索命中行：正文命中时显示命中所在行并高亮命中词 | [{"title":"长文档笔记","hit":"这里藏着 独有命中词 用于定位，后面还有 第二个命中词 方便二次定位。","marks":["独有命中词"]}]
+PASS | 搜索命中行：同一行多次命中全部高亮 | {"hit":"第二节的正文第 1 行，包含 重复词 开头 重复词 中间 重复词 的测试。","marks":["重复词","重复词","重复词"]}
+PASS | 搜索命中行：仅标题/描述命中时不显示正文命中行 | [{"title":"useDebounce 防抖钩子","hasHit":false,"marks":["搜索时减少"]}]
+PASS | 搜索命中行：正文里的 HTML 被转义为纯文本，不注入元素 | {"hit":"正文里有 <img src=x onerror=1> 和 特殊命中词 结束。","marks":["特殊命中词"],"imgs":0}
+PASS | 搜索命中行：超长行截取命中词附近窗口并加省略号 | {"len":92,"head":"…前前前前前前前前前前前","tail":"后后后后后后后后后后后…"}
+PASS | 搜索命中行：不区分大小写匹配正文，并保留原文大小写显示 | {"title":"长代码笔记","hit":"let secretToken = 42;","marks":["secretToken"]}
+PASS | 库内片段：同样在左侧显示大纲（不含代码块里的 #），块工具正常显示 | [{"t":"长代码笔记","c":"mo-item lv2 current"},{"t":"目标小节","c":"mo-item lv3"},{"t":"末尾章节","c":"mo-item lv2"}]
+PASS | 大纲：点击条目后该块滚到视口上部、聚焦块并把光标放到块首、高亮该项 | {"hostScrollTop":675,"activeClass":"md-edit","activeText":"末尾章节","current":"末尾章节"}
+PASS | 大纲：滚动回顶部后高亮当前章节切回第一项 | {"current":"长代码笔记"}
+PASS | 大纲：编辑标题块文字后大纲实时更新 | ["长代码笔记","目标小节改名","末尾章节"]
+PASS | 块模式：Esc 关闭详情（沿用原提交行为）
+PASS | 打开定位·块模式：滚动到首个含命中内容的块、高亮整块并选中命中文字，大纲当前项同步切到所在章节 | {"open":true,"hits":1,"hitText":"这里写着 目标句子 等待被搜索定位。","sel":"目标句子","hostScrollTop":572,"current":"目标小节改名"}
+PASS | 打开定位·代码块：高亮代码块并在代码输入框选中命中文字 | {"open":true,"hasBlock":true,"sel":"secretToken","focused":true,"hostScrollTop":614}
+PASS | 打开定位·仅命中 Markdown 语法符号：仍滚到该块并高亮整块 | {"open":true,"hits":1,"hitClass":"md-block md-h3 hit-block","hitText":"目标小节改名","hostScrollTop":539}
+PASS | 打开定位·关联文件：所见即所得模式下滚到命中块、选中命中文字并高亮所在章节 | {"open":true,"sel":"独有命中词","scrollTop":1198,"current":"目标章节"}
+PASS | 冲突：自动写回发现原文件被别的软件改过即停手，不覆盖并显示冲突提示条与两个按钮 | {"bar":"原文件已被其他程序修改","actions":true,"footState":"conflict","diskExternal":true,"keepsMine":true,"saves":1}
+PASS | 冲突：点完成不会关闭内容页、不会覆盖原文件，保留提示条等用户选择 | {"open":true,"bar":"原文件已被其他程序修改"}
+PASS | 冲突·重新加载：按磁盘外部版本重新渲染块编辑器、清除冲突提示并回到干净态 | {"bar":true,"foot":"已重新加载原文件","contentIsExternal":true,"diskSame":true}
+PASS | 冲突：重新加载后再次遇到外部修改仍会停下，不悄悄覆盖 | {"bar":"原文件已被其他程序修改","footState":"conflict","saves":1,"diskEqExt2":true,"diskHead":"# 长文档笔记\n\n外部第二次修改，用来介绍这份文档。\n\n## 第一节 背景\n\n第一节的正文第 1 行，用来撑开滚动高度。\n第一节的正文第 2","ext2Head":"# 长文档笔记\n\n外部第二次修改，用来介绍这份文档。\n\n## 第一节 背景\n\n第一节的正文第 1 行，用来撑开滚动高度。\n第一节的正文第 2"}
+PASS | 冲突·用我的版本覆盖：带 force=true 写回，原文件变成我的版本、提示条消失、回到已保存 | {"saves":1,"force":true,"diskMine":true,"footState":"saved","wrote":"# 长文档笔记\n\n我的第二版修改，用来介绍这份文档。\n\n## 第一节 背景\n\n第一节的正文第 1 行，用来撑开滚动高度。\n第一节的正文第 2","mine2Head":"# 长文档笔记\n\n我的第二版修改，用来介绍这份文档。\n\n## 第一节 背景\n\n第一节的正文第 1 行，用来撑开滚动高度。\n第一节的正文第 2"}
+PASS | 关闭路径·回主页面：关联文件有冲突时不关内容页、保留提示条，且主窗口可显示（不残留隐藏） | {"open":true,"bar":"原文件已被其他程序修改","safeHidden":false,"barHidden":false,"footState":"conflict","flags":[true,false,false]}
+PASS | 冲突状态下原文件被移走：点覆盖转为「文件丢失」提示、不卡在冲突态、不重建文件且不丢编辑区文字 | {"bar":"原文件已被移动或删除，无法保存；修改仍在编辑区，可复制正文","footState":"missing","actionsHidden":true,"keepsText":true}
+PASS | 冲突处理后关闭：覆盖成功即可正常关闭
+PASS | 冲突解除后点完成关闭详情
+PASS | 文件丢失（打开时）：空块编辑区 + 「文件找不到」提示条 + 底栏与大纲空态 | {"open":true,"bar":"文件找不到：原文件可能已被移动或删除，无法保存；记录仍在，可移除关联记录","footState":"missing","blocks":[{"type":"p","text":""}]}
+PASS | 文件丢失（打开时）：无修改可直接关闭，不会重建文件
+PASS | 文件丢失（保存时）：提示无法保存并保留编辑区内容，不重建原文件 | {"bar":"原文件已被移动或删除，无法保存；修改仍在编辑区，可复制正文","actionsHidden":true,"footState":"missing","keepsText":true,"exists":false}
+PASS | 文件丢失：保存发现文件不在后，后台列表立即补上「文件找不到」角标 | {"badge":"文件找不到"}
+PASS | 文件丢失后关闭：先确认「未保存的修改将丢失，仍要关闭？」；取消则不关闭并保留文字 | {"open":true,"confirms":["原文件已找不到，未保存的修改将丢失，仍要关闭？"]}
+PASS | 文件丢失后确认丢弃：关闭内容页且原文件仍不被重建 | {"open":false,"confirms":1}
+PASS | 保存失败：提示条与底栏给出失败原因，编辑区内容不丢 | {"bar":"保存失败：写入文件失败：拒绝访问","footState":"error","keepsText":true}
+PASS | 保存失败后点完成：提示「保存失败，未保存的修改将丢失，仍要关闭？」；取消则留在内容页 | {"open":true,"confirms":["保存失败，未保存的修改将丢失，仍要关闭？"]}
+PASS | 保存失败后：Ctrl+S 再次尝试，写回成功即清除提示条并回到已保存 | {"saves":1,"footState":"saved","barHidden":true}
+PASS | 文件可用且保存成功后，列表「文件找不到」角标同步移除 | {"badge":""}
+PASS | 重试成功后完成关闭
+PASS | 全流程无意外弹窗报错 | []
+PASS | 外部打开带搜索词：先完成原文件读取与块命中定位，再回执 present_main（窗口出现时已选中命中并滚动） | {"snaps":[{"detailShown":true,"sel":"独有命中词","scrollTop":1198}],"reads":1,"opens":1,"sel":"独有命中词","current":"目标章节"}
+PASS | 已是当前记录再次从搜索窗点开：不重复读取/重绘，只重新定位到新搜索词再回执 present_main | {"reads":0,"opens":1,"snaps":[{"detailShown":true,"sel":"第二个命中词","scrollTop":1198}],"sel":"第二个命中词"}
+PASS | 主页面会话外部打开（returnHome=true）Esc 关闭后回到主页面（未隐藏），未改代码不触发写回 | {"open":false,"safeHidden":false}
+PASS | 仅内容页外部打开（returnHome=false）Esc 关闭后回到隐藏态底图，未改代码不触发写回 | {"open":false,"safeHidden":true}
+PASS | 外部打开另一条记录前：当前关联文件未保存修改先写回原文件，成功后才切换，原文件不丢内容 | {"open":true,"title":"useDebounce 防抖钩子","saves":1,"diskSaved":true,"tools":"flex"}
+PASS | 主窗口 Ctrl+N 新建前：当前关联文件未保存修改先写回原文件，成功后才进入新建 | {"saves":1,"diskSaved":true,"isNew":true}
+PASS | 读盘期：编辑区与工具栏锁定只读，底栏显示正在读取原文件 | {"locked":true,"tools":true,"editable":"false","foot":"正在读取原文件…"}
+PASS | 读盘完成后：按磁盘内容渲染且锁解除，加载期误输入不会覆盖正文 | {"content":"# 加载中标题\n\n正文。","blocks":[{"type":"h1","text":"加载中标题"},{"type":"p","text":"正文。"}],"foot":"已同步原文件","locked":false}
+PASS | 文件丢失（旧记录带 md/code 字段）：仍显示空编辑区，不回退旧正文 | {"content":"","blocks":[{"type":"p","text":""}],"bar":"文件找不到：原文件可能已被移动或删除，无法保存；记录仍在，可移除关联记录","foot":"missing"}
+PASS | 干净态点复制正文：底栏保持已保存且不会触发写回 | {"foot":"已同步原文件","state":"saved","saves":0}
+PASS | 改回原文前：编辑标记未保存
+PASS | 改回原文后：恢复已保存态，不残留假「未保存」也不写盘 | {"foot":"已保存 20:03:04","state":"saved","content":"# 加载中标题\n\n正文。","saves":0}
+PASS | 行尾空格：解析时清除正文行尾空格，代码块内容保持原样 | [{"type":"h1","text":"标题尾空格"},{"type":"p","text":"段落第一行\n段落第二行"},{"type":"ul","text":"列表项"},{"type":"quote","text":"引用行"},{"type":"code","text":"code trailing  ","lang":"text"}]
+PASS | 行尾空格：写回后正文（含新输入）无行尾空格、代码块内行尾空格保留，与方案 §3.4 一致 | {"disk":"# 标题尾空格\n\n段落第一行\n段落第二行\n\n- 列表项\n\n> 引用行\n\n```text\ncode trailing  \n```\n\n末尾追加"}
+PASS | 格式规整：连续多空行压成一个空行（硬编码期望） | {"disk":"# 标题\n\n第一段\n\n第二段\n\n收尾"}
+PASS | 格式规整：无语言围栏补 text 且代码块内容原样保留（硬编码期望） | {"disk":"## 代码\n\n```text\nlet x = 1;  \n```\n\n收尾"}
+PASS | 冲突态 Ctrl+S：不绕过冲突守卫写回，冲突提示条与磁盘外部版本均保持不变 | {"saves":0,"bar":"原文件已被其他程序修改","diskExt":true}
+PASS | 冲突态重新加载遇文件丢失：清空编辑区与干净基线，提示「文件找不到」 | {"content":"","bar":"文件找不到：原文件可能已被移动或删除，无法保存；记录仍在，可移除关联记录","foot":"missing"}
+PASS | 打开即丢失态 Ctrl+S：干净基线不发起写盘，提示条不被改写成「修改仍在编辑区」 | {"bar":"文件找不到：原文件可能已被移动或删除，无法保存；记录仍在，可移除关联记录","saves":0}
+PASS | 重新加载遇文件丢失后无修改关闭：不误弹「未保存的修改将丢失」 | {"confirms":[]}
+PASS | 重新加载前先在飞保存结束：按最新磁盘内容重载，不被旧基线写回覆盖 | {"inFlight":{"saves":1,"loading":false},"foot":"已重新加载原文件","contentTail":"# 加载中标题\n\n正文。\n\n重载前在飞保存"}
+PASS | 复核回归全程无意外弹窗报错 | []
+PASS | 搜索窗：结果同样显示正文命中行并高亮命中词，面板保持可见 | [{"title":"长文档笔记","hit":"这里藏着 独有命中词 用于定位，后面还有 第二个命中词 方便二次定位。","marks":["独有命中词"]}]
+PASS | 搜索窗：点击记录带搜索词请求主窗口打开（id + query），搜索窗不隐藏自身 | {"id":50,"query":"独有命中词"}
+PASS | 搜索窗：回车打开当前选中记录时同样携带搜索词 | {"id":50,"query":"第二个命中词"}
+PASS | 搜索窗：无搜索词打开普通片段时 query 为 null（不改变原行为） | {"id":42,"query":null}
+
+合计 98 项：通过 98，失败 0

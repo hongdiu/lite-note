@@ -401,34 +401,41 @@ body.spotlight .item .desc{margin-top:2px}
 }
 .tag-view::-webkit-scrollbar{width:6px}
 .tag-view::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border-radius:6px}
-.tag-view-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.tag-view-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 .tag-view-head h2{font-size:20px;font-weight:700;letter-spacing:-.02em}
 .tag-view-head p{font-size:12px;color:var(--tx-2);margin-top:5px}
 .tag-view-head .spacer{flex:1}
-.tag-view-head .add-group,.tag-view-head .add-tag{font:inherit;font-size:11.5px;font-weight:700;color:var(--tx-2);background:var(--s-raised);border:1px solid var(--bd-2);padding:7px 12px;border-radius:8px;cursor:pointer;white-space:nowrap;transition:.16s}
-.tag-view-head .add-group:hover,.tag-view-head .add-tag:hover{color:var(--tx);background:var(--s-raised-hover)}
-.group-input{background:var(--s-inset);border:1px solid var(--ac-2);border-radius:8px;color:var(--tx);padding:7px 11px;font:inherit;font-size:12px;outline:none;width:130px}
-/* 一堆错落堆叠的彩色条形标签 */
+/* 标签搜索框：放在头部右侧、新建标签按钮左边 */
+.tag-search{position:relative;display:flex;align-items:center;flex:none}
+.tag-search-ico{position:absolute;left:9px;width:14px;height:14px;color:var(--tx-3);pointer-events:none;display:grid;place-items:center}
+.tag-search-ico svg{width:14px;height:14px}
+.tag-search-input{width:170px;height:30px;box-sizing:border-box;padding:0 10px 0 28px;font:inherit;font-size:12px;color:var(--tx);
+  background:var(--s-inset);border:1px solid var(--bd-2);border-radius:8px;outline:none;transition:border-color .16s}
+.tag-search-input::placeholder{color:var(--tx-3)}
+.tag-search-input:focus{border-color:var(--ac-2)}
+.tag-view-head .add-tag{font:inherit;font-size:11.5px;font-weight:700;color:var(--tx-2);background:var(--s-raised);border:1px solid var(--bd-2);padding:7px 12px;border-radius:8px;cursor:pointer;white-space:nowrap;transition:.16s}
+.tag-view-head .add-tag:hover{color:var(--tx);background:var(--s-raised-hover)}
+/* 平铺七彩标签：自动换行，数量再多也完整显示 */
 .tag-pile{
-  position:relative;height:clamp(240px,56vh,356px);overflow:hidden;border-radius:16px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:20px 18px;padding:18px 16px;border-radius:16px;min-height:120px;
   background:var(--s-pile-bg);
 }
+.tag-empty{padding:42px 12px;text-align:center;font-size:12.5px;color:var(--tx-3);border-radius:16px;background:var(--s-pile-bg)}
 .strip{
-  position:absolute;left:var(--x);top:var(--y);cursor:pointer;user-select:none;overflow:visible;white-space:nowrap;
+  position:relative;cursor:pointer;user-select:none;white-space:nowrap;
   display:inline-flex;align-items:center;justify-content:center;
-  height:var(--h);min-width:78px;padding:0 var(--px);border-radius:var(--r);
-  background:linear-gradient(var(--ang,100deg),var(--l1),var(--l2));
+  height:40px;min-width:72px;padding:0 18px;border-radius:12px;
+  background:linear-gradient(120deg,var(--l1),var(--l2));
   border:1px solid var(--bd-hair);
   box-shadow:inset 0 1px 0 var(--shine),inset 0 -1px 0 var(--inset-dark),0 6px 15px var(--ls),0 2px 5px var(--shadow-icon);
-  color:var(--tx-chip);font-size:var(--fs);font-weight:800;letter-spacing:-.015em;
-  transform:rotate(var(--rot));z-index:var(--z);
-  transition:transform .28s var(--ease-spring),box-shadow .28s,filter .28s;
-  animation:pileIn .56s var(--ease-spring) backwards;
+  color:var(--tx-chip);font-size:15px;font-weight:800;letter-spacing:-.015em;
+  transition:transform .24s var(--ease-spring),box-shadow .24s,filter .24s;
+  animation:pileIn .42s var(--ease-spring) backwards;
 }
 .strip::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   background:var(--sheen-soft)}
-.strip:hover{transform:translateY(-9px) rotate(0deg) scale(1.07);z-index:50;
-  box-shadow:inset 0 1px 0 var(--shine),0 16px 30px var(--ls);filter:saturate(1.14)}
+.strip:hover{transform:translateY(-4px) scale(1.05);z-index:50;
+  box-shadow:inset 0 1px 0 var(--shine),0 12px 24px var(--ls);filter:saturate(1.12)}
 .strip-label{position:relative;z-index:1}
 /* 删除标签：悬停/聚焦时在右上角露出小叉，不改变标签条本身的占位与排布 */
 .strip-del{position:absolute;top:-8px;right:-8px;z-index:3;width:20px;height:20px;padding:0;border-radius:50%;display:grid;place-items:center;
@@ -445,9 +452,9 @@ body.spotlight .item .desc{margin-top:2px}
 .strip:hover .strip-edit,.strip:focus-within .strip-edit{opacity:1;transform:scale(1);pointer-events:auto}
 .strip-edit:hover{background:var(--s-raised-hover);color:var(--tx)}
 @keyframes pileIn{
-  0%{opacity:0;transform:translateY(30px) scale(.86) rotate(var(--rot))}
-  64%{opacity:1;transform:translateY(-5px) scale(1.03) rotate(var(--rot))}
-  100%{opacity:1;transform:rotate(var(--rot))}
+  0%{opacity:0;transform:translateY(14px) scale(.94)}
+  64%{opacity:1;transform:translateY(-3px) scale(1.02)}
+  100%{opacity:1;transform:none}
 }
 .lex-input{background:var(--s-inset);border:1px solid var(--ac-2);border-radius:7px;color:var(--tx);padding:6px 9px;font:inherit;font-size:11.5px;font-weight:600;outline:none;width:104px}
 
@@ -613,13 +620,9 @@ body.safe-hidden:not(.spotlight) .app-shell{display:none}
 .detail-save:hover{filter:brightness(1.12)}
 .detail-copy{font:inherit;font-size:12px;font-weight:700;color:var(--ac);background:var(--s-raised);border:1px solid var(--bd);padding:8px 14px;border-radius:8px;cursor:pointer;box-shadow:inset 0 1px 0 var(--shine)}
 .detail-copy:hover{background:var(--s-raised-hover)}
-.group-filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.group-filters button{font:inherit;font-size:11px;font-weight:700;color:var(--tx-2);background:var(--s-raised);border:1px solid var(--bd-2);border-radius:7px;padding:4px 10px;cursor:pointer;transition:.15s}
-.group-filters button:hover{color:var(--tx);background:var(--s-raised-hover)}
-.group-filters .group-edit{padding:4px 7px;font-size:10px}
 .detail-head input.d-title-input{font:inherit;font-size:18px;font-weight:700;color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:4px 9px;background:var(--s-inset-hi);outline:none;width:min(460px,60vw)}
 .detail-head input.d-desc-input{font:inherit;font-size:12px;color:var(--tx-2);border:1px solid var(--bd-2);border-radius:7px;padding:4px 9px;background:var(--s-inset);outline:none;margin-top:6px;width:min(460px,60vw)}
-/* 记录关联标签：已选标签胶囊 + 按分组选择标签的下拉面板 */
+/* 记录关联标签：已选标签胶囊 + 平铺标签选择下拉面板 */
 .detail-tags{position:relative;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:11.5px}
 .dt-label{font-weight:700;color:var(--tx-3);letter-spacing:.02em;flex:none}
 .dt-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:24px}
@@ -635,9 +638,6 @@ body.safe-hidden:not(.spotlight) .app-shell{display:none}
   background:var(--s-pop-bg);border:1px solid var(--bd-shell);
   box-shadow:var(--shadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .dt-picker[hidden]{display:none}
-.dt-group{padding:7px 0}
-.dt-group+.dt-group{border-top:1px solid var(--bd-2)}
-.dt-group-title{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--tx-3);margin-bottom:6px}
 .dt-opts{display:flex;flex-wrap:wrap;gap:6px}
 .dt-opt{font:inherit;font-size:11px;font-weight:700;color:var(--tx-2);background:var(--s-raised);border:1px solid var(--bd-2);border-radius:7px;padding:5px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.14s}
 .dt-opt:hover{color:var(--tx);background:var(--s-raised-hover)}

@@ -68,7 +68,7 @@ const SAMPLE = {
       tags: ["Database"], updated: "昨天", content: "```sql\nselect * from t limit 10 offset 20;\n```"
     }
   ],
-  tagGroups: []
+  tags: ["Rust", "Database"]
 };
 
 const STUB = `

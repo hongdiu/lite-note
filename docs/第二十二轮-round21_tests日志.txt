@@ -1,0 +1,37 @@
+PASS | A1 透明度滑杆拉到 60% 时三条通道 --a-s/--a-p/--a-o 均为 0.6 | {"p":"0.6","a":"0.6","b":"0.6","c":"0.6"}
+PASS | A2 内容页、设置页、导入导出卡共用同一背景通道且随滑杆变透 | {"bar":"none","detail":"linear-gradient(160deg, rgba(255, 255, 255, 0.6), rgba(245, 247, 251, 0.6))","detailSameAsSettings":true,"detailSameAsIo":true}
+PASS | A3 玻璃/纯白/深色三套主题下三条透明度通道均跟随滑杆，无单独地板 | {"glass":{"a":"0.6","p":"0.6","o":"0.6","detail":"linear-gradient(160deg, rgba(255, 255, 255, 0.6), rgba(245, 247, 251, 0.6))"},"white":{"a":"0.6","p":"0.6","o":"0.6","detail":"linear-gradient(160deg, rgba(255, 255, 255, 0.6), rgba(248, 250, 253, 0.6))"},"black":{"a":"0.6","p":"0.6","o":"0.6","detail":"linear-gradient(160deg, rgba(12, 13, 16, 0.6), rgba(0, 0, 0, 0.6))"}}
+PASS | A4 调透明度不改变文字颜色 | {"before":"rgb(39, 52, 68)","after":"rgb(39, 52, 68)"}
+PASS | A5 设置页说明与实际一致（所有页面统一生效，不再提纯白/深色保留较高不透明度） | 
+              窗口透明度只调背景，文字与按钮保持清晰；主页面、内容页、设置页、导入导出与弹层统一生效
+              
+                
+                60%
+              
+            
+PASS | A6 主面板与弹层实际背景随滑杆一起变透 | {"hi":{"shell":"linear-gradient(128deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.1) 32%, rgba(255, 255, 255, 0.02) 52%, rgba(255, 255, 255, 0.3) 100%), linear-gradient(160deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.14))","picker":"linear-gradient(160deg, rgba(255, 255, 255, 0.97), rgba(244, 248, 253, 0.95))"},"lo":{"shell":"linear-gradient(128deg, rgba(255, 255, 255, 0.373) 0%, rgba(255, 255, 255, 0.06) 32%, rgba(255, 255, 255, 0.01) 52%, rgba(255, 255, 255, 0.18) 100%), linear-gradient(160deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.082))","picker":"linear-gradient(160deg, rgba(255, 255, 255, 0.58), rgba(244, 248, 253, 0.57))"}}
+PASS | A7 透明度变化不改变按钮文字与底色 | {"hi":"rgb(255, 255, 255)|rgb(60, 80, 102)","lo":"rgb(255, 255, 255)|rgb(60, 80, 102)"}
+PASS | B1 标签管理页为每个标签提供改名入口，不再有分组入口 | {"tags":3,"groups":0}
+PASS | B2 标签改名同步所有关联片段与平铺标签并持久化 | {"tags":[["标签甲","标签B"],["标签B"]],"flat":["标签甲","标签B","标签丙"],"tint":"{\"l1\":\"#fadcb6\",\"l2\":\"#f3c087\",\"s\":\"rgba(226,162,96,.24)\"}","saved":[["标签甲","标签B"],["标签B"]],"savedTags":["标签甲","标签B","标签丙"],"toast":"已把标签「标签乙」改名为「标签B」，同步 2 条记录"}
+PASS | B3 标签改名后词条颜色保持不变 | {"oldTint":"{\"l1\":\"#fadcb6\",\"l2\":\"#f3c087\",\"s\":\"rgba(226,162,96,.24)\"}","newTint":"{\"l1\":\"#fadcb6\",\"l2\":\"#f3c087\",\"s\":\"rgba(226,162,96,.24)\"}"}
+PASS | B4 Esc 取消改名不改动数据也不写盘 | {"tags":[["标签甲","标签乙"],["标签乙"]],"saved":null}
+PASS | B5 与已有标签重名被拒绝并提示 | {"toast":"标签「标签甲」已存在","tags":[["标签甲","标签乙"],["标签乙"]]}
+PASS | B6 空标签名被拒绝并提示 | {"toast":"标签名不能为空","tags":[["标签甲","标签乙"],["标签乙"]]}
+PASS | B7 详情打开时标签改名同步当前详情标签 | {"ok":true,"before":["标签甲","标签乙"],"after":["标签甲","标签B"],"chips":"标签甲×标签B×"}
+PASS | B8 空库下新建标签直接写入平铺标签并持久化，不再依赖分组 | {"tags":["新标签"],"saved":["新标签"]}
+PASS | B9 行内改名按 Esc 取消不触发全局 Esc 清空搜索 | {"query":"保留关键词","search":"保留关键词","tags":[["标签甲","标签乙"],["标签乙"]]}
+PASS | B10 当前筛选中的标签改名同步筛选标签与结果 | {"activeTag":"标签B","chip":"标签B ×","count":2}
+PASS | B11 按已保存数据重新加载后改名结果仍在 | {"tags":["标签甲","标签B","标签丙"],"snippets":[["标签甲","标签B"],["标签B"]]}
+PASS | B12 行内改名失焦取消不改动数据也不写盘 | {"tags":[["标签甲","标签乙"],["标签乙"]],"saved":null}
+PASS | B13 新建标签按 Esc 取消不触发全局 Esc | {"query":"保留关键词","search":"保留关键词","tags":["标签甲","标签乙","标签丙"]}
+PASS | C1 最大化按钮位于内容页右上角、在 × 左侧且可见 | {"fsRight":687,"fsLeft":657,"xLeft":695,"xRight":725,"headRight":741,"visible":true,"title":"最大化窗口"}
+PASS | C2 点击内容页按钮只调用窗口最大化命令，切换为还原态 | {"on":true,"title":"还原窗口","text":"⤢","calls":["toggle_maximize_main"],"maximized":true}
+PASS | C3 最大化后内容页保持窗口内正常边距与圆角，不铺满屏幕 | {"pad":"8px","radius":"20px"}
+PASS | C4 最大化后编辑工具栏、大纲与保存按钮仍然可见，不被盖住 | {"tools":true,"outline":true,"save":true}
+PASS | C5 最大化态按 Esc 只关闭内容页，窗口保持最大化 | {"on":true,"maximized":true,"detailShown":false,"maxCalls":1}
+PASS | C6 重新打开内容页时按钮与窗口当前最大化状态同步 | {"on":true,"title":"还原窗口","text":"⤢","maxCalls":1}
+PASS | C7 再点一次最大化按钮还原窗口并恢复按钮状态 | {"on":false,"maximized":false,"title":"最大化窗口","text":"⛶","maxCalls":2}
+PASS | C8 顶栏最大化按钮与内容页按钮共用同一最大化命令并同步按钮状态 | {"fs4":{"on":true,"title":"还原窗口","maxCalls":3},"fs5":{"on":false,"title":"最大化窗口","maxCalls":4}}
+PASS | C9 按 F11 不再触发系统全屏或最大化 | {"on":false,"calls":[]}
+PASS | C10 最大化态行内改名按 Esc 取消不会还原窗口，也不关闭内容页 | {"on":true,"detailShown":true,"maxCalls":1}
+合计 30 项：通过 30，失败 0

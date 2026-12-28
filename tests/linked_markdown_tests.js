@@ -113,7 +113,7 @@ const DATA = {
       content: "", linked: { path: "D:/notes/gone.md", eol: "lf", bom: false }, linkedMissing: true
     }
   ],
-  tagGroups: []
+  tags: ["Rust", "文档"]
 };
 const FILES = {
   [LINK_PATH]: { content: LONG_MD, eol: "crlf", bom: true, mtimeMs: 100, len: LONG_MD.length, exists: true },

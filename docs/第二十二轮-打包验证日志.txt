@@ -1,0 +1,13 @@
+=== 第二十二轮打包验证（2026-12-28，复核修订后最终构建） ===
+[1/4] cargo build --release
+    Compiling lite-note v0.1.0 (D:/AIPlay/workspace/code-note)
+    Finished `release` profile [optimized] target(s) in 6m 41s
+[OK] cargo build --release (exit 0)
+[2/4] Portable zip: dist\LiteNote-0.1.0-win64.zip (3,114,977 bytes)
+[3/4] NSIS: Finished 1 bundle -> dist\Lite Note_0.1.0_x64-setup.exe (2,287,061 bytes)
+[4/4] dist\lite-note.exe (9,535,488 bytes)
+[OK] zip inner lite-note.exe == target/release/lite-note.exe == dist/lite-note.exe (SHA-256 04090419E9E07407...)
+[OK] SHA-256 前缀: zip=64AF9A5A983F4CBA, setup=08C263B22C84BA61, exe=04090419E9E07407
+[OK] remote-debugging-port count: 0
+[OK] binary tokens: is_main_maximized=1, toggle_maximize_main=1, toggle_fullscreen_main=0
+[NOTE] dist\lite-note.exe 已为本次构建产物（无运行中旧进程占用）。

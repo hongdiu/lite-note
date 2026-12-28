@@ -1,0 +1,13 @@
+PASS | 初始隐藏态：body 带 safe-hidden 且主界面列表不显示 | {"safeHidden":true,"shellDisplay":"none","contentOnly":false}
+PASS | 双击托盘打开主页面：移除 safe-hidden 且主界面可见 | {"safeHidden":false,"shellDisplay":"flex"}
+PASS | 隐藏前绘制完成后：恰好回执一次 safe_hidden_ready，带原令牌、经过至少两帧、主界面不可见 | {"acks":[{"cmd":"safe_hidden_ready","args":{"token":7},"t":428.8999999985099,"rafTicks":2,"shellDisplay":"none","detailShown":false,"safeHidden":true,"contentOnly":false}],"baseTicks":0,"shellDisplay":"none"}
+PASS | 还原前绘制完成后：恰好回执一次 home_view_ready，带原令牌、经过至少两帧、主界面可见 | {"acks":[{"cmd":"home_view_ready","args":{"token":8},"t":605.6000000014901,"rafTicks":4,"shellDisplay":"flex","detailShown":false,"safeHidden":false,"contentOnly":false}],"baseTicks":2,"shellDisplay":"flex"}
+PASS | 点记录绘制完成后：回执一次 present_main，且经过至少两帧、详情已显示、主界面不可见 | {"acks":[{"cmd":"present_main","t":876.6000000014901,"rafTicks":6,"shellDisplay":"none","detailShown":true,"safeHidden":true,"contentOnly":true}],"baseTicks":4,"title":"useDebounce 防抖钩子"}
+PASS | 快速新建绘制完成后：经过至少两帧才回执 present_main，且主界面不可见 | {"acks":[{"cmd":"present_main","t":1172.3999999985099,"rafTicks":8,"shellDisplay":"none","detailShown":true,"safeHidden":true,"contentOnly":true}],"baseTicks":6}
+PASS | 主页面会话中点记录：绘制完成后回执 present_main，且已撤掉 safe-hidden | {"acks":[{"cmd":"present_main","t":1439,"rafTicks":10,"shellDisplay":"none","detailShown":true,"safeHidden":false,"contentOnly":false}],"baseTicks":8,"shellDisplay":"none"}
+PASS | 主页面会话中点记录：关闭详情后主页面恢复显示，不残留空白 | {"safeHidden":false,"shellDisplay":"flex"}
+PASS | 主页面会话中 800ms 内重复快速新建：关闭详情后主页面恢复显示 | {"acks":1,"ack":{"cmd":"present_main","t":1916.2000000029802,"rafTicks":14,"shellDisplay":"none","detailShown":true,"safeHidden":false,"contentOnly":false},"safeHidden":false,"shellDisplay":"flex"}
+PASS | rAF 被节流时：120ms 兜底仍回执 safe_hidden_ready 且主界面不可见 | {"acks":[{"cmd":"safe_hidden_ready","args":{"token":9},"t":2220.89999999851,"rafTicks":14,"shellDisplay":"none","detailShown":false,"safeHidden":true,"contentOnly":false}],"shellDisplay":"none"}
+PASS | rAF 被节流时：点记录仍通过兜底回执 present_main | {"acks":[{"cmd":"present_main","t":2504.3000000044703,"rafTicks":14,"shellDisplay":"none","detailShown":true,"safeHidden":true,"contentOnly":true}]}
+
+合计 11 项：通过 11，失败 0

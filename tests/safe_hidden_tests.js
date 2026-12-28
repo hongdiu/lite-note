@@ -74,7 +74,7 @@ const SAMPLE = {
     id: 42, title: "useDebounce 防抖钩子", desc: "延迟执行", lang: "rust", langName: "Rust",
     tags: ["Rust"], updated: "刚刚", content: "## 防抖\n```rust\nfn main(){}\n```"
   }],
-  tagGroups: []
+  tags: ["Rust"]
 };
 
 (async () => {
