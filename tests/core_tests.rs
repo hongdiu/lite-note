@@ -22,8 +22,45 @@ fn test_dir(name: &str) -> PathBuf {
     dir
 }
 
+fn sample_library() -> Library {
+    Library {
+        version: 1,
+        snippets: vec![
+            Snippet {
+                id: 1,
+                title: "带重试的异步请求".into(),
+                desc: "指数退避 + 超时控制，网络抖动时自动重试".into(),
+                lang: "rust".into(),
+                lang_name: "Rust".into(),
+                tags: vec!["Rust".into(), "工具".into()],
+                updated: "2 小时前".into(),
+                content: "## 带重试的异步请求\n对网络抖动场景，用**指数退避**重试。\n\n```rust\nfn retry() {}\n```".into(),
+                linked: None,
+                linked_missing: None,
+            },
+            Snippet {
+                id: 2,
+                title: "幂等写库".into(),
+                desc: "以请求流水号作为幂等键".into(),
+                lang: "python".into(),
+                lang_name: "Python".into(),
+                tags: vec!["Python".into(), "幂等".into()],
+                updated: "3 天前".into(),
+                content: "## 幂等写库\n\n```python\ndef write(request_no): pass\n```".into(),
+                linked: None,
+                linked_missing: None,
+            },
+        ],
+        tag_groups: vec![lite_note_lib::lite_core::model::TagGroup {
+            name: "技术主题".into(),
+            color: "#5c6675".into(),
+            tags: vec!["Rust".into(), "Python".into()],
+        }],
+    }
+}
+
 fn modified_library() -> Library {
-    let mut lib = Library::default();
+    let mut lib = sample_library();
     lib.snippets[0].title = "修改后的标题".into();
     lib.snippets[0].content.push_str("\n\n// 新增一行");
     lib
@@ -47,7 +84,8 @@ fn missing_file_returns_default_library() {
     let dir = test_dir("missing");
     let path = dir.join("not_exists.json");
     let lib = load_library(&path).unwrap();
-    assert_eq!(lib, Library::default(), "文件不存在时返回示例库");
+    assert_eq!(lib, Library::default(), "文件不存在时返回空库");
+    assert!(lib.snippets.is_empty() && lib.tag_groups.is_empty(), "默认库不含任何示例片段或标签");
     std::fs::remove_dir_all(&dir).unwrap();
 }
 
@@ -66,7 +104,7 @@ fn encrypt_export_then_decrypt_restores_full_library() {
 fn wrong_password_is_rejected_and_keeps_existing_data() {
     let dir = test_dir("wrong_password");
     let path = dir.join("library.json");
-    let original = Library::default();
+    let original = sample_library();
     save_library(&path, &original).unwrap();
 
     let payload = encrypt_library(&modified_library(), "right-password").unwrap();
@@ -144,7 +182,7 @@ fn missing_legacy_dir_does_not_create_new_dir() {
 fn failed_write_keeps_previous_file() {
     let dir = test_dir("atomic_write");
     let path = dir.join("library.json");
-    let original = Library::default();
+    let original = sample_library();
     save_library(&path, &original).unwrap();
 
     // 让临时文件路径变成一个目录，强制临时文件写入失败
@@ -159,9 +197,9 @@ fn failed_write_keeps_previous_file() {
 
 #[test]
 fn markdown_language_inference_and_copy_body_only() {
-    let lib = Library::default();
+    let lib = sample_library();
     assert_eq!(inferred_lang(&lib.snippets[0].content), "rust");
-    assert_eq!(inferred_lang(&lib.snippets[2].content), "python");
+    assert_eq!(inferred_lang(&lib.snippets[1].content), "python");
     assert_eq!(inferred_lang("## 纯文档\n没有代码块"), "md");
 
     let body = copy_markdown_body(&lib.snippets[0]);

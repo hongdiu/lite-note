@@ -7,6 +7,7 @@ let snippets = [], tagGroups = [];
 /* ---------- 第十九/二十轮：关联 Markdown 所见即所得、自动写回、大纲、正文命中定位 ---------- */
 let srcState=null;            // 关联文件写回状态机（普通片段为 null）
 let detailHitQuery="";        // 打开详情时要定位的搜索词
+let mainFullscreen=false;     // 主窗口是否处于 Windows 系统级全屏
 let outlineItems=[], outlineCurrent=-1;
 const SAVE_DEBOUNCE_MS=1000;
 
@@ -15,7 +16,7 @@ const DEFAULT_SETTINGS={shortcut:"Ctrl+Alt+K",theme:"glass",panelAlpha:1,alwaysO
 let appSettings={...DEFAULT_SETTINGS};
 const darkQuery=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
 
-/* 透明度只改背景的 alpha 系数，文字/按钮颜色不受影响（CSS 变量 --panel-a，地板由各主题色板决定） */
+/* 透明度只改背景的 alpha 系数，文字/按钮颜色不受影响（CSS 变量 --panel-a，所有页面与弹层统一） */
 function applyPanelAlpha(alpha){
   const a=Number.isFinite(alpha)?Math.min(1,Math.max(.6,alpha)):1;
   document.documentElement.style.setProperty("--panel-a",String(a));
@@ -162,6 +163,66 @@ function deleteTag(name){
   showToast("已删除标签「"+name+"」");
   return true;
 }
+/* 标签改名：同步标签组、所有关联片段、当前筛选与词条颜色（顺序不变，颜色保持） */
+function renameTag(oldName,newName){
+  const to=(newName||"").trim();
+  if(!to){showToast("标签名不能为空","error");return false}
+  if(to===oldName)return true;
+  if(allTagNames().includes(to)||tagGroups.some(g=>g.name===to)){showToast("标签「"+to+"」已存在","error");return false}
+  const g=tagGroups.find(x=>x.tags.includes(oldName));
+  if(!g){showToast("找不到标签「"+oldName+"」","error");return false}
+  g.tags=g.tags.map(t=>t===oldName?to:t);
+  let changed=0;
+  snippets.forEach(s=>{
+    if(Array.isArray(s.tags)&&s.tags.includes(oldName)){
+      s.tags=s.tags.map(t=>t===oldName?to:t);changed++;
+    }
+  });
+  if(activeTag===oldName)activeTag=to;
+  if(editingSnippet&&Array.isArray(editingSnippet.tags)&&editingSnippet.tags.includes(oldName)){
+    editingSnippet.tags=editingSnippet.tags.map(t=>t===oldName?to:t);
+  }
+  syncTagColors();
+  renderTagWall();renderFilterChip();renderResults(true);
+  if(editingSnippet)renderTagEditor();
+  persist();
+  showToast("已把标签「"+oldName+"」改名为「"+to+"」"+(changed?"，同步 "+changed+" 条记录":""));
+  return true;
+}
+/* 分组改名：标签归属不变，同步当前组筛选与持久化 */
+function renameGroup(oldName,newName){
+  const to=(newName||"").trim();
+  if(!to){showToast("分组名不能为空","error");return false}
+  if(to===oldName)return true;
+  if(tagGroups.some(x=>x.name===to)||allTagNames().includes(to)){showToast("分组「"+to+"」已存在","error");return false}
+  const g=tagGroups.find(x=>x.name===oldName);
+  if(!g){showToast("找不到分组「"+oldName+"」","error");return false}
+  g.name=to;
+  if(activeTag==="组:"+oldName)activeTag="组:"+to;
+  renderTagWall();renderFilterChip();renderResults(true);
+  persist();
+  showToast("已把分组「"+oldName+"」改名为「"+to+"」");
+  return true;
+}
+/* 行内改名编辑态：回车确认、Esc/失焦取消；校验失败保持提示并恢复原显示 */
+function startInlineRename(host,current,onCommit,cls){
+  const inp=document.createElement("input");
+  inp.className=cls||"lex-input";inp.value=current;inp.placeholder="输入新名称";
+  host.replaceChildren(inp);
+  inp.focus();inp.select();
+  inp.onclick=ev=>ev.stopPropagation();
+  let done=false;
+  const finish=ok=>{
+    if(done)return;done=true;
+    if(ok&&onCommit(inp.value)===true)return;
+    renderTagWall();
+  };
+  inp.onkeydown=e=>{
+    if(e.key==="Enter"){e.preventDefault();e.stopPropagation();finish(true)}
+    else if(e.key==="Escape"){e.preventDefault();e.stopPropagation();finish(false)}
+  };
+  inp.onblur=()=>finish(false);
+}
 
 /* 当前筛选涉及的标签集合（组筛选 = 该组下所有标签） */
 function activeTagSet(){
@@ -214,7 +275,7 @@ function renderTagWall(){
   const names=allTagNames();
   $("tagCount").textContent=names.length;
   const head=document.createElement("div");head.className="tag-view-head";
-  head.innerHTML='<div><h2>标签管理</h2><p>共 '+names.length+' 个标签，点标签查看片段；点右上角 × 可删除未关联记录的标签</p></div><div class="spacer"></div>';
+  head.innerHTML='<div><h2>标签管理</h2><p>共 '+names.length+' 个标签，点标签查看片段；点 ✎ 可改名，点右上角 × 可删除未关联记录的标签</p></div><div class="spacer"></div>';
   const addTag=document.createElement("button");addTag.className="add-tag";addTag.textContent="＋ 新建标签";
   addTag.onclick=()=>{
     const inp=document.createElement("input");inp.className="lex-input";inp.placeholder="标签名";
@@ -222,10 +283,15 @@ function renderTagWall(){
     inp.onkeydown=e=>{
       if(e.key==="Enter"&&inp.value.trim()){
         const name=inp.value.trim();
-        if(!tagColors[name]&&tagGroups[0]){tagGroups[0].tags.push(name);assignColor(name)}
+        if(!tagColors[name]){
+          let g=tagGroups[0];
+          if(!g){g={name:"默认分组",color:"#5c6675",tags:[]};tagGroups.push(g)}
+          g.tags.push(name);assignColor(name);
+        }
         renderTagWall();persist();
       }
-      if(e.key==="Escape")renderTagWall();
+      if(e.key==="Enter"&&inp.value.trim())e.stopPropagation();
+      if(e.key==="Escape"){e.stopPropagation();renderTagWall()}
     };
   };
   const addGroup=document.createElement("button");addGroup.className="add-group";addGroup.textContent="＋ 新建分组";
@@ -239,7 +305,8 @@ function renderTagWall(){
         if(!tagGroups.some(x=>x.name===name))tagGroups.push({name,color:palette[tagGroups.length%palette.length],tags:[]});
         renderTagWall();persist();
       }
-      if(e.key==="Escape")renderTagWall();
+      if(e.key==="Enter"&&inp.value.trim())e.stopPropagation();
+      if(e.key==="Escape"){e.stopPropagation();renderTagWall()}
     };
   };
   head.append(addTag,addGroup);
@@ -251,7 +318,10 @@ function renderTagWall(){
     const b=document.createElement("button");
     b.textContent="按组筛选 · "+g.name;
     b.onclick=()=>{activeTag="组:"+g.name;selected=0;setView("snippets");renderFilterChip()};
-    filters.appendChild(b);
+    const e=document.createElement("button");
+    e.className="group-edit";e.type="button";e.textContent="✎";e.title="重命名分组「"+g.name+"」";
+    e.onclick=ev=>{ev.stopPropagation();startInlineRename(e,g.name,v=>renameGroup(g.name,v),"group-input")};
+    filters.append(b,e);
   });
   wall.appendChild(filters);
 
@@ -276,9 +346,12 @@ function renderTagWall(){
     el.style.animationDelay=(i*36)+"ms";
     el.title=g.name+" · "+tagCountOf(t)+" 条片段";
     const label=document.createElement("span");label.className="strip-label";label.textContent=t;
+    const edit=document.createElement("button");edit.type="button";edit.className="strip-edit";edit.title="重命名标签「"+t+"」";edit.textContent="✎";
+    const beginRename=ev=>{ev.stopPropagation();startInlineRename(label,t,v=>renameTag(t,v),"lex-input")};
+    edit.onclick=beginRename;label.ondblclick=beginRename;
     const del=document.createElement("button");del.type="button";del.className="strip-del";del.title="删除标签「"+t+"」";del.textContent="×";
     del.onclick=ev=>{ev.stopPropagation();deleteTag(t)};
-    el.append(label,del);
+    el.append(label,edit,del);
     el.onclick=()=>{activeTag=t;selected=0;setView("snippets");renderFilterChip()};
     pile.appendChild(el);i++;
   }));
@@ -1508,14 +1581,26 @@ $("moList").addEventListener("click",e=>{
 $("msbReload").onclick=()=>{reloadLinkedFromDisk()};
 $("msbOverwrite").onclick=()=>{if(isLinkedDetail())saveSource(true)};
 
+function setMainFullscreen(on){
+  mainFullscreen=!!on;
+  document.body.classList.toggle("main-fullscreen",mainFullscreen);
+  const b=$("dFullscreen");
+  if(b){b.textContent=mainFullscreen?"⤢":"⛶";b.title=mainFullscreen?"退出全屏":"全屏";b.setAttribute("aria-label",b.title)}
+}
+async function toggleMainFullscreen(){
+  const on=await invoke("toggle_fullscreen_main");
+  setMainFullscreen(on);
+}
+$("dFullscreen").onclick=()=>toggleMainFullscreen();
 $("winMin").onclick=()=>invoke("minimize_main");
-$("winMax").onclick=()=>invoke("toggle_maximize_main");
+$("winMax").onclick=()=>{if(mainFullscreen)toggleMainFullscreen();else invoke("toggle_maximize_main")};
 $("winClose").onclick=()=>invoke("close_main_request");
 document.querySelector(".topbar").addEventListener("mousedown",e=>{
   if(e.button===0&&!e.target.closest("button"))invoke("start_drag_main");
 });
 document.querySelector(".topbar").addEventListener("dblclick",e=>{
-  if(!e.target.closest("button"))invoke("toggle_maximize_main");
+  if(e.target.closest("button"))return;
+  if(mainFullscreen)toggleMainFullscreen();else invoke("toggle_maximize_main");
 });
 
 document.addEventListener("keydown",e=>{
@@ -1526,6 +1611,7 @@ document.addEventListener("keydown",e=>{
     return;
   }
   if((e.metaKey||e.ctrlKey)&&k==="n"){e.preventDefault();handleQuickAdd();return}
+  if(!IN_SPOTLIGHT&&e.key==="F11"){e.preventDefault();toggleMainFullscreen();return}
   // 关联文件编辑：Ctrl+S 立即写回（不等 1 秒防抖）
   if((e.metaKey||e.ctrlKey)&&k==="s"&&!IN_SPOTLIGHT){
     if($("detailOverlay").classList.contains("show")&&isLinkedDetail()){
@@ -1536,6 +1622,7 @@ document.addEventListener("keydown",e=>{
   }
   if(e.key==="Escape"){
     if(IN_SPOTLIGHT){invoke("hide_spotlight");return}
+    if(mainFullscreen){e.preventDefault();toggleMainFullscreen();return}
     // 顺序：设置面板 → 详情 → 导入导出，逐级关闭，最后一层才清空搜索
     if($("settingsOverlay").classList.contains("show")){$("settingsOverlay").classList.remove("show");return}
     if($("detailOverlay").classList.contains("show")){tryCloseDetail(true);return}

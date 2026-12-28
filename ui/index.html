@@ -92,7 +92,10 @@
           <div class="dt-picker" id="dTagPicker" hidden></div>
         </div>
       </div>
-      <button class="close-x" data-close="detailOverlay">×</button>
+      <div class="detail-head-actions">
+        <button class="detail-fs" id="dFullscreen" type="button" title="全屏" aria-label="全屏">⛶</button>
+        <button class="close-x" data-close="detailOverlay">×</button>
+      </div>
     </div>
     <div class="editor-bar">
       <span class="eb-label" id="ebLabel">Markdown 所见即所得</span>
@@ -168,7 +171,7 @@
           <div class="settings-group">
             <div class="settings-group-title">外观</div>
             <div class="settings-row">
-              <div class="settings-label"><b>主题</b><span>玻璃透亮可自由调到很透；纯白与深色为保证文字清晰保留较高不透明度；跟随系统会随 Windows 深浅色切到纯白/深色</span></div>
+              <div class="settings-label"><b>主题</b><span>玻璃透亮、纯白、深色、跟随系统（随 Windows 深浅色切到纯白/深色）；只调背景，文字与按钮保持清晰</span></div>
               <div class="seg" id="themeSeg">
                 <button type="button" data-theme="glass">玻璃透亮</button>
                 <button type="button" data-theme="white">纯白</button>
@@ -177,7 +180,7 @@
               </div>
             </div>
             <div class="settings-row">
-              <div class="settings-label"><b>窗口透明度</b><span>只调背景，文字与按钮保持清晰；主页面、内容页、设置与导入导出同时生效</span></div>
+              <div class="settings-label"><b>窗口透明度</b><span>只调背景，文字与按钮保持清晰；主页面、内容页、设置页、导入导出与弹层统一生效</span></div>
               <div class="range-wrap">
                 <input type="range" id="alphaRange" min="60" max="100" step="5" value="100" aria-label="窗口透明度">
                 <span class="range-val" id="alphaVal">100%</span>

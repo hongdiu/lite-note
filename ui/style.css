@@ -12,10 +12,10 @@
   --ease-spring:cubic-bezier(.2,.9,.25,1.25);
   /* 设置面板的“窗口透明度”滑杆 0.6–1，由 JS 写到 html 上 */
   --panel-a:1;
-  /* 三条透明度通道，100% 时都收敛到 1；每套主题在色板里重算地板 */
-  --a-s:var(--panel-a);                                   /* 外壳：主面板 / 顶栏 / 侧栏 / 状态栏 */
-  --a-p:calc(.85 + .15 * ((var(--panel-a) - .6) / .4));   /* 内容页 / 设置 / 导入导出 */
-  --a-o:calc(.88 + .12 * ((var(--panel-a) - .6) / .4));   /* 弹层：标签选择 / toast */
+  /* 三条透明度通道统一跟随滑杆，所有页面与弹层一致 */
+  --a-s:var(--panel-a);   /* 外壳：主面板 / 顶栏 / 侧栏 / 状态栏 */
+  --a-p:var(--panel-a);   /* 内容页 / 设置 / 导入导出 */
+  --a-o:var(--panel-a);   /* 弹层：标签选择 / toast */
 }
 
 /* ---------- 2. 主题色板：玻璃透亮（默认，取值与改造前逐条一致） ---------- */
@@ -96,9 +96,9 @@
 /* ---------- 2. 主题色板：纯白 ---------- */
 body[data-theme="white"]{
   --app-bg:#ffffff;
-  --a-s:calc(.82 + .18 * ((var(--panel-a) - .6) / .4));
-  --a-p:calc(.92 + .08 * ((var(--panel-a) - .6) / .4));
-  --a-o:calc(.96 + .04 * ((var(--panel-a) - .6) / .4));
+  --a-s:var(--panel-a);
+  --a-p:var(--panel-a);
+  --a-o:var(--panel-a);
 
   --tx:#1b2430;--tx-2:#4b5766;--tx-3:#67727f;--tx-body:#232c39;--tx-strong:#141b25;
   --tx-chip:#1d232c;--tx-chip-2:#334155;--tx-icon:#3c5066;--icon-sheen:rgba(255,255,255,.67);
@@ -174,9 +174,9 @@ body[data-theme="white"]{
 /* ---------- 2. 主题色板：深色（纯黑） ---------- */
 body[data-theme="black"]{
   --app-bg:#050608;
-  --a-s:calc(.86 + .14 * ((var(--panel-a) - .6) / .4));
-  --a-p:calc(.93 + .07 * ((var(--panel-a) - .6) / .4));
-  --a-o:calc(.97 + .03 * ((var(--panel-a) - .6) / .4));
+  --a-s:var(--panel-a);
+  --a-p:var(--panel-a);
+  --a-o:var(--panel-a);
 
   --tx:#f2f3f6;--tx-2:#b3b9c5;--tx-3:#8f97a7;--tx-body:#d2d7e0;--tx-strong:#f7f8fa;
   --tx-chip:#1d232c;--tx-chip-2:#334155;--tx-icon:#1d232c;--icon-sheen:rgba(255,255,255,.62);
@@ -437,6 +437,13 @@ body.spotlight .item .desc{margin-top:2px}
   opacity:0;transform:scale(.72);transition:opacity .16s,transform .16s,background .16s;pointer-events:none}
 .strip:hover .strip-del,.strip:focus-within .strip-del{opacity:1;transform:scale(1);pointer-events:auto}
 .strip-del:hover{background:var(--s-raised-hover);color:var(--tx-danger-strong)}
+/* 重命名标签：左上角露出小铅笔，与右上角删除对称 */
+.strip-edit{position:absolute;top:-8px;left:-8px;z-index:3;width:20px;height:20px;padding:0;border-radius:50%;display:grid;place-items:center;
+  font:inherit;font-size:11px;font-weight:700;line-height:1;color:var(--tx-2);cursor:pointer;
+  background:var(--s-strip-del-bg);border:1px solid var(--bd-shell);box-shadow:var(--shadow-btn);
+  opacity:0;transform:scale(.72);transition:opacity .16s,transform .16s,background .16s;pointer-events:none}
+.strip:hover .strip-edit,.strip:focus-within .strip-edit{opacity:1;transform:scale(1);pointer-events:auto}
+.strip-edit:hover{background:var(--s-raised-hover);color:var(--tx)}
 @keyframes pileIn{
   0%{opacity:0;transform:translateY(30px) scale(.86) rotate(var(--rot))}
   64%{opacity:1;transform:translateY(-5px) scale(1.03) rotate(var(--rot))}
@@ -577,6 +584,14 @@ body.safe-hidden:not(.spotlight) .app-shell{display:none}
 .detail-head p{font-size:12px;color:var(--tx-2);margin-top:5px}
 .close-x{margin-left:auto;background:var(--s-raised);border:1px solid var(--bd-2);color:var(--tx-2);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:16px;line-height:1}
 .close-x:hover{color:var(--tx);background:var(--s-raised-hover)}
+/* 内容页右上角：全屏按钮与关闭按钮并列 */
+.detail-head-actions{display:flex;gap:8px;align-items:center;margin-left:auto;flex:none}
+.detail-head-actions .close-x{margin-left:0}
+.detail-fs{background:var(--s-raised);border:1px solid var(--bd-2);color:var(--tx-2);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:15px;line-height:1}
+.detail-fs:hover{color:var(--tx);background:var(--s-raised-hover)}
+/* Windows 系统级全屏时贴满屏幕，避免无边框透明窗口留下一圈边距 */
+body.main-fullscreen #detailOverlay{padding:0}
+body.main-fullscreen #detailOverlay .detail{border-radius:0;border:none}
 /* 统一编辑区：一整篇 Markdown 所见即所得，说明与高亮代码块混排 */
 .editor-bar{display:flex;align-items:center;gap:9px;padding:10px 24px;border-bottom:1px solid var(--bd-2);font-size:11px;color:var(--tx-3);white-space:nowrap}
 .editor-bar .eb-label{font-weight:700;color:var(--tx);letter-spacing:.01em;flex:none}
@@ -604,6 +619,7 @@ body.safe-hidden:not(.spotlight) .app-shell{display:none}
 .group-filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .group-filters button{font:inherit;font-size:11px;font-weight:700;color:var(--tx-2);background:var(--s-raised);border:1px solid var(--bd-2);border-radius:7px;padding:4px 10px;cursor:pointer;transition:.15s}
 .group-filters button:hover{color:var(--tx);background:var(--s-raised-hover)}
+.group-filters .group-edit{padding:4px 7px;font-size:10px}
 .detail-head input.d-title-input{font:inherit;font-size:18px;font-weight:700;color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:4px 9px;background:var(--s-inset-hi);outline:none;width:min(460px,60vw)}
 .detail-head input.d-desc-input{font:inherit;font-size:12px;color:var(--tx-2);border:1px solid var(--bd-2);border-radius:7px;padding:4px 9px;background:var(--s-inset);outline:none;margin-top:6px;width:min(460px,60vw)}
 /* 记录关联标签：已选标签胶囊 + 按分组选择标签的下拉面板 */

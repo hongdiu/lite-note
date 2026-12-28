@@ -3,5 +3,5 @@
   "identifier": "default",
   "description": "Lite Note 主窗口与全局搜索窗口的权限",
   "windows": ["main", "spotlight"],
-  "permissions": ["core:default", "dialog:allow-save", "dialog:allow-open"]
+  "permissions": ["core:default", "core:window:allow-set-fullscreen", "dialog:allow-save", "dialog:allow-open"]
 }

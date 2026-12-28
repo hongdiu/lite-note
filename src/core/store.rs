@@ -48,7 +48,7 @@ pub fn migrate_legacy_dir(new_dir: &Path, legacy_dir: &Path) -> Result<(), CoreE
     Ok(())
 }
 
-/// 读取数据文件；文件不存在时返回示例库，损坏时明确报错而不覆盖原文件
+/// 读取数据文件；文件不存在时返回空库，损坏时明确报错而不覆盖原文件
 pub fn load_library(path: &Path) -> Result<Library, CoreError> {
     if !path.exists() {
         return Ok(Library::default());

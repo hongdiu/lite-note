@@ -89,6 +89,7 @@ pub fn run() {
             commands::take_pending_quick_add,
             commands::minimize_main,
             commands::toggle_maximize_main,
+            commands::toggle_fullscreen_main,
             commands::close_main_request,
             commands::start_drag_main
         ])

@@ -1,0 +1,8 @@
+   Compiling lite-note v0.1.0 (D:\AIPlay\workspace\code-note)
+    Finished `release` profile [optimized] target(s) in 4m 37s
+=== Deliverables ===
+dist\LiteNote-0.1.0-win64.zip (3,115,032 bytes)
+dist\Lite Note_0.1.0_x64-setup.exe (2,284,894 bytes)
+[OK] zip inner exe == target/release/lite-note.exe
+[OK] NSIS: Finished 1 bundle
+remote-debugging-port count: 0

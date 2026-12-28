@@ -402,6 +402,17 @@ pub fn toggle_maximize_main(app: tauri::AppHandle) {
     }
 }
 
+/// 内容页右上角：主窗口 Windows 系统级全屏 / 退出全屏，返回切换后的状态
+#[tauri::command]
+pub fn toggle_fullscreen_main(app: tauri::AppHandle) -> bool {
+    if let Some(main) = app.get_webview_window("main") {
+        let next = !main.is_fullscreen().unwrap_or(false);
+        let _ = main.set_fullscreen(next);
+        return main.is_fullscreen().unwrap_or(next);
+    }
+    false
+}
+
 /// 自绘标题栏：关闭主窗口（收进托盘，与原生右上角 X 行为一致）
 #[tauri::command]
 pub fn close_main_request(app: tauri::AppHandle) {
@@ -429,11 +440,30 @@ mod tests {
         dir
     }
 
+    fn sample_lib() -> Library {
+        Library {
+            version: 1,
+            snippets: vec![Snippet {
+                id: 1,
+                title: "导出样本".into(),
+                desc: "校验非空库往返".into(),
+                lang: "md".into(),
+                lang_name: "Markdown".into(),
+                tags: vec!["样本".into()],
+                updated: "刚刚".into(),
+                content: "## 导出样本\n\n正文内容。".into(),
+                linked: None,
+                linked_missing: None,
+            }],
+            tag_groups: vec![],
+        }
+    }
+
     #[test]
     fn write_export_file_returns_path_and_encrypted_content_is_restorable() {
         let dir = test_dir("roundtrip");
         let dest = dir.join("lite-note-backup-20261225.lite");
-        let lib = Library::default();
+        let lib = sample_lib();
         let payload = encrypt_library(&lib, "export-pass").unwrap();
 
         let returned = write_export_file(&dest, &payload).unwrap();
@@ -449,7 +479,7 @@ mod tests {
     fn write_export_file_fails_on_missing_directory_without_success_path() {
         let dir = test_dir("missing_dir");
         let dest = dir.join("not_exists").join("backup.lite");
-        let payload = encrypt_library(&Library::default(), "export-pass").unwrap();
+        let payload = encrypt_library(&sample_lib(), "export-pass").unwrap();
 
         let err = write_export_file(&dest, &payload).unwrap_err();
         assert!(err.contains("写入文件失败"), "应明确报出写入失败：{err}");
@@ -461,7 +491,7 @@ mod tests {
     fn write_export_file_overwrites_existing_backup() {
         let dir = test_dir("overwrite");
         let dest = dir.join("backup.lite");
-        let first = encrypt_library(&Library::default(), "first-pass").unwrap();
+        let first = encrypt_library(&sample_lib(), "first-pass").unwrap();
         let second = encrypt_library(&Library::default(), "second-pass").unwrap();
 
         write_export_file(&dest, &first).unwrap();
@@ -473,7 +503,7 @@ mod tests {
 
     #[test]
     fn export_encrypted_rejects_empty_password() {
-        let err = encrypt_library(&Library::default(), "").unwrap_err();
+        let err = encrypt_library(&sample_lib(), "").unwrap_err();
         assert!(err.to_string().contains("密码不能为空"), "空口令应直接失败：{err}");
     }
 }
