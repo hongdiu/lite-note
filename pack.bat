@@ -35,6 +35,7 @@ if errorlevel 1 (
 
 rem --- 3. Build release binary ---
 echo [2/4] Building release binary ...
+echo   最后一步链接可能要等几分钟，进度停在 489/490 属正常，请勿关闭窗口
 cargo build --release
 if errorlevel 1 (
   echo [ERROR] cargo build --release failed
