@@ -1,0 +1,4 @@
+PASS | rAF 被节流时：120ms 兜底仍回执 safe_hidden_ready 且主界面不可见 | {"acks":[{"cmd":"safe_hidden_ready","args":{"token":9},"t":2045.699999999255,"rafTicks":14,"shellDisplay":"none","detailShown":false,"safeHidden":true,"contentOnly":false}],"shellDisplay":"none"}
+PASS | rAF 被节流时：点记录仍通过兜底回执 present_main | {"acks":[{"cmd":"present_main","t":2328.699999999255,"rafTicks":14,"shellDisplay":"none","detailShown":true,"safeHidden":true,"contentOnly":true}]}
+
+合计 11 项：通过 11，失败 0

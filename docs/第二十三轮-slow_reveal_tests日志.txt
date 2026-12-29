@@ -1,0 +1,4 @@
+PASS | 慢路径 1200ms：后续重发只催回执、不重复渲染详情 | {"present":2,"opens":1,"detailShown":true,"title":"useDebounce 防抖钩子","contentOnly":true,"shellDisplay":"none","loads":1}
+PASS | 找不到记录时刷新后仍不回执显示主窗口 | {"present":0,"opens":0,"detailShown":false,"title":"useDebounce 防抖钩子","contentOnly":true,"shellDisplay":"none","loads":2}
+
+合计 8 项：通过 8，失败 0

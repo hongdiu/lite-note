@@ -1,0 +1,4 @@
+PASS | 主窗口默认仍为隐藏态：带 safe-hidden 且主界面不显示 | {"bodyClass":"safe-hidden","safeHidden":true,"spotlight":false,"shellDisplay":"none","shellW":0,"shellH":0,"searchDisplay":"block","searchW":0,"results":2}
+PASS | 主窗口收到托盘打开主页面事件：移除 safe-hidden 且主界面恢复显示 | {"hasShowHome":true,"safeHidden":false,"shellDisplay":"flex","shellW":734}
+
+合计 8 项：通过 8，失败 0

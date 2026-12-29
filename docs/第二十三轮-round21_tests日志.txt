@@ -1,0 +1,4 @@
+PASS | C8 顶栏最大化按钮与内容页按钮共用同一最大化命令并同步按钮状态 | {"fs4":{"on":true,"title":"还原窗口","maxCalls":3},"fs5":{"on":false,"title":"最大化窗口","maxCalls":4}}
+PASS | C9 按 F11 不再触发系统全屏或最大化 | {"on":false,"calls":[]}
+PASS | C10 最大化态行内改名按 Esc 取消不会还原窗口，也不关闭内容页 | {"on":true,"detailShown":true,"maxCalls":1}
+合计 30 项：通过 30，失败 0

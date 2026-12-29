@@ -444,6 +444,7 @@ function renderResults(){
    结构由一个块数组维护（段落 / 标题 / 列表项 / 引用 / 代码块），
    输入时按 Markdown 习惯即时排版，保存时按块序列化回 Markdown 文本。 */
 let editingSnippet=null,isNew=false;
+let newDraftBaseline=null;  // 新建草稿打开时的初始快照，用于判断关闭前是否输入过内容
 let blocks=[];
 let activeBlock=-1;
 let allSelected=false;
@@ -1101,6 +1102,10 @@ function openDetail(s,asNew,hitQuery){
   }
   setEditorLoading(false);
   renderEditor();
+  newDraftBaseline=isNew?JSON.stringify({
+    title:$("dTitleInput").value,desc:$("dDescInput").value,
+    content:serializeBlocks(blocks),tags:editingSnippet.tags||[]
+  }):null;
   updateOutlineCurrent();
   if(detailHitQuery)locateBlockHit(detailHitQuery);
   return Promise.resolve();
@@ -1299,7 +1304,15 @@ async function flushLinkedClose(explicit){
   }
   return !hasUnsaved()&&!st.conflict&&!st.missing&&!st.error;
 }
-async function tryCloseDetail(explicit){
+function isUntouchedNewDraft(){
+  if(!isNew||!newDraftBaseline||!editingSnippet)return false;
+  syncEditorContent();
+  return JSON.stringify({
+    title:$("dTitleInput").value,desc:$("dDescInput").value,
+    content:editingSnippet.content,tags:editingSnippet.tags||[]
+  })===newDraftBaseline;
+}
+async function tryCloseDetail(explicit,saving){
   if(!editingSnippet){closeDetail(true);leaveDetailView();return true}
   if(isLinkedDetail()){
     if(srcState&&srcState.loading){closeDetail(true);leaveDetailView();return true}
@@ -1309,8 +1322,17 @@ async function tryCloseDetail(explicit){
     leaveDetailView();
     return true;
   }
-  // 普通片段沿用原行为：新建时标题为空不关闭；其余情况提交并关闭
+  // 新建态：点「保存片段」仍要求标题；点 × / Esc / 遮罩时按草稿是否改动决定放弃或确认
   if(isNew){
+    if(!saving&&!$("dTitleInput").value.trim()){
+      if(!isUntouchedNewDraft()&&!confirm("放弃这段未保存的新片段？")){
+        $("dTitleInput").focus();
+        return false;
+      }
+      closeDetail(true);
+      leaveDetailView();
+      return true;
+    }
     if(!commitEditor())return false;
     closeDetail(true);
     leaveDetailView();
@@ -1425,7 +1447,7 @@ function closeDetail(skipCommit){
   $("detailOverlay").classList.remove("show");
   document.body.classList.remove("detail-open");
   $("dTagPicker").hidden=true;
-  editingSnippet=null;isNew=false;blocks=[];activeBlock=-1;
+  editingSnippet=null;isNew=false;newDraftBaseline=null;blocks=[];activeBlock=-1;
 }
 // 仅内容页模式（从搜索打开，主页面没打开）：关闭内容页后退回简洁搜索面板；
 // 在简洁面板再按 Esc 才收起面板，绝不露出主页面。
@@ -1465,7 +1487,7 @@ async function handleQuickAdd(){
 $("quickAdd").onclick=handleQuickAdd;
 $("newBtn").onclick=handleQuickAdd;
 $("linkBtn").onclick=linkMarkdownFiles;
-$("dSave").onclick=()=>{tryCloseDetail(true)};
+$("dSave").onclick=()=>{tryCloseDetail(true,true)};
 $("dTagAdd").onclick=e=>{
   e.stopPropagation();
   const p=$("dTagPicker");
